@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Άκου και κλέψε · Lebensbedingungen</title>
+<link rel="stylesheet" href="/webfonts/fonts.css">
+<style>
+:root{--acc:#8A3B4A;--acc-bg:#F5E6E9;--acc-line:#E0C2C8;--ink:#2a2226;--muted:#6f6468;--bg:#fbf8f6;
+--good:#1f7a50;--good-bg:#e2f4ea;--bad:#b5374a;--bad-bg:#fbe6e9;--warn:#9a6400;--warn-bg:#fff1d6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Commissioner,Lato,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:0 16px 120px}
+header{padding:18px 0 6px}
+.kicker{color:var(--acc);font-weight:700;letter-spacing:.04em;font-size:.85rem;text-transform:uppercase}
+h1{margin:.15em 0 .3em;font-size:1.6rem}
+.how{color:var(--muted);line-height:1.5;margin:0 0 12px}
+.name{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+.name label{font-weight:600}
+.name input{font:inherit;padding:8px 10px;border:1.5px solid var(--acc-line);border-radius:8px;min-width:220px;background:#fff}
+.name input.need{border-color:var(--bad);background:var(--bad-bg)}
+.video{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.vbox{position:relative;width:100%;max-width:520px;margin:0 auto;aspect-ratio:16/9;max-height:32vh;border-radius:10px;overflow:hidden;background:#3a2a2f}
+.vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vload{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;
+background:linear-gradient(135deg,#8A3B4A,#5a2531);border:0;font:inherit;cursor:pointer;padding:12px;text-align:center}
+.vload b{font-size:1.15rem}
+.vload small{opacity:.85;max-width:420px;line-height:1.35}
+.text{font-family:Literata,Georgia,serif;font-size:1.12rem;line-height:2.25;background:#fff;border:1px solid var(--acc-line);
+border-radius:12px;padding:18px 20px;margin-top:6px}
+.gap{white-space:nowrap}
+.gap input{font:inherit;font-family:Commissioner,Lato,sans-serif;font-size:1rem;padding:1px 4px;margin:0 2px;border:0;
+border-bottom:2px solid var(--acc);background:var(--acc-bg);border-radius:4px 4px 0 0;color:var(--ink);text-align:center;max-width:90vw}
+.gap input:focus{outline:2px solid var(--acc);outline-offset:1px;background:#fff}
+.gap input.ok{background:var(--good-bg);border-bottom-color:var(--good);color:var(--good)}
+.gap input.no{background:var(--bad-bg);border-bottom-color:var(--bad);color:var(--bad)}
+.gap input.almost{background:var(--warn-bg);border-bottom-color:var(--warn);color:var(--warn)}
+.sol{font-family:Commissioner,Lato,sans-serif;font-size:.85rem;color:var(--good);font-weight:700;margin-right:4px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid var(--acc-line);
+padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
+.bar .in{max-width:760px;margin:0 auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.uml button{font:inherit;font-size:1.05rem;width:40px;height:38px;border:1px solid var(--acc-line);background:var(--acc-bg);border-radius:8px;cursor:pointer;color:var(--ink)}
+.count{color:var(--muted);font-size:.9rem;margin-left:auto}
+.btn{font:inherit;font-weight:700;padding:9px 16px;border-radius:9px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+.btn.sec{background:#fff;color:var(--acc);border:1.5px solid var(--acc)}
+.result{margin:16px 0 0;padding:14px 16px;border-radius:12px;background:#fff;border:1px solid var(--acc-line);line-height:1.5}
+.result b{color:var(--acc)}
+.msg{color:var(--bad);font-weight:600}
+.full{scroll-margin-top:calc(min(32vh,293px) + 24px);margin:16px 0 0;padding:20px 22px;border-radius:12px;background:#fff;border:1px solid var(--acc-line)}
+.full h2{margin:0 0 4px;font-size:1.3rem;color:var(--acc)}
+.full .legend{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+.full .ftext{font-family:Literata,Georgia,serif;font-size:1.08rem;line-height:1.9}
+.full .ftext b{color:var(--acc)}
+.full .ftext s{color:var(--bad);text-decoration-thickness:2px}
+.full .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+@media print{
+  body{background:#fff}
+  body *{visibility:hidden}
+  #full,#full *{visibility:visible}
+  #full{position:absolute;left:0;top:0;width:100%;border:0;padding:0;margin:0}
+  #full .tools{display:none}
+  .bar,.video{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker">Άκου και κλέψε · B2</div>
+<h1>Lebensbedingungen · Lückentext</h1>
+<p class="how">Βάλε το βίντεο να παίζει και γράφε στα κουτάκια όσο ακούς. Με <b>Enter</b> ή <b>Tab</b> πας στο επόμενο κενό. Κάθε κουτάκι = <b>μία λέξη</b>. Αν δεν προλαβαίνεις, κάνε παύση ή βάλε το βίντεο πιο αργά (⚙️). Στο τέλος πάτα <b>«Έλεγχος»</b>.</p>
+<div class="name"><label for="name">Όνομα και επώνυμο:</label><input id="name" autocomplete="name" placeholder="π.χ. Μαρία Παπαδάκη"><span class="msg" id="nameMsg" hidden>Γράψε πρώτα το όνομά σου, για να δω πώς τα πήγες.</span></div>
+</header>
+<div class="video"><div class="vbox" id="vbox"><button class="vload" id="vload" type="button"><b>▶ Φόρτωσε το βίντεο</b><small>Με το πάτημα φορτώνεται το βίντεο από το YouTube (Google). <a href="/datenschutz.html#lueckentext" target="_blank" style="color:#fff">Datenschutz</a></small></button></div></div>
+<div class="text" id="text">In unserer Diskussion heute beschäftigen wir uns mit den Lebensbedingungen, insbesondere dem Wohnraum. Ein <span class="gap"><input id="g0" data-i="0" style="width:12ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 1"><span class="sol" hidden></span></span> <span class="gap"><input id="g1" data-i="1" style="width:8ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 2"><span class="sol" hidden></span></span> ist für jeden Menschen essenziell. Während ein eigenes Haus mit Garten für viele von uns unerreichbar bleibt, leben die meisten in Miet- oder Eigentumswohnungen. Die ideale Wohnung sollte ruhig, <span class="gap"><input id="g2" data-i="2" style="width:9ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 3"><span class="sol" hidden></span></span> und <span class="gap"><input id="g3" data-i="3" style="width:17ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 4"><span class="sol" hidden></span></span> sein. Die Inneneinrichtung spielt eine <span class="gap"><input id="g4" data-i="4" style="width:14ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 5"><span class="sol" hidden></span></span> <span class="gap"><input id="g5" data-i="5" style="width:6ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 6"><span class="sol" hidden></span></span> für das Wohlbefinden. Viele Menschen investieren gerne in Möbel, die ihr Zuhause gemütlich machen. Auch der Wohnort hat einen <span class="gap"><input id="g6" data-i="6" style="width:12ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 7"><span class="sol" hidden></span></span> <span class="gap"><input id="g7" data-i="7" style="width:9ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 8"><span class="sol" hidden></span></span> <span class="gap"><input id="g8" data-i="8" style="width:4ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 9"><span class="sol" hidden></span></span> unser Leben. Wer ein <span class="gap"><input id="g9" data-i="9" style="width:8ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 10"><span class="sol" hidden></span></span> und gesundes <span class="gap"><input id="g10" data-i="10" style="width:6ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 11"><span class="sol" hidden></span></span> <span class="gap"><input id="g11" data-i="11" style="width:9ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 12"><span class="sol" hidden></span></span>, zieht möglicherweise das Landleben vor. Es mag dort ruhiger und gesünder sein, doch kann es auch eintöniger sein als das Leben in der Stadt. Großstädte bieten Arbeits- und <span class="gap"><input id="g12" data-i="12" style="width:22ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 13"><span class="sol" hidden></span></span> sowie ein reichhaltigeres <span class="gap"><input id="g13" data-i="13" style="width:12ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 14"><span class="sol" hidden></span></span> <span class="gap"><input id="g14" data-i="14" style="width:8ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 15"><span class="sol" hidden></span></span>. Einkaufsmöglichkeiten sind oft besser und vielfältiger als auf dem Land. Dies sind die positiven Aspekte des städtischen Lebens. Aber das Leben in der Stadt hat auch seine Nachteile: Miete sowie Heizungs- und Stromkosten können sehr hoch sein. Parkplätze sind oft <span class="gap"><input id="g15" data-i="15" style="width:6ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 16"><span class="sol" hidden></span></span>, wodurch viele Autos auf der Straße parken müssen. Stadtbewohner müssen oft <span class="gap"><input id="g16" data-i="16" style="width:4ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 17"><span class="sol" hidden></span></span> hohen Lärmpegeln, hoher Luftverschmutzung und einem <span class="gap"><input id="g17" data-i="17" style="width:7ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 18"><span class="sol" hidden></span></span> <span class="gap"><input id="g18" data-i="18" style="width:4ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 19"><span class="sol" hidden></span></span> Grünflächen <span class="gap"><input id="g19" data-i="19" style="width:14ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 20"><span class="sol" hidden></span></span>. Trotz der Nachteile ziehen viele Menschen das Leben in der Großstadt vor. Die Industrialisierung hat zur Entwicklung moderner Städte geführt. Doch <span class="gap"><input id="g20" data-i="20" style="width:4ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 21"><span class="sol" hidden></span></span> der Urbanisierung <span class="gap"><input id="g21" data-i="21" style="width:6ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 22"><span class="sol" hidden></span></span> auch Probleme <span class="gap"><input id="g22" data-i="22" style="width:7ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 23"><span class="sol" hidden></span></span>. Ein prominentes Problem ist die Umweltverschmutzung, <span class="gap"><input id="g23" data-i="23" style="width:11ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 24"><span class="sol" hidden></span></span> <span class="gap"><input id="g24" data-i="24" style="width:6ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 25"><span class="sol" hidden></span></span> Autoabgase, giftige <span class="gap"><input id="g25" data-i="25" style="width:17ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 26"><span class="sol" hidden></span></span> und <span class="gap"><input id="g26" data-i="26" style="width:14ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 27"><span class="sol" hidden></span></span>. Diese Faktoren <span class="gap"><input id="g27" data-i="27" style="width:7ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 28"><span class="sol" hidden></span></span> zur Zerstörung unserer Umwelt <span class="gap"><input id="g28" data-i="28" style="width:4ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 29"><span class="sol" hidden></span></span>.</div>
+<div class="result" id="result" hidden></div>
+<section class="full" id="full" hidden>
+<h2>Lebensbedingungen</h2>
+<p class="legend">Άκου και κλέψε · B2 · <b style="color:var(--acc)">έντονα</b> = οι λέξεις των κενών<span id="legendWrong">, <s style="color:var(--bad)">διαγραμμένο</s> = αυτό που έγραψες</span></p>
+<div class="ftext" id="ftext"></div>
+<div class="tools"><button class="btn" id="print" type="button">Αποθήκευσε ως PDF / Εκτύπωση</button> <button class="btn sec" id="copy" type="button">Αντιγραφή κειμένου</button> <span id="copied" class="legend" hidden>✓ Αντιγράφηκε</span></div>
+</section>
+</main>
+<div class="bar"><div class="in">
+<span class="uml"><button type="button">ä</button> <button type="button">ö</button> <button type="button">ü</button> <button type="button">ß</button></span>
+<span class="count" id="count"></span>
+<button class="btn" id="check" type="button">Έλεγχος</button>
+</div></div>
+<script>
+const ANSWERS = ["behagliches", "Zuhause", "geräumig", "lichtdurchflutet", "entscheidende", "Rolle", "erheblichen", "Einfluss", "auf", "ruhiges", "Leben", "anstrebt", "Bildungsmöglichkeiten", "kulturelles", "Angebot", "knapp", "mit", "Mangel", "an", "zurechtkommen", "mit", "gehen", "einher", "verursacht", "durch", "Industrieabfälle", "Haushaltsmüll", "tragen", "bei"];
+const THEMA = "Lebensbedingungen";
+const SLUG = "lebensbedingungen";
+const YT = "s9ncT0qM1VA";
+const REPORT_URL = "https://script.google.com/macros/s/AKfycbypljo9uS5tSb5cylwfcElE_FmeyFtRZ-v3X1JNzJeRaLfBrgPRwTRV0GtBYX4Ya7Ri/exec";
+const LS = "akou-" + SLUG;
+const inputs = [...document.querySelectorAll(".gap input")];
+const nameEl = document.getElementById("name");
+const t0 = Date.now();
+let lastFocus = inputs[0];
+let tries = 0;
+
+try { nameEl.value = localStorage.getItem("akou-name") || ""; } catch (e) {}
+try { const s = JSON.parse(localStorage.getItem(LS) || "null"); if (s && s.v) s.v.forEach((v, i) => { if (inputs[i]) inputs[i].value = v; }); } catch (e) {}
+
+function save() {
+  try { localStorage.setItem(LS, JSON.stringify({ v: inputs.map(x => x.value) })); } catch (e) {}
+}
+function norm(s) { return s.trim().replace(/\s+/g, " ").toLowerCase(); }
+function deUml(s) { return norm(s).replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss"); }
+function count() {
+  const n = inputs.filter(x => x.value.trim()).length;
+  document.getElementById("count").textContent = n + " / " + inputs.length;
+}
+count();
+
+inputs.forEach((el, i) => {
+  el.addEventListener("focus", () => { lastFocus = el; });
+  el.addEventListener("input", () => {
+    el.classList.remove("ok", "no", "almost");
+    el.nextElementSibling.hidden = true;
+    save(); count();
+  });
+  el.addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); const nx = inputs[i + 1]; if (nx) nx.focus(); else document.getElementById("check").focus(); }
+  });
+});
+
+document.querySelectorAll(".uml button").forEach(b => {
+  b.addEventListener("mousedown", e => e.preventDefault());
+  b.addEventListener("click", () => {
+    const el = lastFocus; if (!el) return;
+    const s = el.selectionStart ?? el.value.length, e2 = el.selectionEnd ?? el.value.length;
+    el.value = el.value.slice(0, s) + b.textContent + el.value.slice(e2);
+    el.focus(); el.setSelectionRange(s + 1, s + 1);
+    el.dispatchEvent(new Event("input"));
+  });
+});
+
+document.getElementById("vload").addEventListener("click", e => {
+  if (e.target.tagName === "A") return;
+  document.getElementById("vbox").innerHTML =
+    '<iframe src="https://www.youtube-nocookie.com/embed/' + YT + '?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Video"></iframe>';
+});
+
+nameEl.addEventListener("input", () => {
+  nameEl.classList.remove("need"); document.getElementById("nameMsg").hidden = true;
+  try { localStorage.setItem("akou-name", nameEl.value.trim()); } catch (e) {}
+});
+
+function esc(s) { return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function showFull() {
+  const clone = document.getElementById("text").cloneNode(true);
+  let anyWrong = false;
+  clone.querySelectorAll(".gap").forEach(g => {
+    const el = inputs[Number(g.querySelector("input").dataset.i)], a = ANSWERS[Number(el.dataset.i)];
+    const v = el.value.trim();
+    const wrongPart = (v && !el.classList.contains("ok")) ? "<s>" + esc(v) + "</s> " : "";
+    if (wrongPart || !v) anyWrong = true;
+    const span = document.createElement("span");
+    span.innerHTML = wrongPart + "<b>" + esc(a) + "</b>";
+    g.replaceWith(span);
+  });
+  const ft = document.getElementById("ftext");
+  ft.innerHTML = clone.innerHTML;
+  document.getElementById("legendWrong").hidden = !anyWrong;
+  const f = document.getElementById("full");
+  f.hidden = false;
+  f.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function plainText() {
+  const clone = document.getElementById("text").cloneNode(true);
+  clone.querySelectorAll(".gap").forEach(g => g.replaceWith(ANSWERS[Number(g.querySelector("input").dataset.i)]));
+  return THEMA + "\n\n" + clone.textContent.replace(/\s+/g, " ").trim();
+}
+document.getElementById("print").onclick = () => window.print();
+document.getElementById("copy").onclick = async () => {
+  try { await navigator.clipboard.writeText(plainText()); document.getElementById("copied").hidden = false; } catch (e) {}
+};
+
+document.getElementById("check").addEventListener("click", () => {
+  const name = nameEl.value.trim();
+  if (!name) {
+    nameEl.classList.add("need"); document.getElementById("nameMsg").hidden = false;
+    window.scrollTo({ top: 0, behavior: "smooth" }); nameEl.focus(); return;
+  }
+  tries++;
+  let ok = 0, almost = 0, empty = 0;
+  const wrong = [];
+  inputs.forEach((el, i) => {
+    const v = el.value, a = ANSWERS[i];
+    el.classList.remove("ok", "no", "almost");
+    if (!v.trim()) { empty++; el.classList.add("no"); wrong.push((i + 1) + ": (κενό) → " + a); return; }
+    if (norm(v) === norm(a)) { ok++; el.classList.add("ok"); return; }
+    if (deUml(v) === deUml(a)) { almost++; el.classList.add("almost"); wrong.push((i + 1) + ": " + v.trim() + " → " + a + " (Umlaut/ß)"); return; }
+    el.classList.add("no"); wrong.push((i + 1) + ": " + v.trim() + " → " + a);
+  });
+  const total = inputs.length;
+  const r = document.getElementById("result");
+  r.hidden = false;
+  r.innerHTML = "<b>" + ok + " από " + total + "</b> σωστά" +
+    (almost ? " · " + almost + " σχεδόν (πρόσεξε ä ö ü ß, πορτοκαλί)" : "") +
+    (empty ? " · " + empty + (empty === 1 ? " κενό" : " κενά") : "") +
+    ".<br>Τα κόκκινα μπορείς να τα διορθώσεις και να ξαναπατήσεις «Έλεγχος». " +
+    '<button class="btn sec" id="show" type="button" style="margin-top:8px">Δείξε μου τις σωστές λέξεις</button> ' +
+    '<button class="btn" id="fullBtn" type="button" style="margin-top:8px">📄 Το κείμενο ολόκληρο</button>';
+  document.getElementById("fullBtn").onclick = showFull;
+  if (!document.getElementById("full").hidden) showFull();
+  document.getElementById("show").onclick = () => {
+    inputs.forEach((el, i) => { if (!el.classList.contains("ok")) { const s = el.nextElementSibling; s.textContent = "→ " + ANSWERS[i]; s.hidden = false; } });
+  };
+  r.scrollIntoView({ behavior: "smooth", block: "center" });
+  if (REPORT_URL) {
+    const body = { name, thema: THEMA, correct: ok, almost, empty, total, wrong: wrong.join("\n"), minutes: Math.round((Date.now() - t0) / 60000), attempt: tries };
+    try { fetch(REPORT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body), keepalive: true }).catch(() => {}); } catch (e) {}
+  }
+});
+</script>
+</body>
+</html>
