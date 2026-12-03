@@ -1,0 +1,2851 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<title>B2 Paket 1 · Karten</title>
+<link rel="stylesheet" href="/webfonts/fonts.css">
+<style>
+/* Layout: one narrow column, a single index card in the middle, a five-slot card box (Leitner) as the progress picture */
+:root {
+  --bg: #eef1f6;
+  --card: #ffffff;
+  --ink: #1d2a44;
+  --muted: #5b6782;
+  --line: #d5dbe7;
+  --accent: #2f5bd3;
+  --accent-ink: #ffffff;
+  --marker: #ffe27a;
+  --good: #1f8a5b;
+  --good-bg: #e2f4ea;
+  --bad: #b5374a;
+  --bad-bg: #fbe6e9;
+  --display: "Comfortaa", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Commissioner", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121826; --card: #1b2335; --ink: #e6ebf5; --muted: #9aa6bf; --line: #2e3a52;
+    --accent: #7c9cff; --accent-ink: #0f1525; --marker: #6b5a12;
+    --good: #5fd39a; --good-bg: #173326; --bad: #ff8a9b; --bad-bg: #3a1c23;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121826; --card: #1b2335; --ink: #e6ebf5; --muted: #9aa6bf; --line: #2e3a52;
+  --accent: #7c9cff; --accent-ink: #0f1525; --marker: #6b5a12;
+  --good: #5fd39a; --good-bg: #173326; --bad: #ff8a9b; --bad-bg: #3a1c23;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 40px;
+}
+.wrap { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+header { display: flex; flex-direction: column; gap: 4px; }
+.eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+h1 { font-family: var(--display); font-size: 26px; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-size: 20px; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+
+.box { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.slot { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 6px; text-align: center; display: flex; flex-direction: column; gap: 2px; }
+.slot b { font-size: 22px; font-variant-numeric: tabular-nums; }
+.slot span { font-size: 11px; color: var(--muted); line-height: 1.3; }
+.slot.new { border-style: dashed; }
+
+.today { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+.nums { display: flex; gap: 24px; flex-wrap: wrap; }
+.nums div { display: flex; flex-direction: column; }
+.nums b { font-size: 28px; font-variant-numeric: tabular-nums; font-family: var(--display); }
+.nums span { font-size: 13px; color: var(--muted); }
+
+button { font: inherit; cursor: pointer; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 12px 16px; min-height: 46px; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+button.primary:disabled { opacity: .45; cursor: default; }
+button.link { border: none; background: none; color: var(--muted); padding: 6px 0; min-height: 0; text-decoration: underline; font-size: 14px; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 20px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 6px 22px rgba(20, 30, 60, .07); position: relative; }
+.card::before { content: ""; position: absolute; left: 0; right: 0; top: 52px; border-top: 1px solid var(--line); }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 28px; font-size: 13px; color: var(--muted); }
+.tag { background: var(--bg); border-radius: 999px; padding: 3px 10px; font-weight: 600; }
+.prompt { font-size: 15px; color: var(--muted); }
+.front { font-family: var(--display); font-size: 34px; font-weight: 700; line-height: 1.25; word-break: break-word; }
+.front mark { background: linear-gradient(transparent 55%, var(--marker) 55%); color: inherit; padding: 0 2px; }
+.front.small { font-size: 22px; font-family: var(--body); font-weight: 600; }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+.opts button { font-size: 17px; font-weight: 600; }
+.opts button.right { background: var(--good-bg); border-color: var(--good); color: var(--good); }
+.opts button.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+input[type=text] { width: 100%; font: inherit; font-size: 18px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.keys { display: flex; gap: 8px; flex-wrap: wrap; }
+.keys button { min-width: 46px; padding: 8px 12px; font-size: 17px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+.row > button { flex: 1 1 140px; }
+.feedback { border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.feedback.ok { background: var(--good-bg); }
+.feedback.no { background: var(--bad-bg); }
+.feedback .verdict { font-weight: 700; }
+.feedback.ok .verdict { color: var(--good); }
+.feedback.no .verdict { color: var(--bad); }
+.answer { font-weight: 700; font-size: 18px; }
+.back { font-size: 17px; }
+.progress { height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; }
+.progress i { display: block; height: 100%; background: var(--accent); width: 0; transition: width .3s; }
+.handouts { display: flex; flex-direction: column; gap: 8px; }
+.handout { display: flex; gap: 12px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; cursor: pointer; }
+.handout input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); flex: none; }
+.handout span { display: flex; flex-direction: column; min-width: 0; }
+.handout small { color: var(--muted); font-size: 13px; }
+footer { font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
+.confirm { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { .progress i { transition: none; } }
+@media (max-width: 420px) { .front { font-size: 28px; } .slot b { font-size: 18px; } }
+[hidden] { display: none !important; }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">B2 Paket 1 · Lückentexte und Fehlerkorrekturen</span>
+    <h1>Οι κάρτες σου</h1>
+  </header>
+
+  <section id="home" class="wrap" style="max-width:none">
+    <form class="today" id="nameBox" hidden>
+      <h2>Πώς σε λένε;</h2>
+      <p>Γράψε το όνομά σου, για να βλέπω ποιοι κάνουν κάρτες και να σε βοηθώ όπου δυσκολεύεσαι. Κλεάνθη</p>
+      <input type="text" id="nameInput" maxlength="60" autocomplete="given-name" placeholder="π.χ. Μαρία Π." aria-label="Το όνομά σου">
+      <div class="row"><button type="submit" class="primary">Αποθήκευση</button><button type="button" id="nameSkip">Χωρίς όνομα</button></div>
+      <p class="muted" style="font-size:13px">Μετά από κάθε συνεδρία στέλνεται στην Κλεάνθη μόνο: το όνομα, η μέρα, πόσες κάρτες έκανες και ποιες σου ξέφυγαν. Η πρόοδός σου μένει σε αυτή τη συσκευή. Χωρίς όνομα δεν στέλνεται τίποτα. <a id="privacyLink" href="#" target="_blank" rel="noopener">Datenschutz</a></p>
+    </form>
+    <div class="today">
+      <div class="nums">
+        <div><b id="nDue">0</b><span>για επανάληψη σήμερα</span></div>
+        <div><b id="nNew">0</b><span>νέες κάρτες σήμερα</span></div>
+      </div>
+      <p id="homeMsg" class="muted"></p>
+      <button id="start" class="primary">Ξεκίνα</button>
+    </div>
+
+    <div class="wrap" style="max-width:none; gap:8px">
+      <h2>Ποιες Wochen έχεις κάνει;</h2>
+      <p class="muted" style="font-size:14px">Τσέκαρε τις Wochen που δούλεψες με τα Begleithefte (Lückentext + Fehlerkorrektur). Καινούργιες κάρτες μπαίνουν μόνο από αυτές.</p>
+      <div id="handouts" class="handouts"></div>
+    </div>
+
+    <div class="wrap" style="max-width:none; gap:8px">
+      <h2>Το κουτί σου</h2>
+      <div class="box" id="box"></div>
+      <p class="muted" style="font-size:14px">Κάθε κάρτα που απαντάς σωστά πάει ένα κουτί δεξιά και ξαναβγαίνει αργότερα: σε 1, 3, 7, 16 και μετά σε 35 μέρες. Αν τη ξεχάσεις, γυρνά στο πρώτο κουτί. Έτσι επαναλαμβάνεις κάθε κάρτα τη στιγμή που πας να την ξεχάσεις.</p>
+    </div>
+  </section>
+
+  <section id="study" hidden>
+    <div class="wrap" style="max-width:none; gap:12px">
+      <div class="progress"><i id="bar"></i></div>
+      <div class="card" id="card"></div>
+      <button class="link" id="quit">Σταμάτα για τώρα</button>
+    </div>
+  </section>
+
+  <section id="done" hidden>
+    <div class="today">
+      <h2>Τελείωσες για σήμερα!</h2>
+      <p id="doneMsg"></p>
+      <p>Ξαναέλα αύριο. Λίγα λεπτά κάθε μέρα κάνουν πολύ περισσότερα από μία ώρα μια φορά την εβδομάδα.</p>
+      <p>Bis bald, Κλεάνθη</p>
+      <button id="back">Πίσω στο κουτί</button>
+    </div>
+  </section>
+
+  <footer>
+    <span id="saveNote">Η πρόοδός σου αποθηκεύεται σε αυτή τη συσκευή.</span>
+    <div class="confirm" id="nameRow" hidden><span id="nameShown"></span><button class="link" id="nameChange">αλλαγή</button></div>
+    <div class="confirm" id="resetRow"><button class="link" id="reset">Μηδένισε την πρόοδο</button></div>
+  </footer>
+</div>
+
+<script>
+// Κάρτες B2 Paket 1 · Karten: πηγή cards/paket1/*.json (make_cards.py)
+const CARDS = [];
+const HANDOUTS = [];
+const EXTRA = [
+ {
+  "id": "P1-W1",
+  "title": "Woche 1 · Kinderarmut · Ein Konto bei der Bank",
+  "week": "Lückentext 1 + Fehlerkorrektur 1",
+  "cards": [
+   {
+    "id": "p1w1-es-fehlt-an-dat-gr",
+    "tag": "Lückentext 1",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "λείπει (κάτι) <small>(με es)<\/small>",
+    "answers": [
+     "es fehlt an"
+    ],
+    "explain": "<b>es fehlt an + Dat.<\/b> · Den Kindern fehlt es an einer warmen Mahlzeit."
+   },
+   {
+    "id": "p1w1-die-mahlzeit-en-gr",
+    "tag": "Lückentext 1",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "το γεύμα",
+    "answers": [
+     "die mahlzeit"
+    ],
+    "explain": "<b>die Mahlzeit, -en<\/b> · das Mahl = γεύμα + die Zeit",
+    "alsoOk": [
+     "mahlzeit"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Mahlzeit<\/b>."
+   },
+   {
+    "id": "p1w1-unterhalb-gen-gr",
+    "tag": "Lückentext 1",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "κάτω από",
+    "answers": [
+     "unterhalb"
+    ],
+    "explain": "<b>unterhalb + Gen.<\/b> · Αντίθετο: oberhalb"
+   },
+   {
+    "id": "p1w1-die-armutsgrenze-n-gr",
+    "tag": "Lückentext 1",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "το όριο της φτώχειας",
+    "answers": [
+     "die armutsgrenze"
+    ],
+    "explain": "<b>die Armutsgrenze, -n<\/b> · die Armut + die Grenze",
+    "alsoOk": [
+     "armutsgrenze"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Armutsgrenze<\/b>."
+   },
+   {
+    "id": "p1w1-tendenz-steigend-gr",
+    "tag": "Lückentext 1",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "με ανοδική τάση",
+    "answers": [
+     "tendenz steigend"
+    ],
+    "explain": "<b>Tendenz steigend<\/b> · die Tendenz, -en = η τάση"
+   },
+   {
+    "id": "p1w1-das-hilfsprojekt-e-gr",
+    "tag": "Lückentext 1",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "το πρόγραμμα βοήθειας",
+    "answers": [
+     "das hilfsprojekt"
+    ],
+    "explain": "<b>das Hilfsprojekt, -e<\/b> · die Hilfe + das Projekt",
+    "alsoOk": [
+     "hilfsprojekt"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>das Hilfsprojekt<\/b>."
+   },
+   {
+    "id": "p1w1-sich-etwas-leisten-koennen-gr",
+    "tag": "Lückentext 1",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "έχω την οικονομική δυνατότητα για κάτι",
+    "answers": [
+     "sich etwas leisten können"
+    ],
+    "explain": "<b>sich etwas leisten können<\/b> · Ich kann mir das nicht leisten."
+   },
+   {
+    "id": "p1w1-es-fehlt-an-dat-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "Hier fehlt es ___ allem.",
+    "options": [
+     "an + Dat.",
+     "an + Akk.",
+     "für + Akk.",
+     "von + Dat."
+    ],
+    "answer": "an + Dat.",
+    "explain": "<b>es fehlt an + Dat.<\/b> · Den Kindern fehlt es an einer warmen Mahlzeit."
+   },
+   {
+    "id": "p1w1-alleinerziehend-gr",
+    "tag": "Lückentext 1",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "μόνος γονέας (που μεγαλώνει μόνος το παιδί)",
+    "answers": [
+     "alleinerziehend"
+    ],
+    "explain": "<b>alleinerziehend<\/b> · erziehen = ανατρέφω"
+   },
+   {
+    "id": "p1w1-die-mahlzeit-en-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Mahlzeit",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Mahlzeit<\/b>, -en. Σύνθετη λέξη: το τελευταίο κομμάτι αποφασίζει, <b>die Zeit<\/b>."
+   },
+   {
+    "id": "p1w1-die-schulden-pl-gr",
+    "tag": "Lückentext 1",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "τα χρέη",
+    "answers": [
+     "die schulden"
+    ],
+    "explain": "<b>die Schulden (Pl.)<\/b> · Schulden haben / machen"
+   },
+   {
+    "id": "p1w1-unterhalb-gen-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "___ der Armutsgrenze",
+    "options": [
+     "unterhalb + Dat.",
+     "unterhalb + Gen.",
+     "unter + Akk.",
+     "unterhalb + Akk."
+    ],
+    "answer": "unterhalb + Gen.",
+    "explain": "<b>unterhalb + Gen.<\/b> · Αντίθετο: oberhalb"
+   },
+   {
+    "id": "p1w1-die-nachhilfe-gr",
+    "tag": "Lückentext 1",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "τα ιδιαίτερα μαθήματα",
+    "answers": [
+     "die nachhilfe"
+    ],
+    "explain": "<b>die Nachhilfe<\/b> · Nachhilfe geben / nehmen",
+    "alsoOk": [
+     "nachhilfe"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Nachhilfe<\/b>."
+   },
+   {
+    "id": "p1w1-die-armutsgrenze-n-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Armutsgrenze",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Armutsgrenze<\/b>, -n. Σύνθετη λέξη: το τελευταίο κομμάτι αποφασίζει, <b>die Grenze<\/b>."
+   },
+   {
+    "id": "p1w1-die-hausaufgabenbetreuung-gr",
+    "tag": "Lückentext 1",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "η βοήθεια στα μαθήματα του σπιτιού",
+    "answers": [
+     "die hausaufgabenbetreuung"
+    ],
+    "explain": "<b>die Hausaufgabenbetreuung<\/b> · betreuen = φροντίζω, επιβλέπω",
+    "alsoOk": [
+     "hausaufgabenbetreuung"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Hausaufgabenbetreuung<\/b>."
+   },
+   {
+    "id": "p1w1-leiden-unter-dat-gr",
+    "tag": "Lückentext 1",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "υποφέρω από",
+    "answers": [
+     "leiden unter"
+    ],
+    "explain": "<b>leiden unter + Dat.<\/b> · litt, hat gelitten"
+   },
+   {
+    "id": "p1w1-das-hilfsprojekt-e-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Hilfsprojekt",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "das",
+    "explain": "<b>das Hilfsprojekt<\/b>, -e. Σύνθετη λέξη: το τελευταίο κομμάτι αποφασίζει, <b>das Projekt<\/b>."
+   },
+   {
+    "id": "p1w1-seelisch-gr",
+    "tag": "Lückentext 1",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "ψυχικός",
+    "answers": [
+     "seelisch"
+    ],
+    "explain": "<b>seelisch<\/b> · die Seele = η ψυχή"
+   },
+   {
+    "id": "p1w1-jemanden-in-die-arme-nehmen-gr",
+    "tag": "Lückentext 1",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "αγκαλιάζω",
+    "answers": [
+     "jemanden in die arme nehmen",
+     "in die arme nehmen"
+    ],
+    "explain": "<b>jemanden in die Arme nehmen<\/b> · in + Akk.: διαβολάκι (βάζω μέσα στην αγκαλιά)"
+   },
+   {
+    "id": "p1w1-zugeben-gr",
+    "tag": "Lückentext 1",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "παραδέχομαι",
+    "answers": [
+     "zugeben"
+    ],
+    "explain": "<b>zugeben<\/b> · gab zu, hat zugegeben"
+   },
+   {
+    "id": "p1w1-die-stelle-n-gr",
+    "tag": "Lückentext 1",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "η υπηρεσία, ο φορέας <small>(εδώ: όχι η θέση εργασίας)<\/small>",
+    "answers": [
+     "die stelle"
+    ],
+    "explain": "<b>die Stelle, -n<\/b> · Συνήθως: η θέση (εργασίας)",
+    "alsoOk": [
+     "stelle"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Stelle<\/b>."
+   },
+   {
+    "id": "p1w1-die-nachhilfe-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Nachhilfe",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Nachhilfe<\/b>."
+   },
+   {
+    "id": "p1w1-versagen-gr",
+    "tag": "Lückentext 1",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "αποτυγχάνω (για κράτος, υπηρεσίες)",
+    "answers": [
+     "versagen"
+    ],
+    "explain": "<b>versagen<\/b> · das Versagen = η αποτυχία"
+   },
+   {
+    "id": "p1w1-die-hausaufgabenbetreuung-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Hausaufgabenbetreuung",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Hausaufgabenbetreuung<\/b>. Όλες οι λέξεις σε <b>-ung<\/b> είναι θηλυκές: die."
+   },
+   {
+    "id": "p1w1-die-perspektive-n-gr",
+    "tag": "Lückentext 1",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο και την πρόθεση.",
+    "front": "η προοπτική",
+    "answers": [
+     "die perspektive"
+    ],
+    "explain": "<b>die Perspektive, -n<\/b> · Perspektiven für + Akk.",
+    "alsoOk": [
+     "perspektive"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Perspektive<\/b>."
+   },
+   {
+    "id": "p1w1-leiden-unter-dat-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "leiden ___ der Armut",
+    "options": [
+     "unter + Akk.",
+     "für + Akk.",
+     "aus + Dat.",
+     "unter + Dat."
+    ],
+    "answer": "unter + Dat.",
+    "explain": "<b>leiden unter + Dat.<\/b> · litt, hat gelitten"
+   },
+   {
+    "id": "p1w1-sehr-geehrte-damen-und-herren-gr",
+    "tag": "Fehlerkorrektur 1",
+    "type": "type",
+    "prompt": "Γράψε τη φράση στα Γερμανικά.",
+    "front": "Προσφώνηση, όταν δεν ξέρεις όνομα",
+    "answers": [
+     "sehr geehrte damen und herren"
+    ],
+    "explain": "<b>Sehr geehrte Damen und Herren,<\/b> · Απευθύνεσαι σε όλους: Damen, πληθυντικός."
+   },
+   {
+    "id": "p1w1-seit-einem-monat-gr",
+    "tag": "Fehlerkorrektur 1",
+    "type": "type",
+    "prompt": "Γράψε τη φράση στα Γερμανικά.",
+    "front": "εδώ και έναν μήνα",
+    "answers": [
+     "seit einem monat"
+    ],
+    "explain": "<b>seit einem Monat<\/b> · der Monat · seit + Dativ: seit einem Monat."
+   },
+   {
+    "id": "p1w1-jemanden-in-die-arme-nehmen-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "jemanden ___ die Arme nehmen",
+    "options": [
+     "in + Akk.",
+     "in + Dat.",
+     "auf + Akk.",
+     "an + Akk."
+    ],
+    "answer": "in + Akk.",
+    "explain": "<b>jemanden in die Arme nehmen<\/b> · in + Akk.: διαβολάκι (βάζω μέσα στην αγκαλιά)"
+   },
+   {
+    "id": "p1w1-da-wende-ich-mich-mit-der-frage--gr",
+    "tag": "Fehlerkorrektur 1",
+    "type": "type",
+    "prompt": "Γράψε τη φράση στα Γερμανικά.",
+    "front": "… απευθύνομαι σε εσάς με την ερώτηση αν … <small>(μετά από δευτερεύουσα με Da: ξεκίνα με το ρήμα)<\/small>",
+    "answers": [
+     "wende ich mich mit der frage an sie ob",
+     "ich wende mich mit der frage an sie ob"
+    ],
+    "explain": "<b>Da …, wende ich mich mit der Frage an Sie, ob …<\/b> · sich wenden an + Akkusativ: an Sie."
+   },
+   {
+    "id": "p1w1-am-liebsten-waere-mir-gr",
+    "tag": "Fehlerkorrektur 1",
+    "type": "type",
+    "prompt": "Γράψε τη φράση στα Γερμανικά.",
+    "front": "Θα προτιμούσα … <small>(κατά λέξη: το πιο ευχάριστο θα ήταν σε μένα)<\/small>",
+    "answers": [
+     "am liebsten wäre mir"
+    ],
+    "explain": "<b>Am liebsten wäre mir …<\/b> · Am liebsten wäre mir ein Girokonto."
+   },
+   {
+    "id": "p1w1-die-stelle-n-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Stelle",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Stelle<\/b>, -n."
+   },
+   {
+    "id": "p1w1-haette-ich-die-moeglichkeit-zu-gr",
+    "tag": "Fehlerkorrektur 1",
+    "type": "type",
+    "prompt": "Γράψε τη φράση στα Γερμανικά.",
+    "front": "θα είχα τη δυνατότητα να …",
+    "answers": [
+     "ich hätte die möglichkeit zu",
+     "hätte ich die möglichkeit zu",
+     "ich hätte die möglichkeit"
+    ],
+    "explain": "<b>hätte ich die Möglichkeit, … zu …<\/b> · denn dadurch hätte ich die Möglichkeit, alles per Scheck zu bezahlen."
+   },
+   {
+    "id": "p1w1-darueber-hinaus-wuerde-ich-gern--gr",
+    "tag": "Fehlerkorrektur 1",
+    "type": "type",
+    "prompt": "Γράψε τη φράση στα Γερμανικά.",
+    "front": "Επιπλέον θα ήθελα να μάθω αν …",
+    "answers": [
+     "darüber hinaus würde ich gern wissen ob"
+    ],
+    "explain": "<b>Darüber hinaus würde ich gern wissen, ob …<\/b> · hätte gern + ουσιαστικό (Ich hätte gern eine Auskunft). Με ρήμα: Ich würde / möchte gern wissen.",
+    "alsoOk": [
+     "darüber hinaus möchte ich gern wissen ob"
+    ],
+    "alsoNote": "Σωστό κι αυτό. Στο γράμμα: <b>würde ich gern wissen<\/b>."
+   },
+   {
+    "id": "p1w1-die-perspektive-n-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Perspektive",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Perspektive<\/b>, -n."
+   },
+   {
+    "id": "p1w1-die-perspektive-n-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "Perspektiven ___ die Zukunft",
+    "options": [
+     "nach + Dat.",
+     "an + Dat.",
+     "für + Akk.",
+     "von + Dat."
+    ],
+    "answer": "für + Akk.",
+    "explain": "<b>die Perspektive, -n<\/b> · Perspektiven für + Akk."
+   },
+   {
+    "id": "p1w1-fk-datum-den",
+    "type": "choice",
+    "front": "Trier, ___ 12. September 2016",
+    "options": [
+     "den",
+     "der",
+     "am"
+    ],
+    "answer": "den",
+    "explain": "Τόπος και ημερομηνία στο γράμμα: <b>Trier, den 12. September 2016<\/b>.",
+    "tag": "Fehlerkorrektur 1"
+   },
+   {
+    "id": "p1w1-fuer-eine-baldige-antwort-waere--gr",
+    "tag": "Fehlerkorrektur 1",
+    "type": "type",
+    "prompt": "Γράψε τη φράση στα Γερμανικά.",
+    "front": "Θα σας ήμουν πολύ ευγνώμων για μια σύντομη απάντηση.",
+    "answers": [
+     "für eine baldige antwort wäre ich ihnen sehr dankbar"
+    ],
+    "explain": "<b>Für eine baldige Antwort wäre ich Ihnen sehr dankbar.<\/b> · Το κλείσιμο σε κάθε επίσημο γράμμα."
+   },
+   {
+    "id": "p1w1-mit-freundlichen-gruessen-gr",
+    "tag": "Fehlerkorrektur 1",
+    "type": "type",
+    "prompt": "Γράψε τη φράση στα Γερμανικά.",
+    "front": "Χαιρετισμός στο τέλος του επίσημου γράμματος",
+    "answers": [
+     "mit freundlichen grüßen"
+    ],
+    "explain": "<b>Mit freundlichen Grüßen<\/b>"
+   },
+   {
+    "id": "p1w1-da-wende-ich-mich-mit-der-frage--prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "Ich wende mich ___ Sie.",
+    "options": [
+     "für + Akk.",
+     "an + Akk.",
+     "zu + Dat.",
+     "an + Dat."
+    ],
+    "answer": "an + Akk.",
+    "explain": "<b>Da …, wende ich mich mit der Frage an Sie, ob …<\/b> · sich wenden an + Akkusativ: an Sie."
+   },
+   {
+    "id": "p1w1-fk-da-denn",
+    "type": "choice",
+    "front": "___ ich in Trier bleiben möchte, wende ich mich mit der Frage an Sie, …",
+    "options": [
+     "Da",
+     "Denn"
+    ],
+    "answer": "Da",
+    "explain": "Το denn είναι κρίκος: δεν ρίχνει το ρήμα στο τέλος. Εδώ το möchte είναι στο τέλος, άρα χρειάζεται καταπακτή: <b>Da<\/b> (ή Weil).",
+    "tag": "Fehlerkorrektur 1"
+   },
+   {
+    "id": "p1w1-fk-um-zu",
+    "type": "choice",
+    "front": "Kann ich Ihnen einen Dauerauftrag erteilen, ___ monatliche Rechnungen ___ bezahlen?",
+    "options": [
+     "um … zu",
+     "damit … (ρήμα στο τέλος)"
+    ],
+    "answer": "um … zu",
+    "explain": "Ίδιο υποκείμενο (ich): <b>um … zu<\/b> + απαρέμφατο. Το damit θέλει δικό του υποκείμενο και ρήμα στο τέλος.",
+    "tag": "Fehlerkorrektur 1"
+   }
+  ]
+ },
+ {
+  "id": "P1-W2",
+  "title": "Woche 2 · Rollenverteilung · Ein Zimmer im Studentenwohnheim",
+  "week": "Lückentext 2 + Fehlerkorrektur 2",
+  "cards": [
+   {
+    "id": "p1w2-die-rollenverteilung-gr",
+    "tag": "Lückentext 2",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "ο καταμερισμός των ρόλων",
+    "answers": [
+     "die rollenverteilung"
+    ],
+    "explain": "<b>die Rollenverteilung<\/b> · die Rolle + verteilen",
+    "alsoOk": [
+     "rollenverteilung"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Rollenverteilung<\/b>."
+   },
+   {
+    "id": "p1w2-unzufrieden-mit-dat-gr",
+    "tag": "Lückentext 2",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "δυσαρεστημένος με",
+    "answers": [
+     "unzufrieden mit"
+    ],
+    "explain": "<b>unzufrieden mit + Dat.<\/b> · Αντίθετο: zufrieden mit"
+   },
+   {
+    "id": "p1w2-der-ernaehrer-gr",
+    "tag": "Lückentext 2",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "αυτός που συντηρεί οικονομικά την οικογένεια",
+    "answers": [
+     "der ernährer"
+    ],
+    "explain": "<b>der Ernährer, -<\/b> · ernähren = τρέφω, συντηρώ",
+    "alsoOk": [
+     "ernährer"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>der Ernährer<\/b>."
+   },
+   {
+    "id": "p1w2-verteilt-sein-gr",
+    "tag": "Lückentext 2",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "είμαι μοιρασμένος",
+    "answers": [
+     "verteilt sein"
+    ],
+    "explain": "<b>verteilt sein<\/b> · verteilen = μοιράζω"
+   },
+   {
+    "id": "p1w2-sich-beschaeftigen-mit-dat-gr",
+    "tag": "Lückentext 2",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "ασχολούμαι με",
+    "answers": [
+     "sich beschäftigen mit",
+     "sich mit beschäftigen"
+    ],
+    "explain": "<b>sich beschäftigen mit + Dat.<\/b> · στον προσωπικό σου πίνακα"
+   },
+   {
+    "id": "p1w2-der-haushalt-e-gr",
+    "tag": "Lückentext 2",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "το νοικοκυριό",
+    "answers": [
+     "der haushalt"
+    ],
+    "explain": "<b>der Haushalt, -e<\/b> · den Haushalt machen",
+    "alsoOk": [
+     "haushalt"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>der Haushalt<\/b>."
+   },
+   {
+    "id": "p1w2-dagegen-gr",
+    "tag": "Lückentext 2",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "αντιθέτως <small>(μία λέξη, στη μέση της πρότασης)<\/small>",
+    "answers": [
+     "dagegen"
+    ],
+    "explain": "<b>dagegen<\/b> · Στη μέση της πρότασης: «το δεύτερο, αντιθέτως, …»"
+   },
+   {
+    "id": "p1w2-die-rollenverteilung-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Rollenverteilung",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Rollenverteilung<\/b>. Όλες οι λέξεις σε <b>-ung<\/b> είναι θηλυκές: die."
+   },
+   {
+    "id": "p1w2-sich-etwas-teilen-gr",
+    "tag": "Lückentext 2",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "μοιράζομαι κάτι (με κάποιον)",
+    "answers": [
+     "sich etwas teilen"
+    ],
+    "explain": "<b>sich etwas teilen<\/b> · Wir teilen uns die Arbeit."
+   },
+   {
+    "id": "p1w2-unzufrieden-mit-dat-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "Sie ist ___ ihrer Arbeit unzufrieden.",
+    "options": [
+     "von + Dat.",
+     "für + Akk.",
+     "mit + Dat.",
+     "an + Dat."
+    ],
+    "answer": "mit + Dat.",
+    "explain": "<b>unzufrieden mit + Dat.<\/b> · Αντίθετο: zufrieden mit"
+   },
+   {
+    "id": "p1w2-die-erziehung-gr",
+    "tag": "Lückentext 2",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "η ανατροφή",
+    "answers": [
+     "die erziehung"
+    ],
+    "explain": "<b>die Erziehung<\/b> · erziehen = ανατρέφω",
+    "alsoOk": [
+     "erziehung"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Erziehung<\/b>."
+   },
+   {
+    "id": "p1w2-der-ernaehrer-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Ernährer",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "der",
+    "explain": "<b>der Ernährer<\/b> (ίδιος πληθυντικός)."
+   },
+   {
+    "id": "p1w2-lediglich-gr",
+    "tag": "Lückentext 2",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "μόνο, απλώς <small>(επίσημο, όχι nur)<\/small>",
+    "answers": [
+     "lediglich"
+    ],
+    "explain": "<b>lediglich<\/b> · = nur (πιο επίσημο)"
+   },
+   {
+    "id": "p1w2-halbtags-gr",
+    "tag": "Lückentext 2",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "μισή μέρα (για δουλειά)",
+    "answers": [
+     "halbtags"
+    ],
+    "explain": "<b>halbtags<\/b> · halbtags arbeiten"
+   },
+   {
+    "id": "p1w2-sich-beschaeftigen-mit-dat-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "Er beschäftigt sich viel ___ den Kindern.",
+    "options": [
+     "mit + Dat.",
+     "über + Akk.",
+     "an + Dat.",
+     "für + Akk."
+    ],
+    "answer": "mit + Dat.",
+    "explain": "<b>sich beschäftigen mit + Dat.<\/b> · στον προσωπικό σου πίνακα"
+   },
+   {
+    "id": "p1w2-die-teilzeit-gr",
+    "tag": "Lückentext 2",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "η μερική απασχόληση",
+    "answers": [
+     "die teilzeit"
+    ],
+    "explain": "<b>die Teilzeit<\/b> · Teilzeit arbeiten · Αντίθετο: die Vollzeit",
+    "alsoOk": [
+     "teilzeit"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Teilzeit<\/b>."
+   },
+   {
+    "id": "p1w2-der-haushalt-e-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Haushalt",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "der",
+    "explain": "<b>der Haushalt<\/b>, -e. Σύνθετη λέξη: το τελευταίο κομμάτι αποφασίζει, <b>der Halt<\/b>."
+   },
+   {
+    "id": "p1w2-am-ehesten-gr",
+    "tag": "Lückentext 2",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "πιο πιθανά, πιο εύκολα",
+    "answers": [
+     "am ehesten"
+    ],
+    "explain": "<b>am ehesten<\/b> · eher = μάλλον, νωρίτερα"
+   },
+   {
+    "id": "p1w2-sich-kuemmern-um-akk-gr",
+    "tag": "Lückentext 2",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "φροντίζω, ασχολούμαι με",
+    "answers": [
+     "sich kümmern um",
+     "sich um kümmern"
+    ],
+    "explain": "<b>sich kümmern um + Akk.<\/b> · στον προσωπικό σου πίνακα"
+   },
+   {
+    "id": "p1w2-mithelfen-gr",
+    "tag": "Lückentext 2",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "βοηθάω κι εγώ",
+    "answers": [
+     "mithelfen"
+    ],
+    "explain": "<b>mithelfen<\/b> · hilft mit, hat mitgeholfen"
+   },
+   {
+    "id": "p1w2-die-erziehung-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Erziehung",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Erziehung<\/b>. Όλες οι λέξεις σε <b>-ung<\/b> είναι θηλυκές: die."
+   },
+   {
+    "id": "p1w2-ausbleiben-gr",
+    "tag": "Lückentext 2",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "δεν έρχομαι, δεν συμβαίνει",
+    "answers": [
+     "ausbleiben"
+    ],
+    "explain": "<b>ausbleiben<\/b> · blieb aus, ist ausgeblieben"
+   },
+   {
+    "id": "p1w2-der-nachwuchs-gr",
+    "tag": "Lückentext 2",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "τα παιδιά, η νέα γενιά",
+    "answers": [
+     "der nachwuchs"
+    ],
+    "explain": "<b>der Nachwuchs<\/b> · Μόνο ενικός",
+    "alsoOk": [
+     "nachwuchs"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>der Nachwuchs<\/b>."
+   },
+   {
+    "id": "p1w2-gelten-fuer-akk-gr",
+    "tag": "Lückentext 2",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "ισχύω για",
+    "answers": [
+     "gelten für"
+    ],
+    "explain": "<b>gelten für + Akk.<\/b> · gilt, galt, hat gegolten"
+   },
+   {
+    "id": "p1w2-die-teilzeit-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Teilzeit",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Teilzeit<\/b>."
+   },
+   {
+    "id": "p1w2-vorprogrammiert-gr",
+    "tag": "Lückentext 2",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "αναπόφευκτος, προδιαγεγραμμένος",
+    "answers": [
+     "vorprogrammiert"
+    ],
+    "explain": "<b>vorprogrammiert<\/b> · Konflikte sind vorprogrammiert."
+   },
+   {
+    "id": "p1w2-die-ursache-n-gr",
+    "tag": "Lückentext 2",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "η αιτία",
+    "answers": [
+     "die ursache"
+    ],
+    "explain": "<b>die Ursache, -n<\/b>",
+    "alsoOk": [
+     "ursache"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Ursache<\/b>."
+   },
+   {
+    "id": "p1w2-sich-kuemmern-um-akk-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "Wer kümmert sich ___ den Haushalt?",
+    "options": [
+     "an + Dat.",
+     "um + Akk.",
+     "für + Akk.",
+     "um + Dat."
+    ],
+    "answer": "um + Akk.",
+    "explain": "<b>sich kümmern um + Akk.<\/b> · στον προσωπικό σου πίνακα"
+   },
+   {
+    "id": "p1w2-im-rahmen-des-gr",
+    "tag": "Fehlerkorrektur 2",
+    "type": "type",
+    "prompt": "Γράψε τη φράση στα Γερμανικά.",
+    "front": "στο πλαίσιο του …",
+    "answers": [
+     "im rahmen des",
+     "im rahmen"
+    ],
+    "explain": "<b>im Rahmen des …<\/b> · im Rahmen + Genitiv: im Rahmen des Austauschprogramms."
+   },
+   {
+    "id": "p1w2-zu-meiner-grossen-freude-gr",
+    "tag": "Fehlerkorrektur 2",
+    "type": "type",
+    "prompt": "Γράψε τη φράση στα Γερμανικά.",
+    "front": "προς μεγάλη μου χαρά",
+    "answers": [
+     "zu meiner großen freude"
+    ],
+    "explain": "<b>zu meiner großen Freude<\/b> · zu + Dativ: zu meiner großen Freude."
+   },
+   {
+    "id": "p1w2-ist-bei-ihnen-noch-ein-zimmer-zu-gr",
+    "tag": "Fehlerkorrektur 2",
+    "type": "type",
+    "prompt": "Γράψε τη φράση στα Γερμανικά.",
+    "front": "Έχετε ακόμα κάποιο δωμάτιο να διαθέσετε;",
+    "answers": [
+     "ist bei ihnen noch ein zimmer zu vergeben"
+    ],
+    "explain": "<b>Ist bei Ihnen noch ein Zimmer zu vergeben?<\/b> · sein + zu + απαρέμφατο = μπορεί να γίνει. Μπροστά σε ουσιαστικό: ein Zimmer, όχι eins."
+   },
+   {
+    "id": "p1w2-der-nachwuchs-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Nachwuchs",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "der",
+    "explain": "<b>der Nachwuchs<\/b>. Σύνθετη λέξη: το τελευταίο κομμάτι αποφασίζει, <b>der Wuchs<\/b>."
+   },
+   {
+    "id": "p1w2-ich-wuerde-viel-lieber-gr",
+    "tag": "Fehlerkorrektur 2",
+    "type": "type",
+    "prompt": "Γράψε τη φράση στα Γερμανικά.",
+    "front": "Θα προτιμούσα πολύ περισσότερο …",
+    "answers": [
+     "ich würde viel lieber"
+    ],
+    "explain": "<b>Ich würde viel lieber …<\/b> · lieber = συγκριτικός· δυναμώνει με viel, όχι με sehr."
+   },
+   {
+    "id": "p1w2-gelten-fuer-akk-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "Das gilt ___ alle Familien.",
+    "options": [
+     "an + Dat.",
+     "für + Dat.",
+     "für + Akk.",
+     "zu + Dat."
+    ],
+    "answer": "für + Akk.",
+    "explain": "<b>gelten für + Akk.<\/b> · gilt, galt, hat gegolten"
+   },
+   {
+    "id": "p1w2-vielleicht-koennen-sie-mir-auch--gr",
+    "tag": "Fehlerkorrektur 2",
+    "type": "type",
+    "prompt": "Γράψε τη φράση στα Γερμανικά.",
+    "front": "Ίσως μπορείτε επίσης να μου δώσετε (πληροφορίες) …",
+    "answers": [
+     "vielleicht können sie mir auch mitteilen"
+    ],
+    "explain": "<b>Vielleicht können Sie mir auch … mitteilen.<\/b> · mitteilen = ανακοινώνω, γνωστοποιώ"
+   },
+   {
+    "id": "p1w2-ich-danke-im-voraus-fuer-ihre-be-gr",
+    "tag": "Fehlerkorrektur 2",
+    "type": "type",
+    "prompt": "Γράψε τη φράση στα Γερμανικά.",
+    "front": "Σας ευχαριστώ εκ των προτέρων για τον κόπο σας.",
+    "answers": [
+     "ich danke im voraus für ihre bemühungen",
+     "danke im voraus für ihre bemühungen"
+    ],
+    "explain": "<b>Ich danke im Voraus für Ihre Bemühungen.<\/b> · danken für + Akkusativ.",
+    "alsoOk": [
+     "ich danke ihnen im voraus für ihre bemühungen"
+    ],
+    "alsoNote": "Σωστό κι αυτό. Στο γράμμα: <b>(Ich) danke im Voraus für Ihre Bemühungen<\/b>."
+   },
+   {
+    "id": "p1w2-die-ursache-n-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Ursache",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Ursache<\/b>, -n."
+   },
+   {
+    "id": "p1w2-fk-rahmen-des",
+    "type": "choice",
+    "front": "im Rahmen ___ Austauschprogramms Erasmus",
+    "options": [
+     "des",
+     "dem",
+     "vom"
+    ],
+    "answer": "des",
+    "explain": "im Rahmen + <b>Genitiv<\/b>: das Programm, άρα <b>des<\/b> Austauschprogramms.",
+    "tag": "Fehlerkorrektur 2"
+   },
+   {
+    "id": "p1w2-fk-viel-lieber",
+    "type": "choice",
+    "front": "Ich würde ___ lieber in einem Studentenwohnheim wohnen.",
+    "options": [
+     "viel",
+     "sehr"
+    ],
+    "answer": "viel",
+    "explain": "Το lieber είναι συγκριτικός βαθμός και δυναμώνει με <b>viel<\/b>: viel lieber (χωρίς συγκριτικό: sehr gern).",
+    "tag": "Fehlerkorrektur 2"
+   },
+   {
+    "id": "p1w2-fk-dankbar-ihnen",
+    "type": "choice",
+    "front": "Für eine baldige Antwort wäre ich ___ sehr dankbar.",
+    "options": [
+     "Ihnen",
+     "Sie",
+     "Ihr"
+    ],
+    "answer": "Ihnen",
+    "explain": "dankbar sein + <b>Dativ<\/b>: Ich wäre <b>Ihnen<\/b> sehr dankbar.",
+    "tag": "Fehlerkorrektur 2"
+   }
+  ]
+ },
+ {
+  "id": "P1-W3",
+  "title": "Woche 3 · Magersucht bei Männern · Studieren in Deutschland",
+  "week": "Lückentext 3 + Fehlerkorrektur 3",
+  "cards": [
+   {
+    "id": "p1w3-die-magersucht-gr",
+    "tag": "Lückentext 3",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "η νευρική ανορεξία",
+    "answers": [
+     "die magersucht"
+    ],
+    "explain": "<b>die Magersucht<\/b> · mager = αδύνατος + die Sucht",
+    "alsoOk": [
+     "magersucht"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Magersucht<\/b>."
+   },
+   {
+    "id": "p1w3-die-ess-stoerung-en-gr",
+    "tag": "Lückentext 3",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "η διατροφική διαταραχή",
+    "answers": [
+     "die ess-störung",
+     "die essstörung"
+    ],
+    "explain": "<b>die Ess-Störung, -en<\/b> · essen + die Störung (stören)",
+    "alsoOk": [
+     "ess-störung",
+     "essstörung"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Ess-Störung<\/b>."
+   },
+   {
+    "id": "p1w3-in-verbindung-bringen-mit-dat-gr",
+    "tag": "Lückentext 3",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "συνδέω με",
+    "answers": [
+     "in verbindung bringen mit"
+    ],
+    "explain": "<b>in Verbindung bringen mit + Dat.<\/b> · στον προσωπικό σου πίνακα"
+   },
+   {
+    "id": "p1w3-befallen-sein-von-dat-gr",
+    "tag": "Lückentext 3",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "έχω προσβληθεί από (αρρώστια)",
+    "answers": [
+     "befallen sein von"
+    ],
+    "explain": "<b>befallen sein von + Dat.<\/b> · για αρρώστιες"
+   },
+   {
+    "id": "p1w3-der-wandel-gr",
+    "tag": "Lückentext 3",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "η αλλαγή, η μεταβολή <small>(όχι die Veränderung)<\/small>",
+    "answers": [
+     "der wandel"
+    ],
+    "explain": "<b>der Wandel<\/b> · = die Veränderung",
+    "alsoOk": [
+     "wandel"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>der Wandel<\/b>."
+   },
+   {
+    "id": "p1w3-heutzutage-gr",
+    "tag": "Lückentext 3",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "στις μέρες μας",
+    "answers": [
+     "heutzutage"
+    ],
+    "explain": "<b>heutzutage<\/b> · heute + zutage"
+   },
+   {
+    "id": "p1w3-genuegen-gr",
+    "tag": "Lückentext 3",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "αρκώ <small>(χωρίς πρόθημα)<\/small>",
+    "answers": [
+     "genügen"
+    ],
+    "explain": "<b>genügen<\/b> · Es genügt nicht, … zu …"
+   },
+   {
+    "id": "p1w3-die-magersucht-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Magersucht",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Magersucht<\/b>. Σύνθετη λέξη: το τελευταίο κομμάτι αποφασίζει, <b>die Sucht<\/b>."
+   },
+   {
+    "id": "p1w3-gehoeren-zu-dat-gr",
+    "tag": "Lückentext 3",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "ανήκω σε, είμαι μέρος του",
+    "answers": [
+     "gehören zu"
+    ],
+    "explain": "<b>gehören zu + Dat.<\/b> · Zum Bild … gehört …"
+   },
+   {
+    "id": "p1w3-die-ess-stoerung-en-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Ess-Störung",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Ess-Störung<\/b>, -en. Όλες οι λέξεις σε <b>-ung<\/b> είναι θηλυκές: die."
+   },
+   {
+    "id": "p1w3-schlank-gr",
+    "tag": "Lückentext 3",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "λεπτός (θετικά)",
+    "answers": [
+     "schlank"
+    ],
+    "explain": "<b>schlank<\/b> · Αντίθετο: dick"
+   },
+   {
+    "id": "p1w3-in-verbindung-bringen-mit-dat-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "Magersucht bringt man oft ___ Frauen in Verbindung.",
+    "options": [
+     "von + Dat.",
+     "zu + Dat.",
+     "mit + Dat.",
+     "an + Dat."
+    ],
+    "answer": "mit + Dat.",
+    "explain": "<b>in Verbindung bringen mit + Dat.<\/b> · στον προσωπικό σου πίνακα"
+   },
+   {
+    "id": "p1w3-ausgepraegt-gr",
+    "tag": "Lückentext 3",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "έντονος, αναπτυγμένος",
+    "answers": [
+     "ausgeprägt"
+    ],
+    "explain": "<b>ausgeprägt<\/b> · ausgeprägte Muskeln"
+   },
+   {
+    "id": "p1w3-befallen-sein-von-dat-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "Immer mehr Männer sind ___ Ess-Störungen befallen.",
+    "options": [
+     "an + Dat.",
+     "mit + Dat.",
+     "von + Dat.",
+     "aus + Dat."
+    ],
+    "answer": "von + Dat.",
+    "explain": "<b>befallen sein von + Dat.<\/b> · για αρρώστιες"
+   },
+   {
+    "id": "p1w3-sich-etwas-einfallen-lassen-gr",
+    "tag": "Lückentext 3",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "σκαρφίζομαι, βρίσκω τρόπο",
+    "answers": [
+     "sich etwas einfallen lassen"
+    ],
+    "explain": "<b>sich etwas einfallen lassen<\/b> · Mir fällt etwas ein. = Μου έρχεται μια ιδέα."
+   },
+   {
+    "id": "p1w3-der-wandel-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Wandel",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "der",
+    "explain": "<b>der Wandel<\/b>."
+   },
+   {
+    "id": "p1w3-greifen-zu-dat-gr",
+    "tag": "Lückentext 3",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "καταφεύγω σε",
+    "answers": [
+     "greifen zu"
+    ],
+    "explain": "<b>greifen zu + Dat.<\/b> · griff, hat gegriffen"
+   },
+   {
+    "id": "p1w3-die-sucht-suechte-gr",
+    "tag": "Lückentext 3",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "η εξάρτηση",
+    "answers": [
+     "die sucht"
+    ],
+    "explain": "<b>die Sucht, Süchte<\/b> · süchtig = εξαρτημένος",
+    "alsoOk": [
+     "sucht"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Sucht<\/b>."
+   },
+   {
+    "id": "p1w3-stationaer-gr",
+    "tag": "Lückentext 3",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "με νοσηλεία (σε κλινική)",
+    "answers": [
+     "stationär"
+    ],
+    "explain": "<b>stationär<\/b> · Αντίθετο: ambulant"
+   },
+   {
+    "id": "p1w3-gehoeren-zu-dat-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "Sport gehört ___ meinem Alltag.",
+    "options": [
+     "für + Akk.",
+     "an + Akk.",
+     "zu + Akk.",
+     "zu + Dat."
+    ],
+    "answer": "zu + Dat.",
+    "explain": "<b>gehören zu + Dat.<\/b> · Zum Bild … gehört …"
+   },
+   {
+    "id": "p1w3-der-die-betroffene-n-gr",
+    "tag": "Lückentext 3",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "αυτός / αυτή που πάσχει",
+    "answers": [
+     "der betroffene",
+     "die betroffene",
+     "betroffene"
+    ],
+    "explain": "<b>der / die Betroffene, -n<\/b> · κλίνεται σαν επίθετο"
+   },
+   {
+    "id": "p1w3-ausarbeiten-gr",
+    "tag": "Lückentext 3",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "καταρτίζω, επεξεργάζομαι",
+    "answers": [
+     "ausarbeiten"
+    ],
+    "explain": "<b>ausarbeiten<\/b> · einen Plan ausarbeiten"
+   },
+   {
+    "id": "p1w3-auf-alle-faelle-gr",
+    "tag": "Lückentext 3",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "σε κάθε περίπτωση <small>(όχι auf jeden Fall)<\/small>",
+    "answers": [
+     "auf alle fälle"
+    ],
+    "explain": "<b>auf alle Fälle<\/b> · = auf jeden Fall",
+    "alsoOk": [
+     "auf jeden fall"
+    ],
+    "alsoNote": "Σωστό κι αυτό. Το κείμενο όμως έχει <b>auf alle Fälle<\/b>."
+   },
+   {
+    "id": "p1w3-die-heilungschancen-pl-gr",
+    "tag": "Lückentext 3",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "οι πιθανότητες ίασης",
+    "answers": [
+     "die heilungschancen",
+     "heilungschancen"
+    ],
+    "explain": "<b>die Heilungschancen (Pl.)<\/b> · heilen = θεραπεύω"
+   },
+   {
+    "id": "p1w3-greifen-zu-dat-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "Manche greifen ___ Medikamenten.",
+    "options": [
+     "für + Akk.",
+     "zu + Dat.",
+     "zu + Akk.",
+     "auf + Akk."
+    ],
+    "answer": "zu + Dat.",
+    "explain": "<b>greifen zu + Dat.<\/b> · griff, hat gegriffen"
+   },
+   {
+    "id": "p1w3-ich-habe-ihre-anschrift-von-gr",
+    "tag": "Fehlerkorrektur 3",
+    "type": "type",
+    "prompt": "Γράψε τη φράση στα Γερμανικά.",
+    "front": "Τη διεύθυνσή σας την πήρα από …",
+    "answers": [
+     "ich habe ihre anschrift von"
+    ],
+    "explain": "<b>ich habe Ihre Anschrift von …<\/b> · die Anschrift = die Adresse (πιο επίσημο)"
+   },
+   {
+    "id": "p1w3-die-sucht-suechte-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Sucht",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Sucht<\/b>, Süchte."
+   },
+   {
+    "id": "p1w3-wuerden-sie-mir-bitte-darueber-i-gr",
+    "tag": "Fehlerkorrektur 3",
+    "type": "type",
+    "prompt": "Γράψε τη φράση στα Γερμανικά.",
+    "front": "Θα μπορούσατε, σας παρακαλώ, να μου δώσετε πληροφορίες γι' αυτό;",
+    "answers": [
+     "würden sie mir bitte darüber informationen geben"
+    ],
+    "explain": "<b>Würden Sie mir bitte darüber Informationen geben?<\/b> · Informationen über + Akk., άρα darüber."
+   },
+   {
+    "id": "p1w3-pruefungen-ablegen-gr",
+    "tag": "Fehlerkorrektur 3",
+    "type": "type",
+    "prompt": "Γράψε τη φράση στα Γερμανικά.",
+    "front": "δίνω εξετάσεις",
+    "answers": [
+     "prüfungen ablegen",
+     "eine prüfung ablegen"
+    ],
+    "explain": "<b>Prüfungen ablegen<\/b> · legte ab, hat abgelegt"
+   },
+   {
+    "id": "p1w3-auch-wuesste-ich-gern-gr",
+    "tag": "Fehlerkorrektur 3",
+    "type": "type",
+    "prompt": "Γράψε τη φράση στα Γερμανικά.",
+    "front": "Θα ήθελα επίσης να μάθω …",
+    "answers": [
+     "auch wüsste ich gern"
+    ],
+    "explain": "<b>Auch wüsste ich gern, …<\/b> · wüsste = Konjunktiv II του wissen"
+   },
+   {
+    "id": "p1w3-es-handelt-sich-um-akk-gr",
+    "tag": "Fehlerkorrektur 3",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "πρόκειται για",
+    "answers": [
+     "es handelt sich um"
+    ],
+    "explain": "<b>es handelt sich um + Akk.<\/b> · Στον προσωπικό σου πίνακα."
+   },
+   {
+    "id": "p1w3-ausserdem-haette-ich-noch-intere-gr",
+    "tag": "Fehlerkorrektur 3",
+    "type": "type",
+    "prompt": "Γράψε τη φράση στα Γερμανικά.",
+    "front": "Επιπλέον θα με ενδιέφερε να μάθω …",
+    "answers": [
+     "außerdem hätte ich noch interesse daran zu erfahren",
+     "außerdem hätte ich auch noch interesse daran zu erfahren"
+    ],
+    "explain": "<b>Außerdem hätte ich noch Interesse daran, zu erfahren, …<\/b> · Το Außerdem πιάνει την προβοσκίδα: αμέσως μετά το κεφάλι, hätte ich."
+   },
+   {
+    "id": "p1w3-ich-danke-ihnen-schon-im-voraus--gr",
+    "tag": "Fehlerkorrektur 3",
+    "type": "type",
+    "prompt": "Γράψε τη φράση στα Γερμανικά.",
+    "front": "Σας ευχαριστώ πολύ θερμά εκ των προτέρων για …",
+    "answers": [
+     "ich danke ihnen schon im voraus ganz herzlich für"
+    ],
+    "explain": "<b>Ich danke Ihnen schon im Voraus ganz herzlich für …<\/b> · danken + Dativ (Ihnen) + für + Akkusativ."
+   },
+   {
+    "id": "p1w3-fk-weiss-kenne",
+    "type": "choice",
+    "front": "Leider ___ ich aber nicht, welche Voraussetzungen ich erfüllen muss.",
+    "options": [
+     "weiß",
+     "kenne"
+    ],
+    "answer": "weiß",
+    "explain": "<b>wissen<\/b> + πρόταση (welche …, dass …, ob …). kennen + ουσιαστικό (ein Buch, eine Person).",
+    "tag": "Fehlerkorrektur 3"
+   },
+   {
+    "id": "p1w3-es-handelt-sich-um-akk-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "Es handelt sich ___ eine beglaubigte Kopie.",
+    "options": [
+     "bei + Dat.",
+     "von + Dat.",
+     "um + Akk.",
+     "für + Akk."
+    ],
+    "answer": "um + Akk.",
+    "explain": "<b>es handelt sich um + Akk.<\/b> · Στον προσωπικό σου πίνακα."
+   },
+   {
+    "id": "p1w3-fk-ob-wenn",
+    "type": "choice",
+    "front": "Ich wüsste gern, ___ es sich um Originale handeln muss.",
+    "options": [
+     "ob",
+     "wenn",
+     "dass"
+    ],
+    "answer": "ob",
+    "explain": "Πλάγια ερώτηση ναι/όχι («αν»): <b>ob<\/b>. Το wenn είναι «όταν» ή «αν» υπόθεσης.",
+    "tag": "Fehlerkorrektur 3"
+   }
+  ]
+ },
+ {
+  "id": "P1-W4",
+  "title": "Woche 4 · Cluburlaub · Sommerkurse",
+  "week": "Lückentext 4 + Fehlerkorrektur 4",
+  "cards": [
+   {
+    "id": "p1w4-ueberzeugt-sein-von-dat-gr",
+    "tag": "Lückentext 4",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "είμαι πεπεισμένος για",
+    "answers": [
+     "überzeugt sein von",
+     "überzeugt von"
+    ],
+    "explain": "<b>überzeugt sein von + Dat.<\/b> · überzeugt = πεπεισμένος, φανατικός"
+   },
+   {
+    "id": "p1w4-faul-gr",
+    "tag": "Lückentext 4",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "τεμπέλης",
+    "answers": [
+     "faul"
+    ],
+    "explain": "<b>faul<\/b> · die Faulheit"
+   },
+   {
+    "id": "p1w4-im-gegenteil-gr",
+    "tag": "Lückentext 4",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "αντιθέτως <small>(δύο λέξεις, στην αρχή)<\/small>",
+    "answers": [
+     "im gegenteil"
+    ],
+    "explain": "<b>im Gegenteil<\/b> · das Gegenteil = το αντίθετο"
+   },
+   {
+    "id": "p1w4-was-betrifft-gr",
+    "tag": "Lückentext 4",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "όσον αφορά",
+    "answers": [
+     "was … betrifft",
+     "was betrifft"
+    ],
+    "explain": "<b>was … betrifft<\/b> · Was das Essen betrifft, …"
+   },
+   {
+    "id": "p1w4-ausreichen-gr",
+    "tag": "Lückentext 4",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "αρκώ, φτάνω <small>(με πρόθημα)<\/small>",
+    "answers": [
+     "ausreichen"
+    ],
+    "explain": "<b>ausreichen<\/b> · reicht aus, hat ausgereicht"
+   },
+   {
+    "id": "p1w4-trendbewusst-gr",
+    "tag": "Lückentext 4",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "που ακολουθεί τη μόδα",
+    "answers": [
+     "trendbewusst"
+    ],
+    "explain": "<b>trendbewusst<\/b> · der Trend + bewusst"
+   },
+   {
+    "id": "p1w4-anspruchsvoll-gr",
+    "tag": "Lückentext 4",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "απαιτητικός",
+    "answers": [
+     "anspruchsvoll"
+    ],
+    "explain": "<b>anspruchsvoll<\/b> · der Anspruch = η απαίτηση"
+   },
+   {
+    "id": "p1w4-ueberzeugt-sein-von-dat-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "Er ist ___ dem Cluburlaub überzeugt.",
+    "options": [
+     "von + Dat.",
+     "an + Dat.",
+     "für + Akk.",
+     "über + Akk."
+    ],
+    "answer": "von + Dat.",
+    "explain": "<b>überzeugt sein von + Dat.<\/b> · überzeugt = πεπεισμένος, φανατικός"
+   },
+   {
+    "id": "p1w4-umfangreich-gr",
+    "tag": "Lückentext 4",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "πλούσιος, εκτενής",
+    "answers": [
+     "umfangreich"
+    ],
+    "explain": "<b>umfangreich<\/b> · der Umfang = η έκταση"
+   },
+   {
+    "id": "p1w4-etwas-einer-sache-vorziehen-gr",
+    "tag": "Lückentext 4",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "προτιμώ κάτι από κάτι άλλο",
+    "answers": [
+     "etwas einer sache vorziehen",
+     "vorziehen"
+    ],
+    "explain": "<b>etwas einer Sache vorziehen<\/b> · Ich ziehe den Strand den Bergen vor. (Akk. + Dat.)"
+   },
+   {
+    "id": "p1w4-spezialisiert-auf-akk-gr",
+    "tag": "Lückentext 4",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "εξειδικευμένος σε",
+    "answers": [
+     "spezialisiert auf"
+    ],
+    "explain": "<b>spezialisiert auf + Akk.<\/b> · sich spezialisieren auf + Akk."
+   },
+   {
+    "id": "p1w4-jemanden-reizen-gr",
+    "tag": "Lückentext 4",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "τραβάω, ελκύω (κάποιον)",
+    "answers": [
+     "jemanden reizen",
+     "reizen"
+    ],
+    "explain": "<b>jemanden reizen<\/b> · reizvoll = ελκυστικός"
+   },
+   {
+    "id": "p1w4-die-freizeitgestaltung-gr",
+    "tag": "Lückentext 4",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "η οργάνωση του ελεύθερου χρόνου",
+    "answers": [
+     "die freizeitgestaltung"
+    ],
+    "explain": "<b>die Freizeitgestaltung<\/b> · die Freizeit + gestalten",
+    "alsoOk": [
+     "freizeitgestaltung"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Freizeitgestaltung<\/b>."
+   },
+   {
+    "id": "p1w4-die-haelfte-gr",
+    "tag": "Lückentext 4",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "το μισό",
+    "answers": [
+     "die hälfte"
+    ],
+    "explain": "<b>die Hälfte<\/b> · halb = μισός",
+    "alsoOk": [
+     "hälfte"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Hälfte<\/b>."
+   },
+   {
+    "id": "p1w4-verzichten-auf-akk-gr",
+    "tag": "Lückentext 4",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "κάνω χωρίς, στερούμαι",
+    "answers": [
+     "verzichten auf"
+    ],
+    "explain": "<b>verzichten auf + Akk.<\/b> · darauf verzichten"
+   },
+   {
+    "id": "p1w4-elitaer-gr",
+    "tag": "Lückentext 4",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "ελιτίστικος",
+    "answers": [
+     "elitär"
+    ],
+    "explain": "<b>elitär<\/b> · die Elite"
+   },
+   {
+    "id": "p1w4-fuer-jedermann-gr",
+    "tag": "Lückentext 4",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "για τον καθένα <small>(όχι für alle)<\/small>",
+    "answers": [
+     "für jedermann"
+    ],
+    "explain": "<b>für jedermann<\/b> · = für alle"
+   },
+   {
+    "id": "p1w4-spezialisiert-auf-akk-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "Der Club ist ___ Familien spezialisiert.",
+    "options": [
+     "an + Dat.",
+     "für + Akk.",
+     "auf + Akk.",
+     "auf + Dat."
+    ],
+    "answer": "auf + Akk.",
+    "explain": "<b>spezialisiert auf + Akk.<\/b> · sich spezialisieren auf + Akk."
+   },
+   {
+    "id": "p1w4-ueber-bekannte-habe-ich-erfahren-gr",
+    "tag": "Fehlerkorrektur 4",
+    "type": "type",
+    "prompt": "Γράψε τη φράση στα Γερμανικά.",
+    "front": "Έμαθα από γνωστούς ότι …",
+    "answers": [
+     "über bekannte habe ich erfahren dass",
+     "ich habe über bekannte erfahren dass"
+    ],
+    "explain": "<b>Über Bekannte habe ich erfahren, dass …<\/b> · Το über Bekannte πιάνει την προβοσκίδα: αμέσως μετά το κεφάλι, habe ich."
+   },
+   {
+    "id": "p1w4-bitte-ich-sie-um-einige-informat-gr",
+    "tag": "Fehlerkorrektur 4",
+    "type": "type",
+    "prompt": "Γράψε τη φράση στα Γερμανικά.",
+    "front": "σας παρακαλώ για μερικές πληροφορίες",
+    "answers": [
+     "bitte ich sie um einige informationen",
+     "ich bitte sie um einige informationen"
+    ],
+    "explain": "<b>bitte ich Sie um einige Informationen<\/b> · bitten um + Akk. · danken für + Akk."
+   },
+   {
+    "id": "p1w4-die-freizeitgestaltung-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Freizeitgestaltung",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Freizeitgestaltung<\/b>. Όλες οι λέξεις σε <b>-ung<\/b> είναι θηλυκές: die."
+   },
+   {
+    "id": "p1w4-so-wuesste-ich-zum-beispiel-gern-gr",
+    "tag": "Fehlerkorrektur 4",
+    "type": "type",
+    "prompt": "Γράψε τη φράση στα Γερμανικά.",
+    "front": "Θα ήθελα, για παράδειγμα, να μάθω αν …",
+    "answers": [
+     "so wüsste ich zum beispiel gern ob",
+     "ich wüsste zum beispiel gern ob"
+    ],
+    "explain": "<b>So wüsste ich zum Beispiel gern, ob …<\/b>"
+   },
+   {
+    "id": "p1w4-die-haelfte-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Hälfte",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Hälfte<\/b>, -n."
+   },
+   {
+    "id": "p1w4-es-geht-mir-nicht-nur-darum-zu-s-gr",
+    "tag": "Fehlerkorrektur 4",
+    "type": "type",
+    "prompt": "Γράψε τη φράση στα Γερμανικά.",
+    "front": "Δεν με ενδιαφέρει μόνο να …, αλλά …",
+    "answers": [
+     "es geht mir nicht nur darum zu sondern"
+    ],
+    "explain": "<b>Es geht mir nicht nur darum, … zu …, sondern …<\/b> · nicht nur …, sondern auch = όχι μόνο …, αλλά και"
+   },
+   {
+    "id": "p1w4-verzichten-auf-akk-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "Im Urlaub verzichte ich gern ___ das Handy.",
+    "options": [
+     "von + Dat.",
+     "auf + Akk.",
+     "an + Akk.",
+     "auf + Dat."
+    ],
+    "answer": "auf + Akk.",
+    "explain": "<b>verzichten auf + Akk.<\/b> · darauf verzichten"
+   },
+   {
+    "id": "p1w4-ich-bin-sehr-daran-interessiert--gr",
+    "tag": "Fehlerkorrektur 4",
+    "type": "type",
+    "prompt": "Γράψε τη φράση στα Γερμανικά.",
+    "front": "Με ενδιαφέρει πολύ να …",
+    "answers": [
+     "ich bin sehr daran interessiert zu"
+    ],
+    "explain": "<b>Ich bin sehr daran interessiert, … zu …<\/b> · interessiert sein an + Dat., άρα daran. Αλλά: sich interessieren für."
+   },
+   {
+    "id": "p1w4-haben-sie-vielen-dank-fuer-ihre--gr",
+    "tag": "Fehlerkorrektur 4",
+    "type": "type",
+    "prompt": "Γράψε τη φράση στα Γερμανικά.",
+    "front": "Σας ευχαριστώ πολύ για τον κόπο σας.",
+    "answers": [
+     "haben sie vielen dank für ihre mühe"
+    ],
+    "explain": "<b>Haben Sie vielen Dank für Ihre Mühe.<\/b>"
+   },
+   {
+    "id": "p1w4-fk-an-uni",
+    "type": "choice",
+    "front": "Im Sommer finden ___ deutschen Universitäten Kurse statt.",
+    "options": [
+     "an",
+     "bei",
+     "in"
+    ],
+    "answer": "an",
+    "explain": "Σε πανεπιστήμιο, σχολή, σχολείο: <b>an<\/b> (an der Universität). Το bei είναι για πρόσωπα και εταιρείες.",
+    "tag": "Fehlerkorrektur 4"
+   },
+   {
+    "id": "p1w4-fk-sollen",
+    "type": "choice",
+    "front": "In diesen Kursen ___ außerdem Vorträge angeboten werden. <small>(λέγεται ότι)<\/small>",
+    "options": [
+     "sollen",
+     "müssen",
+     "wollen"
+    ],
+    "answer": "sollen",
+    "explain": "Εδώ το <b>sollen<\/b> σημαίνει «λέγεται ότι», όχι «πρέπει».",
+    "tag": "Fehlerkorrektur 4"
+   },
+   {
+    "id": "p1w4-bitte-ich-sie-um-einige-informat-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "Ich bitte Sie ___ einige Informationen.",
+    "options": [
+     "nach + Dat.",
+     "um + Akk.",
+     "für + Akk.",
+     "über + Akk."
+    ],
+    "answer": "um + Akk.",
+    "explain": "<b>bitte ich Sie um einige Informationen<\/b> · bitten um + Akk. · danken für + Akk."
+   },
+   {
+    "id": "p1w4-fk-daran-dafuer",
+    "type": "choice",
+    "front": "Ich bin auch sehr ___ interessiert, Menschen aus anderen Ländern kennenzulernen.",
+    "options": [
+     "daran",
+     "dafür"
+    ],
+    "answer": "daran",
+    "explain": "interessiert sein <b>an<\/b> + Dativ, άρα <b>daran<\/b>. Πρόσεξε: sich interessieren für.",
+    "tag": "Fehlerkorrektur 4"
+   }
+  ]
+ },
+ {
+  "id": "P1-W5",
+  "title": "Woche 5 · Das Internet als soziales Netzwerk · Bewerbung um ein Praktikum",
+  "week": "Lückentext 5 + Fehlerkorrektur 5",
+  "cards": [
+   {
+    "id": "p1w5-keine-seltenheit-gr",
+    "tag": "Lückentext 5",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "κάτι συνηθισμένο (κατά λέξη: καμία σπανιότητα)",
+    "answers": [
+     "keine seltenheit"
+    ],
+    "explain": "<b>keine Seltenheit<\/b> · die Seltenheit = η σπανιότητα"
+   },
+   {
+    "id": "p1w5-kontakt-aufbauen-gr",
+    "tag": "Lückentext 5",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "χτίζω επαφή, γνωρίζομαι",
+    "answers": [
+     "kontakt aufbauen"
+    ],
+    "explain": "<b>Kontakt aufbauen<\/b> · der Kontakt"
+   },
+   {
+    "id": "p1w5-oberflaechlich-gr",
+    "tag": "Lückentext 5",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "επιφανειακός",
+    "answers": [
+     "oberflächlich"
+    ],
+    "explain": "<b>oberflächlich<\/b> · die Oberfläche = η επιφάνεια"
+   },
+   {
+    "id": "p1w5-jemandem-erscheinen-gr",
+    "tag": "Lückentext 5",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "φαίνομαι σε κάποιον",
+    "answers": [
+     "jemandem erscheinen",
+     "erscheinen"
+    ],
+    "explain": "<b>jemandem erscheinen<\/b> · mag … erscheinen = μπορεί να φαίνεται"
+   },
+   {
+    "id": "p1w5-die-auswirkung-en-gr",
+    "tag": "Lückentext 5",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο και την πρόθεση.",
+    "front": "η επίπτωση",
+    "answers": [
+     "die auswirkung"
+    ],
+    "explain": "<b>die Auswirkung, -en<\/b> · Auswirkungen auf + Akk.",
+    "alsoOk": [
+     "auswirkung"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Auswirkung<\/b>."
+   },
+   {
+    "id": "p1w5-verbunden-sein-mit-dat-gr",
+    "tag": "Lückentext 5",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "συνδέεται με",
+    "answers": [
+     "verbunden sein mit"
+    ],
+    "explain": "<b>verbunden sein mit + Dat.<\/b> · verbinden = συνδέω"
+   },
+   {
+    "id": "p1w5-das-gegenteil-ist-der-fall-gr",
+    "tag": "Lückentext 5",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "Ισχύει το αντίθετο.",
+    "answers": [
+     "das gegenteil ist der fall"
+    ],
+    "explain": "<b>Das Gegenteil ist der Fall.<\/b> · der Fall = η περίπτωση"
+   },
+   {
+    "id": "p1w5-das-aussehen-gr",
+    "tag": "Lückentext 5",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "η εμφάνιση",
+    "answers": [
+     "das aussehen"
+    ],
+    "explain": "<b>das Aussehen<\/b> · aussehen = φαίνομαι · ρήμα ως ουσιαστικό: das",
+    "alsoOk": [
+     "aussehen"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>das Aussehen<\/b>."
+   },
+   {
+    "id": "p1w5-die-gesellschaftliche-schicht-gr",
+    "tag": "Lückentext 5",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "η κοινωνική τάξη",
+    "answers": [
+     "die gesellschaftliche schicht"
+    ],
+    "explain": "<b>die gesellschaftliche Schicht<\/b> · die Gesellschaft = η κοινωνία"
+   },
+   {
+    "id": "p1w5-sich-beeinflussen-lassen-von-dat-gr",
+    "tag": "Lückentext 5",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "επηρεάζομαι από",
+    "answers": [
+     "sich beeinflussen lassen von",
+     "sich von beeinflussen lassen"
+    ],
+    "explain": "<b>sich beeinflussen lassen von + Dat.<\/b>"
+   },
+   {
+    "id": "p1w5-sich-orientieren-an-dat-gr",
+    "tag": "Lückentext 5",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "προσανατολίζομαι σε, βασίζομαι σε",
+    "answers": [
+     "sich orientieren an",
+     "sich an orientieren"
+    ],
+    "explain": "<b>sich orientieren an + Dat.<\/b> · orientiert sich an Interessen"
+   },
+   {
+    "id": "p1w5-die-auswirkung-en-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Auswirkung",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Auswirkung<\/b>, -en. Όλες οι λέξεις σε <b>-ung<\/b> είναι θηλυκές: die."
+   },
+   {
+    "id": "p1w5-die-auswirkung-en-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "Auswirkungen ___ die Gesellschaft",
+    "options": [
+     "für + Akk.",
+     "auf + Akk.",
+     "auf + Dat.",
+     "an + Dat."
+    ],
+    "answer": "auf + Akk.",
+    "explain": "<b>die Auswirkung, -en<\/b> · Auswirkungen auf + Akk."
+   },
+   {
+    "id": "p1w5-die-ansicht-en-gr",
+    "tag": "Lückentext 5",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "η άποψη <small>(όχι die Meinung)<\/small>",
+    "answers": [
+     "die ansicht"
+    ],
+    "explain": "<b>die Ansicht, -en<\/b> · = die Meinung",
+    "alsoOk": [
+     "ansicht"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Ansicht<\/b>."
+   },
+   {
+    "id": "p1w5-verbunden-sein-mit-dat-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "Das ist ___ Risiken verbunden.",
+    "options": [
+     "an + Dat.",
+     "von + Dat.",
+     "mit + Dat.",
+     "zu + Dat."
+    ],
+    "answer": "mit + Dat.",
+    "explain": "<b>verbunden sein mit + Dat.<\/b> · verbinden = συνδέω"
+   },
+   {
+    "id": "p1w5-befuerchten-gr",
+    "tag": "Lückentext 5",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "φοβάμαι ότι θα συμβεί",
+    "answers": [
+     "befürchten"
+    ],
+    "explain": "<b>befürchten<\/b> · die Befürchtung"
+   },
+   {
+    "id": "p1w5-der-verlust-e-gr",
+    "tag": "Lückentext 5",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "η απώλεια",
+    "answers": [
+     "der verlust"
+    ],
+    "explain": "<b>der Verlust, -e<\/b> · verlieren = χάνω",
+    "alsoOk": [
+     "verlust"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>der Verlust<\/b>."
+   },
+   {
+    "id": "p1w5-das-aussehen-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Aussehen",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "das",
+    "explain": "<b>das Aussehen<\/b>."
+   },
+   {
+    "id": "p1w5-der-ersatz-gr",
+    "tag": "Lückentext 5",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "το υποκατάστατο",
+    "answers": [
+     "der ersatz"
+    ],
+    "explain": "<b>der Ersatz<\/b> · ersetzen = αντικαθιστώ",
+    "alsoOk": [
+     "ersatz"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>der Ersatz<\/b>."
+   },
+   {
+    "id": "p1w5-die-ergaenzung-en-gr",
+    "tag": "Lückentext 5",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "το συμπλήρωμα",
+    "answers": [
+     "die ergänzung"
+    ],
+    "explain": "<b>die Ergänzung, -en<\/b> · ergänzen = συμπληρώνω",
+    "alsoOk": [
+     "ergänzung"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Ergänzung<\/b>."
+   },
+   {
+    "id": "p1w5-sich-beeinflussen-lassen-von-dat-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "Jugendliche lassen sich stark ___ der Werbung beeinflussen.",
+    "options": [
+     "an + Dat.",
+     "aus + Dat.",
+     "von + Dat.",
+     "mit + Dat."
+    ],
+    "answer": "von + Dat.",
+    "explain": "<b>sich beeinflussen lassen von + Dat.<\/b>"
+   },
+   {
+    "id": "p1w5-mein-name-ist-gr",
+    "tag": "Fehlerkorrektur 5",
+    "type": "type",
+    "prompt": "Γράψε τη φράση στα Γερμανικά.",
+    "front": "Ονομάζομαι … <small>(επίσημα, στο γράμμα)<\/small>",
+    "answers": [
+     "mein name ist"
+    ],
+    "explain": "<b>mein Name ist …<\/b> · der Name: mein Name."
+   },
+   {
+    "id": "p1w5-sich-orientieren-an-dat-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "Man orientiert sich ___ gemeinsamen Interessen.",
+    "options": [
+     "an + Akk.",
+     "auf + Akk.",
+     "zu + Dat.",
+     "an + Dat."
+    ],
+    "answer": "an + Dat.",
+    "explain": "<b>sich orientieren an + Dat.<\/b> · orientiert sich an Interessen"
+   },
+   {
+    "id": "p1w5-praktische-erfahrungen-sammeln-gr",
+    "tag": "Fehlerkorrektur 5",
+    "type": "type",
+    "prompt": "Γράψε τη φράση στα Γερμανικά.",
+    "front": "αποκτώ πρακτική εμπειρία",
+    "answers": [
+     "praktische erfahrungen sammeln"
+    ],
+    "explain": "<b>praktische Erfahrungen sammeln<\/b> · Erfahrungen sammeln = μαζεύω εμπειρίες"
+   },
+   {
+    "id": "p1w5-die-ansicht-en-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Ansicht",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Ansicht<\/b>, -en."
+   },
+   {
+    "id": "p1w5-meine-kenntnisse-vertiefen-gr",
+    "tag": "Fehlerkorrektur 5",
+    "type": "type",
+    "prompt": "Γράψε τη φράση στα Γερμανικά.",
+    "front": "εμβαθύνω τις γνώσεις μου",
+    "answers": [
+     "meine kenntnisse vertiefen",
+     "kenntnisse vertiefen"
+    ],
+    "explain": "<b>meine Kenntnisse vertiefen<\/b> · die Kenntnisse: πληθυντικός"
+   },
+   {
+    "id": "p1w5-ich-bewerbe-mich-hiermit-bei-ihr-gr",
+    "tag": "Fehlerkorrektur 5",
+    "type": "type",
+    "prompt": "Γράψε τη φράση στα Γερμανικά.",
+    "front": "Με την παρούσα κάνω αίτηση στην εταιρεία σας για θέση πρακτικής άσκησης.",
+    "answers": [
+     "ich bewerbe mich hiermit bei ihrer firma um eine praktikumsstelle"
+    ],
+    "explain": "<b>Ich bewerbe mich hiermit bei Ihrer Firma um eine Praktikumsstelle.<\/b> · sich bewerben bei (σε ποιον) um (για τι)"
+   },
+   {
+    "id": "p1w5-der-verlust-e-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Verlust",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "der",
+    "explain": "<b>der Verlust<\/b>, -e."
+   },
+   {
+    "id": "p1w5-sowohl-als-auch-gr",
+    "tag": "Fehlerkorrektur 5",
+    "type": "type",
+    "prompt": "Γράψε τη φράση στα Γερμανικά.",
+    "front": "και … και (τόσο … όσο και)",
+    "answers": [
+     "sowohl … als auch",
+     "sowohl als auch"
+    ],
+    "explain": "<b>sowohl … als auch<\/b> · Ζευγάρι που δεν χωρίζει. Στον προσωπικό σου πίνακα."
+   },
+   {
+    "id": "p1w5-der-ersatz-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Ersatz",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "der",
+    "explain": "<b>der Ersatz<\/b>."
+   },
+   {
+    "id": "p1w5-ich-wuerde-mich-sehr-freuen-bald-gr",
+    "tag": "Fehlerkorrektur 5",
+    "type": "type",
+    "prompt": "Γράψε τη φράση στα Γερμανικά.",
+    "front": "Θα χαιρόμουν πολύ να έχω σύντομα νέα σας.",
+    "answers": [
+     "ich würde mich sehr freuen bald von ihnen zu hören"
+    ],
+    "explain": "<b>Ich würde mich sehr freuen, bald von Ihnen zu hören.<\/b> · Σε επίσημο γράμμα ποτέ euch: von Ihnen."
+   },
+   {
+    "id": "p1w5-die-ergaenzung-en-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Ergänzung",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Ergänzung<\/b>, -en. Όλες οι λέξεις σε <b>-ung<\/b> είναι θηλυκές: die."
+   },
+   {
+    "id": "p1w5-zu-einem-persoenlichen-gespraech-gr",
+    "tag": "Fehlerkorrektur 5",
+    "type": "type",
+    "prompt": "Γράψε τη φράση στα Γερμανικά.",
+    "front": "έρχομαι για μια προσωπική συνέντευξη",
+    "answers": [
+     "zu einem persönlichen gespräch kommen"
+    ],
+    "explain": "<b>zu einem persönlichen Gespräch kommen<\/b> · käme gern = θα ερχόμουν ευχαρίστως · zu + Dativ: zu einem persönlichen Gespräch."
+   },
+   {
+    "id": "p1w5-ich-bewerbe-mich-hiermit-bei-ihr-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "Ich bewerbe mich ___ eine Praktikumsstelle.",
+    "options": [
+     "nach + Dat.",
+     "für + Akk.",
+     "um + Akk.",
+     "an + Akk."
+    ],
+    "answer": "um + Akk.",
+    "explain": "<b>Ich bewerbe mich hiermit bei Ihrer Firma um eine Praktikumsstelle.<\/b> · sich bewerben bei (σε ποιον) um (για τι)"
+   },
+   {
+    "id": "p1w5-fk-dass-ob",
+    "type": "choice",
+    "front": "…, da ich weiß, ___ Ihr Unternehmen viele Beziehungen zu Lateinamerika hat.",
+    "options": [
+     "dass",
+     "ob"
+    ],
+    "answer": "dass",
+    "explain": "Κάτι που το ξέρεις σίγουρα: <b>dass<\/b>. Το ob είναι για ερώτηση ναι/όχι («αν»).",
+    "tag": "Fehlerkorrektur 5"
+   },
+   {
+    "id": "p1w5-fk-kennenzulernen",
+    "type": "choice",
+    "front": "So hätte ich die Möglichkeit, die Arbeit im Export ___.",
+    "options": [
+     "kennenzulernen",
+     "zu kennenlernen",
+     "kennen zu lernen zu"
+    ],
+    "answer": "kennenzulernen",
+    "explain": "Σε χωριζόμενο ρήμα το zu μπαίνει ανάμεσα, σε μία λέξη: <b>kennenzulernen<\/b>, anzurufen, mitzubringen.",
+    "tag": "Fehlerkorrektur 5"
+   }
+  ]
+ }
+];
+EXTRA.forEach(x => {
+  HANDOUTS.push({ id: x.id, title: x.title, week: x.week });
+  x.cards.forEach(c => { c.h = x.id; CARDS.push(c); });
+});
+
+// ---------- Αναφορά προς την Κλεάνθη (μόνο στην έκδοση του site, build_site.py βάζει το URL) ----------
+const REPORT_URL = "https://script.google.com/macros/s/AKfycbwB2ACNfSkQyAiaWNeLVVU60_c-CVGE0oUWH7WA3LQfDIC_OugK2G3gmwn0lFlzIMmIDQ/exec";
+const PRIVACY_URL = "https://kleanthiliodaki.com/datenschutz.html#lernkarten";
+
+// ---------- Επανάληψη (5 κουτιά) ----------
+const INTERVALS = [0, 1, 3, 7, 16, 35]; // μέρες μέχρι την επόμενη εμφάνιση, ανά κουτί
+const NEW_PER_DAY = 15;
+const LS_KEY = "b2paket-karten";
+const today = () => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); };
+
+const freshState = () => ({ v: 2, cards: {}, active: [], newToday: { day: 0, n: 0 }, updated: 0 });
+let state = freshState();
+let dbRef = null;
+
+// v1: μια καινούργια κάρτα σωστή με την πρώτη πήγαινε κατευθείαν στις 3 μέρες. Από v2 ξαναβγαίνει αύριο.
+function migrate(s) {
+  if (!s.active) s.active = [];
+  if (!s.v || s.v < 2) {
+    const t = today();
+    Object.values(s.cards).forEach(c => { if (c.box === 2) { c.box = 1; c.due = Math.min(c.due, t + 1); } });
+    s.v = 2;
+  }
+  return s;
+}
+function loadLocal() {
+  try { const s = JSON.parse(localStorage.getItem(LS_KEY) || "null"); if (s && s.cards) state = migrate(s); } catch (e) {}
+}
+function save() {
+  state.updated = Date.now();
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+  if (dbRef) dbRef.set({ state: JSON.stringify(state) }).catch(() => {});
+}
+async function connectDb() {
+  try {
+    if (!window.claude || !window.claude.use) return;
+    const [db, user] = await Promise.all([claude.use("db"), claude.use("user")]);
+    if (!db || !user) return;
+    const id = await user.id();
+    if (!id) return;
+    dbRef = db.doc("data/users/" + id + "/progress-b2paket");
+    const snap = await dbRef.get();
+    if (snap.exists) {
+      const remote = JSON.parse(snap.data().state || "null");
+      if (remote && remote.updated > (state.updated || 0)) { state = migrate(remote); renderHome(); }
+    }
+    document.getElementById("saveNote").textContent = "Η πρόοδός σου αποθηκεύεται στον λογαριασμό σου.";
+  } catch (e) { dbRef = null; }
+}
+
+function newLeftToday() {
+  const t = today();
+  if (state.newToday.day !== t) state.newToday = { day: t, n: 0 };
+  return Math.max(0, NEW_PER_DAY - state.newToday.n);
+}
+function dueCards() { const t = today(); return CARDS.filter(c => state.cards[c.id] && state.cards[c.id].due <= t); }
+// Καινούργιες κάρτες εναλλάξ από όλα τα Handouts που έχει τσεκάρει ο μαθητής (8.11.2026).
+// Πριν έβγαιναν με τη σειρά της λίστας, άρα μόνο από το πρώτο τσεκαρισμένο Handout, ώσπου να τελειώσει.
+function newCards() {
+  const groups = state.active.map(h => CARDS.filter(c => c.h === h && !state.cards[c.id]));
+  const out = [];
+  for (let i = 0; groups.some(g => i < g.length); i++) groups.forEach(g => { if (i < g.length) out.push(g[i]); });
+  return out;
+}
+
+function renderHandouts() {
+  const list = document.getElementById("handouts");
+  list.innerHTML = "";
+  HANDOUTS.forEach(h => {
+    const cards = CARDS.filter(c => c.h === h.id);
+    const seen = cards.filter(c => state.cards[c.id]).length;
+    const lab = document.createElement("label"); lab.className = "handout";
+    lab.innerHTML = `<input type="checkbox" id="h-${h.id.replace(".", "-")}" ${state.active.includes(h.id) ? "checked" : ""}>
+      <span><b>${h.title}</b><small>${h.week} · ${seen} από ${cards.length} κάρτες ξεκίνησαν</small></span>`;
+    lab.querySelector("input").onchange = e => {
+      state.active = e.target.checked ? [...new Set([...state.active, h.id])] : state.active.filter(x => x !== h.id);
+      save(); renderHome();
+    };
+    list.appendChild(lab);
+  });
+}
+
+// ---------- Αρχική ----------
+function renderHome() {
+  const due = dueCards().length, nw = Math.min(newLeftToday(), newCards().length);
+  document.getElementById("nDue").textContent = due;
+  document.getElementById("nNew").textContent = nw;
+  const msg = document.getElementById("homeMsg");
+  const start = document.getElementById("start");
+  if (due + nw === 0) {
+    const next = CARDS.map(c => state.cards[c.id]).filter(Boolean).reduce((m, s) => Math.min(m, s.due), Infinity);
+    const days = next === Infinity ? null : next - today();
+    msg.textContent = days ? `Για σήμερα τελείωσες. Οι επόμενες κάρτες σε ${days === 1 ? "1 μέρα" : days + " μέρες"}.` : "Για σήμερα τελείωσες.";
+    start.disabled = true;
+  } else {
+    msg.textContent = Object.keys(state.cards).length ? "Λίγα λεπτά φτάνουν." : `Κάθε μέρα μπαίνουν μέχρι ${NEW_PER_DAY} καινούργιες κάρτες από τα Wochen που έχεις διαλέξει παρακάτω.`;
+    start.disabled = false;
+  }
+  if (!state.active.length && due === 0) msg.textContent = "Διάλεξε παρακάτω μία Woche για να ξεκινήσεις.";
+  renderHandouts();
+  renderName();
+  const counts = [0, 0, 0, 0, 0];
+  CARDS.forEach(c => { const s = state.cards[c.id]; if (s) counts[Math.min(s.box, 5) - 1]++; });
+  const labels = ["αύριο ξανά", "σε 3 μέρες", "σε 7 μέρες", "σε 16 μέρες", "σε 35 μέρες"];
+  const box = document.getElementById("box");
+  box.innerHTML = "";
+  counts.forEach((n, i) => {
+    const d = document.createElement("div"); d.className = "slot";
+    d.innerHTML = `<b>${n}</b><span>Κουτί ${i + 1}<br>${labels[i]}</span>`;
+    box.appendChild(d);
+  });
+}
+
+// ---------- Μάθημα ----------
+let queue = [], total = 0, doneCount = 0, correctFirst = 0, seenWrong = new Set();
+
+function startSession() {
+  const due = shuffle(dueCards());
+  const fresh = newCards().slice(0, newLeftToday());
+  queue = [...due, ...fresh];
+  total = queue.length; doneCount = 0; correctFirst = 0; seenWrong = new Set(); sessionWrong = [];
+  show("study"); next();
+}
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function show(id) { ["home", "study", "done"].forEach(s => document.getElementById(s).hidden = s !== id); window.scrollTo(0, 0); }
+
+function grade(card, ok) {
+  const t = today();
+  let s = state.cards[card.id];
+  const isNew = !state.cards[card.id];
+  if (isNew) { s = { box: 1, due: t }; state.cards[card.id] = s; state.newToday.n++; }
+  if (seenWrong.has(card.id)) {
+    // δεύτερη προσπάθεια στην ίδια συνεδρία: μένει στο κουτί 1, ξαναβγαίνει αύριο
+    if (ok) { s.box = 1; s.due = t + 1; doneCount++; } else queue.push(card);
+  } else if (ok) {
+    // καινούργια κάρτα: πρώτα αύριο (μπορεί να ήταν τύχη), μετά 3, 7, 16, 35 μέρες
+    s.box = isNew ? 1 : Math.min(s.box + 1, 5); s.due = t + INTERVALS[s.box]; doneCount++; correctFirst++;
+  } else {
+    s.box = 1; s.due = t; seenWrong.add(card.id); sessionWrong.push(card.id); queue.push(card);
+  }
+  save();
+}
+
+function next() {
+  document.getElementById("bar").style.width = (total ? doneCount / total * 100 : 0) + "%";
+  if (!queue.length) { finish(); return; }
+  const card = queue.shift();
+  const el = document.getElementById("card");
+  const s = state.cards[card.id];
+  el.innerHTML = `<div class="card-top"><span class="tag">${card.tag}</span><span>${s ? "Κουτί " + s.box : "Νέα κάρτα"}</span></div>`;
+  if (card.prompt) el.insertAdjacentHTML("beforeend", `<p class="prompt">${card.prompt}</p>`);
+  const long = card.type === "flip" || card.front.replace(/<[^>]+>/g, "").length > 24;
+  el.insertAdjacentHTML("beforeend", `<div class="front${long ? " small" : ""}">${card.front}</div>`);
+  if (card.type === "choice") renderChoice(el, card);
+  else if (card.type === "type") renderType(el, card);
+  else renderFlip(el, card);
+}
+
+function feedback(el, ok, html) {
+  el.insertAdjacentHTML("beforeend", `<div class="feedback ${ok ? "ok" : "no"}"><span class="verdict">${ok ? "Σωστά!" : "Όχι ακόμα."}</span>${html}</div>`);
+  const b = document.createElement("button"); b.className = "primary"; b.textContent = "Επόμενη";
+  b.onclick = next; el.appendChild(b); b.focus();
+}
+
+function renderChoice(el, card) {
+  const wrap = document.createElement("div"); wrap.className = "opts";
+  card.options.forEach(o => {
+    const b = document.createElement("button"); b.textContent = o;
+    b.onclick = () => {
+      const ok = o === card.answer;
+      wrap.querySelectorAll("button").forEach(x => { x.disabled = true; if (x.textContent === card.answer) x.classList.add("right"); });
+      if (!ok) b.classList.add("wrong");
+      grade(card, ok);
+      feedback(el, ok, `<p>${card.explain}</p>`);
+    };
+    wrap.appendChild(b);
+  });
+  el.appendChild(wrap);
+}
+
+const norm = s => s.toLowerCase().replace(/\.\.\.|[…,]/g, " ").replace(/\+\s*(akk|dat|gen)\.?/g, " ").replace(/(^|\s)(etwas|jemanden|jemandem)(?=\s|$)/g, " ").replace(/\s+/g, " ").trim().replace(/[.!?;:\-]+$/g, "").replace(/^(ich habe|hat|habe|ist) /, "").trim();
+const plain = s => norm(s).replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue");
+
+function renderType(el, card) {
+  const form = document.createElement("form");
+  form.className = "wrap"; form.style.cssText = "max-width:none; gap:10px";
+  form.innerHTML = `<input type="text" id="ans-${card.id}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Γράψε εδώ" aria-label="Η απάντησή σου">
+    <div class="keys">${["ä", "ö", "ü", "ß"].map(k => `<button type="button" data-k="${k}">${k}</button>`).join("")}</div>
+    <div class="row"><button type="submit" class="primary">Έλεγχος</button><button type="button" data-skip>Δεν το ξέρω</button></div>`;
+  el.appendChild(form);
+  const inp = form.querySelector("input");
+  form.querySelectorAll("[data-k]").forEach(b => b.onclick = () => {
+    const p = inp.selectionStart ?? inp.value.length;
+    inp.value = inp.value.slice(0, p) + b.dataset.k + inp.value.slice(inp.selectionEnd ?? p);
+    inp.focus(); inp.setSelectionRange(p + 1, p + 1);
+  });
+  const check = given => {
+    form.querySelectorAll("button, input").forEach(x => x.disabled = true);
+    const g = norm(given), main = card.answers[0];
+    let ok = false, note = "";
+    if (card.answers.some(a => norm(a) === g)) ok = true;
+    else if (card.alsoOk && card.alsoOk.some(a => norm(a) === g)) { ok = true; note = card.alsoNote; }
+    else if (g && card.answers.some(a => plain(a) === plain(g))) { ok = true; note = `Σωστά, μόνο η ορθογραφία: γράφεται <b>${main}</b>.`; }
+    grade(card, ok);
+    let html = "";
+    if (!ok) html += (given ? `<p>Έγραψες: ${escapeHtml(given)}</p>` : "") + `<span class="answer">${main}</span>`;
+    if (note) html += `<p>${note}</p>`;
+    feedback(el, ok, html + `<p>${card.explain}</p>`);
+  };
+  form.onsubmit = e => { e.preventDefault(); if (inp.value.trim()) check(inp.value); else inp.focus(); };
+  form.querySelector("[data-skip]").onclick = () => check("");
+  setTimeout(() => inp.focus(), 50);
+}
+function escapeHtml(s) { return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+function renderFlip(el, card) {
+  const b = document.createElement("button"); b.className = "primary"; b.textContent = "Δείξε την απάντηση";
+  b.onclick = () => {
+    b.remove();
+    el.insertAdjacentHTML("beforeend", `<p class="back">${card.back}</p><p class="muted" style="font-size:14px">Το ήξερες;</p>`);
+    const row = document.createElement("div"); row.className = "row";
+    [["Το ήξερα", true], ["Όχι ακόμα", false]].forEach(([t, ok]) => {
+      const x = document.createElement("button"); x.textContent = t; if (ok) x.className = "primary";
+      x.onclick = () => { grade(card, ok); next(); };
+      row.appendChild(x);
+    });
+    el.appendChild(row); row.firstChild.focus();
+  };
+  el.appendChild(b);
+}
+
+// ---------- Όνομα και αναφορά ----------
+function renderName() {
+  if (!REPORT_URL) return;
+  document.getElementById("nameBox").hidden = state.name !== undefined;
+  const row = document.getElementById("nameRow");
+  row.hidden = state.name === undefined;
+  document.getElementById("nameShown").textContent = state.name ? "Όνομα: " + state.name : "Χωρίς όνομα (δεν στέλνεται τίποτα)";
+}
+document.getElementById("privacyLink").href = PRIVACY_URL;
+document.getElementById("nameBox").onsubmit = e => {
+  e.preventDefault();
+  const v = document.getElementById("nameInput").value.trim();
+  if (!v) { document.getElementById("nameInput").focus(); return; }
+  state.name = v; save(); renderHome();
+};
+document.getElementById("nameSkip").onclick = () => { state.name = ""; save(); renderHome(); };
+document.getElementById("nameChange").onclick = () => {
+  document.getElementById("nameInput").value = state.name || "";
+  delete state.name; renderHome(); document.getElementById("nameInput").focus();
+};
+
+let sessionWrong = [];
+function report() {
+  if (!REPORT_URL || !state.name || !doneCount) return;
+  const counts = [0, 0, 0, 0, 0];
+  Object.values(state.cards).forEach(s => counts[Math.min(s.box, 5) - 1]++);
+  const body = {
+    name: state.name,
+    handouts: state.active.join(", "),
+    cards: doneCount,
+    correct: correctFirst,
+    wrong: sessionWrong.map(id => { const c = CARDS.find(x => x.id === id); return c.h + " " + c.front.replace(/<[^>]+>/g, ""); }).join(" · "),
+    seen: Object.keys(state.cards).length,
+    boxes: counts.join("/")
+  };
+  doneCount = 0;
+  try { fetch(REPORT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body), keepalive: true }).catch(() => {}); } catch (e) {}
+}
+
+function finish() {
+  report();
+  document.getElementById("doneMsg").textContent = total
+    ? `Πέρασες ${total} ${total === 1 ? "κάρτα" : "κάρτες"} και βρήκες ${correctFirst} με την πρώτη.`
+    : "Δεν υπήρχαν κάρτες για σήμερα.";
+  show("done"); renderHome();
+}
+
+// ---------- Μηδενισμός (επιβεβαίωση μέσα στη σελίδα) ----------
+function restoreReset() {
+  document.getElementById("resetRow").innerHTML = `<button class="link" id="reset">Μηδένισε την πρόοδο</button>`;
+  bindReset();
+}
+function bindReset() {
+  document.getElementById("reset").onclick = () => {
+    const row = document.getElementById("resetRow");
+    row.innerHTML = `<span>Σίγουρα; Η πρόοδος σβήνεται.</span><button id="resetYes">Ναι, μηδένισε</button><button id="resetNo">Άκυρο</button>`;
+    document.getElementById("resetYes").onclick = () => { state = freshState(); save(); restoreReset(); renderHome(); show("home"); };
+    document.getElementById("resetNo").onclick = restoreReset;
+  };
+}
+
+bindReset();
+document.getElementById("start").onclick = startSession;
+document.getElementById("quit").onclick = () => { report(); show("home"); renderHome(); };
+document.getElementById("back").onclick = () => { show("home"); renderHome(); };
+
+loadLocal();
+renderHome();
+connectDb();
+</script>
+
+</body>
+</html>
