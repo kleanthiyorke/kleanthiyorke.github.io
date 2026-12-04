@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>No-Brainer · Αρχικοί χρόνοι (2)</title>
+<link rel="stylesheet" href="/webfonts/fonts.css">
+<style>
+:root{--acc:#5E7F78;--acc-bg:#E6EEEC;--acc-line:#D5DFDC;--clay:#C2683F;--ink:#24302D;--muted:#5D6966;--bg:#FBFAF7;
+--good:#1f7a50;--good-bg:#e2f4ea;--bad:#b5374a;--bad-bg:#fbe6e9;--warn:#9a6400;--warn-bg:#fff1d6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Commissioner,Lato,system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:0 16px 120px}
+header{padding:18px 0 6px}
+.kicker{color:var(--clay);font-weight:700;letter-spacing:.04em;font-size:.85rem;text-transform:uppercase}
+h1{margin:.15em 0 .3em;font-size:1.6rem;font-family:Literata,Georgia,serif}
+.how{color:var(--muted);line-height:1.5;margin:0 0 12px}
+.name{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+.name label{font-weight:600}
+.name input{font:inherit;padding:8px 10px;border:1.5px solid var(--acc-line);border-radius:8px;min-width:220px;background:#fff}
+.name input.need{border-color:var(--bad);background:var(--bad-bg)}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--acc-line);border-radius:12px;overflow:hidden}
+th{background:var(--acc);color:#fff;text-align:left;padding:10px 8px;font-size:.95rem}
+td{padding:6px 8px;border-top:1px solid var(--acc-line);vertical-align:middle}
+tr:nth-child(even) td{background:#fcfdfc}
+td.n{color:var(--muted);width:2.2em;text-align:right;font-size:.85rem}
+td.inf{font-family:Literata,Georgia,serif;font-size:1.08rem;font-weight:600}
+td input{font:inherit;font-size:1.02rem;width:100%;min-width:7em;padding:5px 6px;border:0;border-bottom:2px solid var(--acc);
+background:var(--acc-bg);border-radius:4px 4px 0 0;color:var(--ink)}
+td input:focus{outline:2px solid var(--acc);outline-offset:1px;background:#fff}
+td input.ok{background:var(--good-bg);border-bottom-color:var(--good);color:var(--good)}
+td input.no{background:var(--bad-bg);border-bottom-color:var(--bad);color:var(--bad)}
+td input.almost{background:var(--warn-bg);border-bottom-color:var(--warn);color:var(--warn)}
+.sol{display:block;font-size:.85rem;color:var(--good);font-weight:700;margin-top:2px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid var(--acc-line);
+padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
+.bar .in{max-width:720px;margin:0 auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.uml button{font:inherit;font-size:1.05rem;width:40px;height:38px;border:1px solid var(--acc-line);background:var(--acc-bg);border-radius:8px;cursor:pointer;color:var(--ink)}
+.count{color:var(--muted);font-size:.9rem;margin-left:auto}
+.btn{font:inherit;font-weight:700;padding:9px 16px;border-radius:9px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+.btn.sec{background:#fff;color:var(--acc);border:1.5px solid var(--acc)}
+.result{margin:16px 0 0;padding:14px 16px;border-radius:12px;background:#fff;border:1px solid var(--acc-line);line-height:1.5}
+.result b{color:var(--acc)}
+.msg{color:var(--bad);font-weight:600}
+.full{margin:16px 0 0;padding:20px 22px;border-radius:12px;background:#fff;border:1px solid var(--acc-line)}
+.full h2{margin:0 0 10px;font-size:1.3rem;color:var(--acc);font-family:Literata,Georgia,serif}
+.full table{border-radius:0}
+.full td{font-family:Literata,Georgia,serif;font-size:1.05rem}
+.full .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+@media (max-width:480px){td input{min-width:5.5em}td.n{display:none}th.n{display:none}}
+@media print{
+  body{background:#fff}
+  body *{visibility:hidden}
+  #full,#full *{visibility:visible}
+  #full{position:absolute;left:0;top:0;width:100%;border:0;padding:0;margin:0}
+  #full .tools{display:none}
+  .bar{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker">No-Brainer · Werkstatt · Self-Test</div>
+<h1>Αρχικοί χρόνοι (2)</h1>
+<p class="how">Γράψε το <b>Präteritum</b> (er/sie/es) και τη <b>μετοχή (Partizip II)</b> για κάθε ρήμα. Μόνο τη λέξη, χωρίς hat/ist. Με <b>Enter</b> ή <b>Tab</b> πας στο επόμενο κουτάκι. Στο τέλος πάτα <b>«Έλεγχος»</b>. Μπορείς να διορθώσεις και να ξαναπατήσεις όσες φορές θέλεις.</p>
+<div class="name"><label for="name">Όνομα και επώνυμο:</label><input id="name" autocomplete="name" placeholder="π.χ. Μαρία Παπαδάκη"><span class="msg" id="nameMsg" hidden>Γράψε όνομα ΚΑΙ επώνυμο, για να ξέρω ποιος/ποια είσαι.</span></div>
+</header>
+<table id="test"><thead><tr><th class="n"></th><th>Infinitiv</th><th>Präteritum</th><th>Partizip II</th></tr></thead><tbody><tr><td class="n">1</td><td class="inf">gelten</td><td><input id="g0" data-i="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="gelten Präteritum"><span class="sol" hidden></span></td><td><input id="g1" data-i="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="gelten Partizip II"><span class="sol" hidden></span></td></tr><tr><td class="n">2</td><td class="inf">klingen</td><td><input id="g2" data-i="2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="klingen Präteritum"><span class="sol" hidden></span></td><td><input id="g3" data-i="3" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="klingen Partizip II"><span class="sol" hidden></span></td></tr><tr><td class="n">3</td><td class="inf">schwimmen</td><td><input id="g4" data-i="4" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="schwimmen Präteritum"><span class="sol" hidden></span></td><td><input id="g5" data-i="5" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="schwimmen Partizip II"><span class="sol" hidden></span></td></tr><tr><td class="n">4</td><td class="inf">schreiben</td><td><input id="g6" data-i="6" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="schreiben Präteritum"><span class="sol" hidden></span></td><td><input id="g7" data-i="7" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="schreiben Partizip II"><span class="sol" hidden></span></td></tr><tr><td class="n">5</td><td class="inf">helfen</td><td><input id="g8" data-i="8" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="helfen Präteritum"><span class="sol" hidden></span></td><td><input id="g9" data-i="9" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="helfen Partizip II"><span class="sol" hidden></span></td></tr><tr><td class="n">6</td><td class="inf">zwingen</td><td><input id="g10" data-i="10" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="zwingen Präteritum"><span class="sol" hidden></span></td><td><input id="g11" data-i="11" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="zwingen Partizip II"><span class="sol" hidden></span></td></tr><tr><td class="n">7</td><td class="inf">ziehen</td><td><input id="g12" data-i="12" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="ziehen Präteritum"><span class="sol" hidden></span></td><td><input id="g13" data-i="13" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="ziehen Partizip II"><span class="sol" hidden></span></td></tr><tr><td class="n">8</td><td class="inf">werfen</td><td><input id="g14" data-i="14" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="werfen Präteritum"><span class="sol" hidden></span></td><td><input id="g15" data-i="15" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="werfen Partizip II"><span class="sol" hidden></span></td></tr><tr><td class="n">9</td><td class="inf">steigen</td><td><input id="g16" data-i="16" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="steigen Präteritum"><span class="sol" hidden></span></td><td><input id="g17" data-i="17" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="steigen Partizip II"><span class="sol" hidden></span></td></tr><tr><td class="n">10</td><td class="inf">springen</td><td><input id="g18" data-i="18" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="springen Präteritum"><span class="sol" hidden></span></td><td><input id="g19" data-i="19" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="springen Partizip II"><span class="sol" hidden></span></td></tr><tr><td class="n">11</td><td class="inf">sprechen</td><td><input id="g20" data-i="20" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="sprechen Präteritum"><span class="sol" hidden></span></td><td><input id="g21" data-i="21" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="sprechen Partizip II"><span class="sol" hidden></span></td></tr><tr><td class="n">12</td><td class="inf">schließen</td><td><input id="g22" data-i="22" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="schließen Präteritum"><span class="sol" hidden></span></td><td><input id="g23" data-i="23" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="schließen Partizip II"><span class="sol" hidden></span></td></tr><tr><td class="n">13</td><td class="inf">bleiben</td><td><input id="g24" data-i="24" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="bleiben Präteritum"><span class="sol" hidden></span></td><td><input id="g25" data-i="25" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="bleiben Partizip II"><span class="sol" hidden></span></td></tr><tr><td class="n">14</td><td class="inf">beginnen</td><td><input id="g26" data-i="26" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="beginnen Präteritum"><span class="sol" hidden></span></td><td><input id="g27" data-i="27" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="beginnen Partizip II"><span class="sol" hidden></span></td></tr><tr><td class="n">15</td><td class="inf">bieten</td><td><input id="g28" data-i="28" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="bieten Präteritum"><span class="sol" hidden></span></td><td><input id="g29" data-i="29" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="bieten Partizip II"><span class="sol" hidden></span></td></tr><tr><td class="n">16</td><td class="inf">leiden</td><td><input id="g30" data-i="30" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="leiden Präteritum"><span class="sol" hidden></span></td><td><input id="g31" data-i="31" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="leiden Partizip II"><span class="sol" hidden></span></td></tr><tr><td class="n">17</td><td class="inf">verlieren</td><td><input id="g32" data-i="32" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="verlieren Präteritum"><span class="sol" hidden></span></td><td><input id="g33" data-i="33" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="verlieren Partizip II"><span class="sol" hidden></span></td></tr><tr><td class="n">18</td><td class="inf">gewinnen</td><td><input id="g34" data-i="34" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="gewinnen Präteritum"><span class="sol" hidden></span></td><td><input id="g35" data-i="35" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="gewinnen Partizip II"><span class="sol" hidden></span></td></tr><tr><td class="n">19</td><td class="inf">liegen</td><td><input id="g36" data-i="36" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="liegen Präteritum"><span class="sol" hidden></span></td><td><input id="g37" data-i="37" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="liegen Partizip II"><span class="sol" hidden></span></td></tr><tr><td class="n">20</td><td class="inf">heben</td><td><input id="g38" data-i="38" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="heben Präteritum"><span class="sol" hidden></span></td><td><input id="g39" data-i="39" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="heben Partizip II"><span class="sol" hidden></span></td></tr><tr><td class="n">21</td><td class="inf">reiten</td><td><input id="g40" data-i="40" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="reiten Präteritum"><span class="sol" hidden></span></td><td><input id="g41" data-i="41" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="reiten Partizip II"><span class="sol" hidden></span></td></tr><tr><td class="n">22</td><td class="inf">scheiden</td><td><input id="g42" data-i="42" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="scheiden Präteritum"><span class="sol" hidden></span></td><td><input id="g43" data-i="43" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="scheiden Partizip II"><span class="sol" hidden></span></td></tr><tr><td class="n">23</td><td class="inf">binden</td><td><input id="g44" data-i="44" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="binden Präteritum"><span class="sol" hidden></span></td><td><input id="g45" data-i="45" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="binden Partizip II"><span class="sol" hidden></span></td></tr><tr><td class="n">24</td><td class="inf">trinken</td><td><input id="g46" data-i="46" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="trinken Präteritum"><span class="sol" hidden></span></td><td><input id="g47" data-i="47" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="trinken Partizip II"><span class="sol" hidden></span></td></tr><tr><td class="n">25</td><td class="inf">laden</td><td><input id="g48" data-i="48" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="laden Präteritum"><span class="sol" hidden></span></td><td><input id="g49" data-i="49" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="laden Partizip II"><span class="sol" hidden></span></td></tr><tr><td class="n">26</td><td class="inf">rennen</td><td><input id="g50" data-i="50" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="rennen Präteritum"><span class="sol" hidden></span></td><td><input id="g51" data-i="51" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="rennen Partizip II"><span class="sol" hidden></span></td></tr><tr><td class="n">27</td><td class="inf">kennen</td><td><input id="g52" data-i="52" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="kennen Präteritum"><span class="sol" hidden></span></td><td><input id="g53" data-i="53" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="kennen Partizip II"><span class="sol" hidden></span></td></tr><tr><td class="n">28</td><td class="inf">brennen</td><td><input id="g54" data-i="54" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="brennen Präteritum"><span class="sol" hidden></span></td><td><input id="g55" data-i="55" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="brennen Partizip II"><span class="sol" hidden></span></td></tr><tr><td class="n">29</td><td class="inf">nennen</td><td><input id="g56" data-i="56" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="nennen Präteritum"><span class="sol" hidden></span></td><td><input id="g57" data-i="57" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="nennen Partizip II"><span class="sol" hidden></span></td></tr><tr><td class="n">30</td><td class="inf">wissen</td><td><input id="g58" data-i="58" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="wissen Präteritum"><span class="sol" hidden></span></td><td><input id="g59" data-i="59" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="wissen Partizip II"><span class="sol" hidden></span></td></tr><tr><td class="n">31</td><td class="inf">bringen</td><td><input id="g60" data-i="60" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="bringen Präteritum"><span class="sol" hidden></span></td><td><input id="g61" data-i="61" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="bringen Partizip II"><span class="sol" hidden></span></td></tr><tr><td class="n">32</td><td class="inf">denken</td><td><input id="g62" data-i="62" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="denken Präteritum"><span class="sol" hidden></span></td><td><input id="g63" data-i="63" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="denken Partizip II"><span class="sol" hidden></span></td></tr></tbody></table>
+<div class="result" id="result" hidden></div>
+<section class="full" id="full" hidden>
+<h2>Αρχικοί χρόνοι (2) · οι σωστοί τύποι</h2>
+<table><thead><tr><th>Infinitiv</th><th>Präteritum</th><th>Partizip II</th></tr></thead><tbody><tr><td>gelten</td><td>galt</td><td>gegolten</td></tr><tr><td>klingen</td><td>klang</td><td>geklungen</td></tr><tr><td>schwimmen</td><td>schwamm</td><td>geschwommen</td></tr><tr><td>schreiben</td><td>schrieb</td><td>geschrieben</td></tr><tr><td>helfen</td><td>half</td><td>geholfen</td></tr><tr><td>zwingen</td><td>zwang</td><td>gezwungen</td></tr><tr><td>ziehen</td><td>zog</td><td>gezogen</td></tr><tr><td>werfen</td><td>warf</td><td>geworfen</td></tr><tr><td>steigen</td><td>stieg</td><td>gestiegen</td></tr><tr><td>springen</td><td>sprang</td><td>gesprungen</td></tr><tr><td>sprechen</td><td>sprach</td><td>gesprochen</td></tr><tr><td>schließen</td><td>schloss</td><td>geschlossen</td></tr><tr><td>bleiben</td><td>blieb</td><td>geblieben</td></tr><tr><td>beginnen</td><td>begann</td><td>begonnen</td></tr><tr><td>bieten</td><td>bot</td><td>geboten</td></tr><tr><td>leiden</td><td>litt</td><td>gelitten</td></tr><tr><td>verlieren</td><td>verlor</td><td>verloren</td></tr><tr><td>gewinnen</td><td>gewann</td><td>gewonnen</td></tr><tr><td>liegen</td><td>lag</td><td>gelegen</td></tr><tr><td>heben</td><td>hob</td><td>gehoben</td></tr><tr><td>reiten</td><td>ritt</td><td>geritten</td></tr><tr><td>scheiden</td><td>schied</td><td>geschieden</td></tr><tr><td>binden</td><td>band</td><td>gebunden</td></tr><tr><td>trinken</td><td>trank</td><td>getrunken</td></tr><tr><td>laden</td><td>lud</td><td>geladen</td></tr><tr><td>rennen</td><td>rannte</td><td>gerannt</td></tr><tr><td>kennen</td><td>kannte</td><td>gekannt</td></tr><tr><td>brennen</td><td>brannte</td><td>gebrannt</td></tr><tr><td>nennen</td><td>nannte</td><td>genannt</td></tr><tr><td>wissen</td><td>wusste</td><td>gewusst</td></tr><tr><td>bringen</td><td>brachte</td><td>gebracht</td></tr><tr><td>denken</td><td>dachte</td><td>gedacht</td></tr></tbody></table>
+<div class="tools"><button class="btn" id="print" type="button">Αποθήκευσε ως PDF / Εκτύπωση</button></div>
+</section>
+</main>
+<div class="bar"><div class="in">
+<span class="uml"><button type="button">ä</button> <button type="button">ö</button> <button type="button">ü</button> <button type="button">ß</button></span>
+<span class="count" id="count"></span>
+<button class="btn" id="check" type="button">Έλεγχος</button>
+</div></div>
+<script>
+const ANSWERS = ["galt", "gegolten", "klang", "geklungen", "schwamm", "geschwommen", "schrieb", "geschrieben", "half", "geholfen", "zwang", "gezwungen", "zog", "gezogen", "warf", "geworfen", "stieg", "gestiegen", "sprang", "gesprungen", "sprach", "gesprochen", "schloss", "geschlossen", "blieb", "geblieben", "begann", "begonnen", "bot", "geboten", "litt", "gelitten", "verlor", "verloren", "gewann", "gewonnen", "lag", "gelegen", "hob", "gehoben", "ritt", "geritten", "schied", "geschieden", "band", "gebunden", "trank", "getrunken", "lud", "geladen", "rannte", "gerannt", "kannte", "gekannt", "brannte", "gebrannt", "nannte", "genannt", "wusste", "gewusst", "brachte", "gebracht", "dachte", "gedacht"];
+const THEMA = "Self-Test · Αρχικοί χρόνοι (2)";
+const SLUG = "arxikoi-xronoi-2";
+const REPORT_URL = "https://script.google.com/macros/s/AKfycbypljo9uS5tSb5cylwfcElE_FmeyFtRZ-v3X1JNzJeRaLfBrgPRwTRV0GtBYX4Ya7Ri/exec";
+const LS = "selftest-" + SLUG;
+const inputs = [...document.querySelectorAll("#test input")];
+const nameEl = document.getElementById("name");
+const t0 = Date.now();
+let lastFocus = inputs[0];
+let tries = 0;
+
+try { nameEl.value = localStorage.getItem("akou-name") || ""; } catch (e) {}
+try { const s = JSON.parse(localStorage.getItem(LS) || "null"); if (s && s.v) s.v.forEach((v, i) => { if (inputs[i]) inputs[i].value = v; }); } catch (e) {}
+
+function save() { try { localStorage.setItem(LS, JSON.stringify({ v: inputs.map(x => x.value) })); } catch (e) {} }
+// «hat gefunden», «ist gefahren», «er fand» μετράνε κι αυτά σωστά: κρατάμε μόνο τη λέξη του τύπου
+function norm(s) { return s.trim().replace(/\s+/g, " ").toLowerCase().replace(/^(hat|ist|habe|bin|er|sie|es|er\/sie\/es)\s+/, ""); }
+function deUml(s) { return norm(s).replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss"); }
+function count() { document.getElementById("count").textContent = inputs.filter(x => x.value.trim()).length + " / " + inputs.length; }
+count();
+
+inputs.forEach((el, i) => {
+  el.addEventListener("focus", () => { lastFocus = el; });
+  el.addEventListener("input", () => { el.classList.remove("ok", "no", "almost"); el.nextElementSibling.hidden = true; save(); count(); });
+  el.addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); const nx = inputs[i + 1]; if (nx) nx.focus(); else document.getElementById("check").focus(); }
+  });
+});
+
+document.querySelectorAll(".uml button").forEach(b => {
+  b.addEventListener("mousedown", e => e.preventDefault());
+  b.addEventListener("click", () => {
+    const el = lastFocus; if (!el) return;
+    const s = el.selectionStart ?? el.value.length, e2 = el.selectionEnd ?? el.value.length;
+    el.value = el.value.slice(0, s) + b.textContent + el.value.slice(e2);
+    el.focus(); el.setSelectionRange(s + 1, s + 1);
+    el.dispatchEvent(new Event("input"));
+  });
+});
+
+nameEl.addEventListener("input", () => {
+  nameEl.classList.remove("need"); document.getElementById("nameMsg").hidden = true;
+  try { localStorage.setItem("akou-name", nameEl.value.trim()); } catch (e) {}
+});
+
+document.getElementById("print").onclick = () => window.print();
+
+function label(i) { const r = inputs[i].closest("tr"); return r.querySelector(".inf").textContent + " (" + (i % 2 ? "Partizip II" : "Präteritum") + ")"; }
+
+document.getElementById("check").addEventListener("click", () => {
+  const name = nameEl.value.trim().replace(/\s+/g, " ");
+  if (name.split(" ").filter(w => w.replace(/[^\p{L}]/gu, "").length >= 2).length < 2) {
+    nameEl.classList.add("need"); document.getElementById("nameMsg").hidden = false;
+    window.scrollTo({ top: 0, behavior: "smooth" }); nameEl.focus(); return;
+  }
+  tries++;
+  let ok = 0, almost = 0, empty = 0;
+  const wrong = [];
+  inputs.forEach((el, i) => {
+    const v = el.value, a = ANSWERS[i];
+    el.classList.remove("ok", "no", "almost");
+    if (!v.trim()) { empty++; el.classList.add("no"); wrong.push(label(i) + ": (κενό) → " + a); return; }
+    if (norm(v) === norm(a)) { ok++; el.classList.add("ok"); return; }
+    if (deUml(v) === deUml(a)) { almost++; el.classList.add("almost"); wrong.push(label(i) + ": " + v.trim() + " → " + a + " (Umlaut/ß)"); return; }
+    el.classList.add("no"); wrong.push(label(i) + ": " + v.trim() + " → " + a);
+  });
+  const total = inputs.length;
+  const r = document.getElementById("result");
+  r.hidden = false;
+  r.innerHTML = "<b>" + ok + " από " + total + "</b> σωστά" +
+    (almost ? " · " + almost + " σχεδόν (πρόσεξε ä ö ü ß, πορτοκαλί)" : "") +
+    (empty ? " · " + empty + (empty === 1 ? " κενό" : " κενά") : "") +
+    ".<br>Τα κόκκινα μπορείς να τα διορθώσεις και να ξαναπατήσεις «Έλεγχος». " +
+    '<button class="btn sec" id="show" type="button" style="margin-top:8px">Δείξε μου τις σωστές λέξεις</button> ' +
+    '<button class="btn" id="fullBtn" type="button" style="margin-top:8px">📄 Όλος ο πίνακας σωστά</button>';
+  document.getElementById("fullBtn").onclick = () => { const f = document.getElementById("full"); f.hidden = false; f.scrollIntoView({ behavior: "smooth", block: "start" }); };
+  document.getElementById("show").onclick = () => {
+    inputs.forEach((el, i) => { if (!el.classList.contains("ok")) { const s = el.nextElementSibling; s.textContent = "→ " + ANSWERS[i]; s.hidden = false; } });
+  };
+  r.scrollIntoView({ behavior: "smooth", block: "center" });
+  if (REPORT_URL) {
+    const body = { name, thema: THEMA, correct: ok, almost, empty, total, wrong: wrong.join("\n"), minutes: Math.round((Date.now() - t0) / 60000), attempt: tries };
+    try { fetch(REPORT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body), keepalive: true }).catch(() => {}); } catch (e) {}
+  }
+});
+</script>
+</body>
+</html>
