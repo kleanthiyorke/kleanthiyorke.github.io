@@ -1,0 +1,3641 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<title>Projekt B2 neu · Lesen · Karten</title>
+<link rel="stylesheet" href="/webfonts/fonts.css">
+<style>
+/* Layout: one narrow column, a single index card in the middle, a five-slot card box (Leitner) as the progress picture */
+:root {
+  --bg: #eef1f6;
+  --card: #ffffff;
+  --ink: #1d2a44;
+  --muted: #5b6782;
+  --line: #d5dbe7;
+  --accent: #2f5bd3;
+  --accent-ink: #ffffff;
+  --marker: #ffe27a;
+  --good: #1f8a5b;
+  --good-bg: #e2f4ea;
+  --bad: #b5374a;
+  --bad-bg: #fbe6e9;
+  --display: "Comfortaa", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Commissioner", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121826; --card: #1b2335; --ink: #e6ebf5; --muted: #9aa6bf; --line: #2e3a52;
+    --accent: #7c9cff; --accent-ink: #0f1525; --marker: #6b5a12;
+    --good: #5fd39a; --good-bg: #173326; --bad: #ff8a9b; --bad-bg: #3a1c23;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121826; --card: #1b2335; --ink: #e6ebf5; --muted: #9aa6bf; --line: #2e3a52;
+  --accent: #7c9cff; --accent-ink: #0f1525; --marker: #6b5a12;
+  --good: #5fd39a; --good-bg: #173326; --bad: #ff8a9b; --bad-bg: #3a1c23;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 40px;
+}
+.wrap { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+header { display: flex; flex-direction: column; gap: 4px; }
+.eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+h1 { font-family: var(--display); font-size: 26px; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-size: 20px; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+
+.box { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.slot { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 6px; text-align: center; display: flex; flex-direction: column; gap: 2px; }
+.slot b { font-size: 22px; font-variant-numeric: tabular-nums; }
+.slot span { font-size: 11px; color: var(--muted); line-height: 1.3; }
+.slot.new { border-style: dashed; }
+
+.today { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+.nums { display: flex; gap: 24px; flex-wrap: wrap; }
+.nums div { display: flex; flex-direction: column; }
+.nums b { font-size: 28px; font-variant-numeric: tabular-nums; font-family: var(--display); }
+.nums span { font-size: 13px; color: var(--muted); }
+
+button { font: inherit; cursor: pointer; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 12px 16px; min-height: 46px; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+button.primary:disabled { opacity: .45; cursor: default; }
+button.link { border: none; background: none; color: var(--muted); padding: 6px 0; min-height: 0; text-decoration: underline; font-size: 14px; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 20px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 6px 22px rgba(20, 30, 60, .07); position: relative; }
+.card::before { content: ""; position: absolute; left: 0; right: 0; top: 52px; border-top: 1px solid var(--line); }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 28px; font-size: 13px; color: var(--muted); }
+.tag { background: var(--bg); border-radius: 999px; padding: 3px 10px; font-weight: 600; }
+.prompt { font-size: 15px; color: var(--muted); }
+.front { font-family: var(--display); font-size: 34px; font-weight: 700; line-height: 1.25; word-break: break-word; }
+.front mark { background: linear-gradient(transparent 55%, var(--marker) 55%); color: inherit; padding: 0 2px; }
+.front.small { font-size: 22px; font-family: var(--body); font-weight: 600; }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+.opts button { font-size: 17px; font-weight: 600; }
+.opts button.right { background: var(--good-bg); border-color: var(--good); color: var(--good); }
+.opts button.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+input[type=text] { width: 100%; font: inherit; font-size: 18px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.keys { display: flex; gap: 8px; flex-wrap: wrap; }
+.keys button { min-width: 46px; padding: 8px 12px; font-size: 17px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+.row > button { flex: 1 1 140px; }
+.feedback { border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.feedback.ok { background: var(--good-bg); }
+.feedback.no { background: var(--bad-bg); }
+.feedback .verdict { font-weight: 700; }
+.feedback.ok .verdict { color: var(--good); }
+.feedback.no .verdict { color: var(--bad); }
+.answer { font-weight: 700; font-size: 18px; }
+.back { font-size: 17px; }
+.progress { height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; }
+.progress i { display: block; height: 100%; background: var(--accent); width: 0; transition: width .3s; }
+.handouts { display: flex; flex-direction: column; gap: 8px; }
+.handout { display: flex; gap: 12px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; cursor: pointer; }
+.handout input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); flex: none; }
+.handout span { display: flex; flex-direction: column; min-width: 0; }
+.handout small { color: var(--muted); font-size: 13px; }
+footer { font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
+.confirm { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { .progress i { transition: none; } }
+@media (max-width: 420px) { .front { font-size: 28px; } .slot b { font-size: 18px; } }
+[hidden] { display: none !important; }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Projekt B2 neu · Lesen · Κάρτες λεξιλογίου</span>
+    <h1>Οι κάρτες σου</h1>
+  </header>
+
+  <section id="home" class="wrap" style="max-width:none">
+    <form class="today" id="nameBox" hidden>
+      <h2>Πώς σε λένε;</h2>
+      <p>Γράψε το όνομά σου, για να βλέπω ποιοι κάνουν κάρτες και να σε βοηθώ όπου δυσκολεύεσαι. Κλεάνθη</p>
+      <input type="text" id="nameInput" maxlength="60" autocomplete="given-name" placeholder="π.χ. Μαρία Π." aria-label="Το όνομά σου">
+      <div class="row"><button type="submit" class="primary">Αποθήκευση</button><button type="button" id="nameSkip">Χωρίς όνομα</button></div>
+      <p class="muted" style="font-size:13px">Μετά από κάθε συνεδρία στέλνεται στην Κλεάνθη μόνο: το όνομα, η μέρα, πόσες κάρτες έκανες και ποιες σου ξέφυγαν. Η πρόοδός σου μένει σε αυτή τη συσκευή. Χωρίς όνομα δεν στέλνεται τίποτα. <a id="privacyLink" href="#" target="_blank" rel="noopener">Datenschutz</a></p>
+    </form>
+    <div class="today">
+      <div class="nums">
+        <div><b id="nDue">0</b><span>για επανάληψη σήμερα</span></div>
+        <div><b id="nNew">0</b><span>νέες κάρτες σήμερα</span></div>
+      </div>
+      <p id="homeMsg" class="muted"></p>
+      <button id="start" class="primary">Ξεκίνα</button>
+    </div>
+
+    <div class="wrap" style="max-width:none; gap:8px">
+      <h2>Ποια κείμενα έχεις κάνει;</h2>
+      <p class="muted" style="font-size:14px">Τσέκαρε τα κείμενα του βιβλίου που δούλεψες με το Begleitheft. Καινούργιες κάρτες μπαίνουν μόνο από αυτά.</p>
+      <div id="handouts" class="handouts"></div>
+    </div>
+
+    <div class="wrap" style="max-width:none; gap:8px">
+      <h2>Το κουτί σου</h2>
+      <div class="box" id="box"></div>
+      <p class="muted" style="font-size:14px">Κάθε κάρτα που απαντάς σωστά πάει ένα κουτί δεξιά και ξαναβγαίνει αργότερα: σε 1, 3, 7, 16 και μετά σε 35 μέρες. Αν τη ξεχάσεις, γυρνά στο πρώτο κουτί. Έτσι επαναλαμβάνεις κάθε κάρτα τη στιγμή που πας να την ξεχάσεις.</p>
+    </div>
+  </section>
+
+  <section id="study" hidden>
+    <div class="wrap" style="max-width:none; gap:12px">
+      <div class="progress"><i id="bar"></i></div>
+      <div class="card" id="card"></div>
+      <button class="link" id="quit">Σταμάτα για τώρα</button>
+    </div>
+  </section>
+
+  <section id="done" hidden>
+    <div class="today">
+      <h2>Τελείωσες για σήμερα!</h2>
+      <p id="doneMsg"></p>
+      <p>Ξαναέλα αύριο. Λίγα λεπτά κάθε μέρα κάνουν πολύ περισσότερα από μία ώρα μια φορά την εβδομάδα.</p>
+      <p>Bis bald, Κλεάνθη</p>
+      <button id="back">Πίσω στο κουτί</button>
+    </div>
+  </section>
+
+  <footer>
+    <span id="saveNote">Η πρόοδός σου αποθηκεύεται σε αυτή τη συσκευή.</span>
+    <div class="confirm" id="nameRow" hidden><span id="nameShown"></span><button class="link" id="nameChange">αλλαγή</button></div>
+    <div class="confirm" id="resetRow"><button class="link" id="reset">Μηδένισε την πρόοδο</button></div>
+  </footer>
+</div>
+
+<script>
+// Κάρτες Projekt B2 neu · Lesen · Karten: πηγή cards/pb2/*.json (make_cards.py)
+const CARDS = [];
+const HANDOUTS = [];
+const EXTRA = [
+ {
+  "id": "1-L1",
+  "title": "Mediennutzung",
+  "week": "Modelltest 1 · Lesen Teil 1 · σελ. 6-7",
+  "cards": [
+   {
+    "id": "m1l1-sich-wehren-gegen-akk-gr",
+    "tag": "Lucas",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "αντιστέκομαι σε",
+    "answers": [
+     "sich wehren gegen",
+     "sich gegen etwas wehren"
+    ],
+    "explain": "<b>sich wehren gegen + Akk.<\/b> · Ich habe mich lange dagegen gewehrt."
+   },
+   {
+    "id": "m1l1-sich-einschleichen-in-akk-gr",
+    "tag": "Lucas",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "τρυπώνω, μπαίνω χωρίς να το καταλάβω",
+    "answers": [
+     "sich einschleichen in",
+     "sich einschleichen"
+    ],
+    "explain": "<b>sich einschleichen in + Akk.<\/b> · schleichen = περπατάω αθόρυβα"
+   },
+   {
+    "id": "m1l1-informationen-beziehen-aus-dat-gr",
+    "tag": "Lucas",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "αντλώ, παίρνω πληροφορίες από",
+    "answers": [
+     "informationen beziehen aus",
+     "informationen aus etwas beziehen",
+     "beziehen aus"
+    ],
+    "explain": "<b>Informationen beziehen aus + Dat.<\/b> · = bekommen · και: eine Zeitung beziehen: abonnieren"
+   },
+   {
+    "id": "m1l1-grundsaetzlich-gr",
+    "tag": "Lucas",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "κατά κανόνα <small>(= im Prinzip)<\/small>",
+    "answers": [
+     "grundsätzlich"
+    ],
+    "explain": "<b>grundsätzlich<\/b> · = im Prinzip"
+   },
+   {
+    "id": "m1l1-hauptsaechlich-gr",
+    "tag": "Lucas",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "κυρίως <small>(= vor allem)<\/small>",
+    "answers": [
+     "hauptsächlich"
+    ],
+    "explain": "<b>hauptsächlich<\/b> · = vor allem"
+   },
+   {
+    "id": "m1l1-jemandem-vertrauen-gr",
+    "tag": "Lucas",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "εμπιστεύομαι κάποιον",
+    "answers": [
+     "jemandem vertrauen",
+     "vertrauen"
+    ],
+    "explain": "<b>jemandem vertrauen<\/b> · vertrauen + Dativ, όπως το helfen · vertrauenswürdig = αξιόπιστος"
+   },
+   {
+    "id": "m1l1-umfassend-gr",
+    "tag": "Lucas",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "πλήρης, αναλυτικός",
+    "answers": [
+     "umfassend"
+    ],
+    "explain": "<b>umfassend<\/b> · sich umfassend informieren"
+   },
+   {
+    "id": "m1l1-sich-wehren-gegen-akk-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "sich wehren ___",
+    "options": [
+     "gegen + Akk.",
+     "an + Dat.",
+     "mit + Dat.",
+     "für + Akk."
+    ],
+    "answer": "gegen + Akk.",
+    "explain": "<b>sich wehren gegen + Akk.<\/b> · Ich habe mich lange dagegen gewehrt."
+   },
+   {
+    "id": "m1l1-was-akk-betrifft-gr",
+    "tag": "Lucas",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "όσον αφορά",
+    "answers": [
+     "was betrifft"
+    ],
+    "explain": "<b>was + Akk. betrifft<\/b> · was den Urlaub betrifft"
+   },
+   {
+    "id": "m1l1-sich-einschleichen-in-akk-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "sich einschleichen ___",
+    "options": [
+     "an + Akk.",
+     "durch + Akk.",
+     "in + Dat.",
+     "in + Akk."
+    ],
+    "answer": "in + Akk.",
+    "explain": "<b>sich einschleichen in + Akk.<\/b> · schleichen = περπατάω αθόρυβα"
+   },
+   {
+    "id": "m1l1-zurueckhaltend-gr",
+    "tag": "Lucas",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "επιφυλακτικός, συγκρατημένος",
+    "answers": [
+     "zurückhaltend"
+    ],
+    "explain": "<b>zurückhaltend<\/b> · sich zurückhalten"
+   },
+   {
+    "id": "m1l1-informationen-beziehen-aus-dat-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "Informationen beziehen ___",
+    "options": [
+     "von + Akk.",
+     "aus + Dat.",
+     "über + Akk.",
+     "durch + Akk."
+    ],
+    "answer": "aus + Dat.",
+    "explain": "<b>Informationen beziehen aus + Dat.<\/b> · = bekommen · και: eine Zeitung beziehen: abonnieren"
+   },
+   {
+    "id": "m1l1-so-gut-wie-gr",
+    "tag": "Lucas",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "σχεδόν, ουσιαστικά <small>(σχεδόν τίποτα = ___ nichts)<\/small>",
+    "answers": [
+     "so gut wie",
+     "so gut wie nichts",
+     "so gut wie keine"
+    ],
+    "explain": "<b>so gut wie<\/b> · so gut wie keine Zeit · so gut wie nichts"
+   },
+   {
+    "id": "m1l1-etwas-vermissen-gr",
+    "tag": "Lucas",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "μου λείπει κάτι",
+    "answers": [
+     "vermissen"
+    ],
+    "explain": "<b>etwas vermissen<\/b> · Ich vermisse das Niveau. = Mir fehlt das Niveau."
+   },
+   {
+    "id": "m1l1-etwas-vorfinden-gr",
+    "tag": "Hilde",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "βρίσκω κάτι (που με περιμένει κάπου)",
+    "answers": [
+     "vorfinden"
+    ],
+    "explain": "<b>etwas vorfinden<\/b> · finden + vor"
+   },
+   {
+    "id": "m1l1-es-eilig-haben-gr",
+    "tag": "Hilde",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "βιάζομαι",
+    "answers": [
+     "es eilig haben",
+     "es eilig"
+    ],
+    "explain": "<b>es eilig haben<\/b> · Ich habe es eilig. Το es μένει πάντα."
+   },
+   {
+    "id": "m1l1-blaettern-durch-akk-gr",
+    "tag": "Hilde",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "ξεφυλλίζω",
+    "answers": [
+     "blättern durch",
+     "durch etwas blättern",
+     "durchblättern"
+    ],
+    "explain": "<b>blättern durch + Akk.<\/b> · das Blatt = το φύλλο · και: durchblättern"
+   },
+   {
+    "id": "m1l1-umstaendlich-gr",
+    "tag": "Hilde",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "μπελαλίδικος, περίπλοκος",
+    "answers": [
+     "umständlich"
+    ],
+    "explain": "<b>umständlich<\/b> · Το αντίθετο: praktisch, einfach"
+   },
+   {
+    "id": "m1l1-sich-durch-die-programme-zappen-gr",
+    "tag": "Hilde",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "κάνω ζάπινγκ",
+    "answers": [
+     "sich durch die programme zappen",
+     "zappen"
+    ],
+    "explain": "<b>sich durch die Programme zappen<\/b> · durch + Akk."
+   },
+   {
+    "id": "m1l1-unbedingt-gr",
+    "tag": "Hilde",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "οπωσδήποτε",
+    "answers": [
+     "unbedingt"
+    ],
+    "explain": "<b>unbedingt<\/b> · = auf jeden Fall"
+   },
+   {
+    "id": "m1l1-umgehen-mit-dat-gr",
+    "tag": "Hilde",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "χειρίζομαι, ξέρω να χρησιμοποιώ",
+    "answers": [
+     "umgehen mit",
+     "mit etwas umgehen"
+    ],
+    "explain": "<b>umgehen mit + Dat.<\/b> · Sie kann gut mit Kindern umgehen."
+   },
+   {
+    "id": "m1l1-zum-einen-zum-anderen-gr",
+    "tag": "Karoline",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "αφενός …, αφετέρου …",
+    "answers": [
+     "zum einen zum anderen"
+    ],
+    "explain": "<b>zum einen …, zum anderen …<\/b> · Δύο λόγοι στη σειρά"
+   },
+   {
+    "id": "m1l1-einen-blick-werfen-in-auf-akk-gr",
+    "tag": "Karoline",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "ρίχνω μια ματιά σε",
+    "answers": [
+     "einen blick werfen in",
+     "einen blick werfen auf",
+     "einen blick werfen in / auf",
+     "einen blick werfen auf / in",
+     "einen blick werfen"
+    ],
+    "explain": "<b>einen Blick werfen in / auf + Akk.<\/b> · Ίδια εικόνα και στα Ελληνικά. Η ματιά «ταξιδεύει» ως εκεί: Akkusativ."
+   },
+   {
+    "id": "m1l1-blaettern-durch-akk-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "blättern ___ die Zeitschriften",
+    "options": [
+     "durch + Akk.",
+     "von + Dat.",
+     "über + Akk.",
+     "aus + Dat."
+    ],
+    "answer": "durch + Akk.",
+    "explain": "<b>blättern durch + Akk.<\/b> · das Blatt = το φύλλο · και: durchblättern"
+   },
+   {
+    "id": "m1l1-in-reichweite-gr",
+    "tag": "Karoline",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "κοντά μου, εκεί που το φτάνω",
+    "answers": [
+     "in reichweite"
+    ],
+    "explain": "<b>in Reichweite<\/b> · reichen = φτάνω"
+   },
+   {
+    "id": "m1l1-eingehende-nachrichten-gr",
+    "tag": "Karoline",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "εισερχόμενα μηνύματα",
+    "answers": [
+     "eingehende nachrichten",
+     "die eingehenden nachrichten"
+    ],
+    "explain": "<b>eingehende Nachrichten<\/b> · eingehen = εισέρχομαι, φτάνω"
+   },
+   {
+    "id": "m1l1-sich-durch-die-programme-zappen-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "sich ___ die Programme zappen",
+    "options": [
+     "in + Dat.",
+     "über + Akk.",
+     "zwischen + Dat.",
+     "durch + Akk."
+    ],
+    "answer": "durch + Akk.",
+    "explain": "<b>sich durch die Programme zappen<\/b> · durch + Akk."
+   },
+   {
+    "id": "m1l1-zugegebenermassen-gr",
+    "tag": "Karoline",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "ομολογουμένως",
+    "answers": [
+     "zugegebenermaßen"
+    ],
+    "explain": "<b>zugegebenermaßen<\/b> · zugeben = παραδέχομαι"
+   },
+   {
+    "id": "m1l1-jemanden-abhalten-von-dat-gr",
+    "tag": "Karoline",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "εμποδίζω, αποσπώ κάποιον από",
+    "answers": [
+     "abhalten von",
+     "jemanden abhalten von",
+     "jemanden von etwas abhalten"
+    ],
+    "explain": "<b>jemanden abhalten von + Dat.<\/b> · Das hält mich von der Arbeit ab."
+   },
+   {
+    "id": "m1l1-umgehen-mit-dat-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "umgehen ___",
+    "options": [
+     "durch + Akk.",
+     "für + Akk.",
+     "an + Dat.",
+     "mit + Dat."
+    ],
+    "answer": "mit + Dat.",
+    "explain": "<b>umgehen mit + Dat.<\/b> · Sie kann gut mit Kindern umgehen."
+   },
+   {
+    "id": "m1l1-etwas-verpassen-gr",
+    "tag": "Karoline",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "χάνω (μια είδηση, το λεωφορείο)",
+    "answers": [
+     "verpassen"
+    ],
+    "explain": "<b>etwas verpassen<\/b> · den Bus verpassen"
+   },
+   {
+    "id": "m1l1-kaum-dazu-kommen-zu-gr",
+    "tag": "Martin",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "σχεδόν δεν προλαβαίνω να …",
+    "answers": [
+     "kaum dazu kommen",
+     "kaum dazu kommen zu"
+    ],
+    "explain": "<b>kaum dazu kommen, … zu …<\/b> · Ich komme nicht dazu."
+   },
+   {
+    "id": "m1l1-einen-blick-werfen-in-auf-akk-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "einen Blick werfen ___",
+    "options": [
+     "zu + Dat.",
+     "in / auf + Akk.",
+     "nach + Dat.",
+     "in / auf + Dat."
+    ],
+    "answer": "in / auf + Akk.",
+    "explain": "<b>einen Blick werfen in / auf + Akk.<\/b> · Ίδια εικόνα και στα Ελληνικά. Η ματιά «ταξιδεύει» ως εκεί: Akkusativ."
+   },
+   {
+    "id": "m1l1-das-zeitgeschehen-gr",
+    "tag": "Martin",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "η επικαιρότητα",
+    "answers": [
+     "das zeitgeschehen"
+    ],
+    "explain": "<b>das Zeitgeschehen<\/b> · = die aktuellen Ereignisse",
+    "alsoOk": [
+     "zeitgeschehen"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>das Zeitgeschehen<\/b>."
+   },
+   {
+    "id": "m1l1-etwas-mitverfolgen-gr",
+    "tag": "Martin",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "παρακολουθώ (τις εξελίξεις)",
+    "answers": [
+     "mitverfolgen"
+    ],
+    "explain": "<b>etwas mitverfolgen<\/b> · folgen = ακολουθώ"
+   },
+   {
+    "id": "m1l1-oberflaechlich-gr",
+    "tag": "Martin",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "επιφανειακός",
+    "answers": [
+     "oberflächlich"
+    ],
+    "explain": "<b>oberflächlich<\/b> · die Oberfläche = η επιφάνεια"
+   },
+   {
+    "id": "m1l1-der-firmeninhaber-gr",
+    "tag": "Martin",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "ο ιδιοκτήτης επιχείρησης",
+    "answers": [
+     "der firmeninhaber"
+    ],
+    "explain": "<b>der Firmeninhaber, -<\/b> · die Firma + der Inhaber",
+    "alsoOk": [
+     "firmeninhaber"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>der Firmeninhaber<\/b>."
+   },
+   {
+    "id": "m1l1-jemanden-abhalten-von-dat-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "jemanden abhalten ___",
+    "options": [
+     "an + Dat.",
+     "von + Dat.",
+     "aus + Dat.",
+     "gegen + Akk."
+    ],
+    "answer": "von + Dat.",
+    "explain": "<b>jemanden abhalten von + Dat.<\/b> · Das hält mich von der Arbeit ab."
+   },
+   {
+    "id": "m1l1-selbstverstaendlich-gr",
+    "tag": "Martin",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "αυτονόητος",
+    "answers": [
+     "selbstverständlich"
+    ],
+    "explain": "<b>selbstverständlich<\/b> · Das ist für mich selbstverständlich."
+   },
+   {
+    "id": "m1l1-an-dat-einbuessen-gr",
+    "tag": "Aus den Aufgaben",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "χάνω σε (ποιότητα, αξία)",
+    "answers": [
+     "an etwas einbüßen",
+     "einbüßen",
+     "an qualität einbüßen"
+    ],
+    "explain": "<b>an + Dat. einbüßen<\/b> · an Qualität einbüßen = an Qualität verlieren"
+   },
+   {
+    "id": "m1l1-unverzichtbar-gr",
+    "tag": "Aus den Aufgaben",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "απαραίτητος, αναντικατάστατος",
+    "answers": [
+     "unverzichtbar"
+    ],
+    "explain": "<b>unverzichtbar<\/b> · verzichten auf + Akk. = κάνω χωρίς κάτι"
+   },
+   {
+    "id": "m1l1-das-zeitgeschehen-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Zeitgeschehen",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "das",
+    "explain": "<b>das Zeitgeschehen<\/b>. Σύνθετη λέξη: το τελευταίο κομμάτι αποφασίζει, <b>das Geschehen<\/b>."
+   },
+   {
+    "id": "m1l1-ausgiebig-gr",
+    "tag": "Aus den Aufgaben",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "εκτενώς, με την ησυχία μου",
+    "answers": [
+     "ausgiebig"
+    ],
+    "explain": "<b>ausgiebig<\/b> · ausgiebig frühstücken"
+   },
+   {
+    "id": "m1l1-der-zeitfresser-gr",
+    "tag": "Aus den Aufgaben",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "αυτό που μου τρώει τον χρόνο",
+    "answers": [
+     "der zeitfresser"
+    ],
+    "explain": "<b>der Zeitfresser, -<\/b> · fressen = τρώω (για ζώα)",
+    "alsoOk": [
+     "zeitfresser"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>der Zeitfresser<\/b>."
+   },
+   {
+    "id": "m1l1-der-firmeninhaber-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Firmeninhaber",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "der",
+    "explain": "<b>der Firmeninhaber<\/b> (ίδιος πληθυντικός). Σύνθετη λέξη: το τελευταίο κομμάτι αποφασίζει, <b>der Inhaber<\/b>."
+   },
+   {
+    "id": "m1l1-an-dat-einbuessen-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "___ Qualität einbüßen",
+    "options": [
+     "von + Dat.",
+     "an + Dat.",
+     "in + Dat.",
+     "an + Akk."
+    ],
+    "answer": "an + Dat.",
+    "explain": "<b>an + Dat. einbüßen<\/b> · an Qualität einbüßen = an Qualität verlieren"
+   },
+   {
+    "id": "m1l1-der-zeitfresser-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Zeitfresser",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "der",
+    "explain": "<b>der Zeitfresser<\/b> (ίδιος πληθυντικός). Σύνθετη λέξη: το τελευταίο κομμάτι αποφασίζει, <b>der Fresser<\/b>."
+   }
+  ]
+ },
+ {
+  "id": "1-L2",
+  "title": "Lotto",
+  "week": "Modelltest 1 · Lesen Teil 2 · σελ. 8-9",
+  "cards": [
+   {
+    "id": "m1l2-die-hoffnung-auf-akk-gr",
+    "tag": "Die Geschichte",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο και την πρόθεση.",
+    "front": "η ελπίδα για",
+    "answers": [
+     "die hoffnung auf"
+    ],
+    "explain": "<b>die Hoffnung auf + Akk.<\/b> · hoffen auf: κοιτάει στο μέλλον",
+    "alsoOk": [
+     "hoffnung auf"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Hoffnung<\/b>."
+   },
+   {
+    "id": "m1l2-die-chance-auf-akk-gr",
+    "tag": "Die Geschichte",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο και την πρόθεση.",
+    "front": "η ευκαιρία, η πιθανότητα για",
+    "answers": [
+     "die chance auf"
+    ],
+    "explain": "<b>die Chance auf + Akk.<\/b> · die Chance auf ein besseres Leben",
+    "alsoOk": [
+     "chance auf"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Chance<\/b>."
+   },
+   {
+    "id": "m1l2-der-glaube-an-akk-gr",
+    "tag": "Die Geschichte",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο και την πρόθεση.",
+    "front": "η πίστη σε",
+    "answers": [
+     "der glaube an"
+    ],
+    "explain": "<b>der Glaube an + Akk.<\/b> · Ich glaube an dich: στέλνω την πίστη μου",
+    "alsoOk": [
+     "glaube an"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>der Glaube<\/b>."
+   },
+   {
+    "id": "m1l2-zahlen-tippen-gr",
+    "tag": "Die Geschichte",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "παίζω αριθμούς · πληκτρολογώ",
+    "answers": [
+     "zahlen tippen",
+     "tippen"
+    ],
+    "explain": "<b>Zahlen tippen<\/b> · der Tippschein = το δελτίο"
+   },
+   {
+    "id": "m1l2-heutzutage-gr",
+    "tag": "Die Geschichte",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "στις μέρες μας",
+    "answers": [
+     "heutzutage"
+    ],
+    "explain": "<b>heutzutage<\/b> · = in der heutigen Zeit"
+   },
+   {
+    "id": "m1l2-urspruenglich-gr",
+    "tag": "Die Geschichte",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "αρχικά",
+    "answers": [
+     "ursprünglich"
+    ],
+    "explain": "<b>ursprünglich<\/b> · der Ursprung = η προέλευση"
+   },
+   {
+    "id": "m1l2-die-erfindung-en-gr",
+    "tag": "Die Geschichte",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "η εφεύρεση",
+    "answers": [
+     "die erfindung"
+    ],
+    "explain": "<b>die Erfindung, -en<\/b> · erfinden, erfand, erfunden",
+    "alsoOk": [
+     "erfindung"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Erfindung<\/b>."
+   },
+   {
+    "id": "m1l2-die-hoffnung-auf-akk-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Hoffnung",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Hoffnung<\/b>. Όλες οι λέξεις σε <b>-ung<\/b> είναι θηλυκές: die."
+   },
+   {
+    "id": "m1l2-die-hoffnung-auf-akk-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "die Hoffnung ___",
+    "options": [
+     "nach + Dat.",
+     "auf + Dat.",
+     "an + Akk.",
+     "auf + Akk."
+    ],
+    "answer": "auf + Akk.",
+    "explain": "<b>die Hoffnung auf + Akk.<\/b> · hoffen auf: κοιτάει στο μέλλον"
+   },
+   {
+    "id": "m1l2-das-los-e-gr",
+    "tag": "Die Geschichte",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "ο λαχνός, ο κλήρος",
+    "answers": [
+     "das los"
+    ],
+    "explain": "<b>das Los, -e<\/b> · mit dem Los bestimmen",
+    "alsoOk": [
+     "los"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>das Los<\/b>."
+   },
+   {
+    "id": "m1l2-die-chance-auf-akk-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Chance",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Chance<\/b>."
+   },
+   {
+    "id": "m1l2-die-chance-auf-akk-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "die Chance ___ ein besseres Leben",
+    "options": [
+     "auf + Akk.",
+     "an + Dat.",
+     "auf + Dat.",
+     "von + Dat."
+    ],
+    "answer": "auf + Akk.",
+    "explain": "<b>die Chance auf + Akk.<\/b> · die Chance auf ein besseres Leben"
+   },
+   {
+    "id": "m1l2-der-zettel-gr",
+    "tag": "Die Geschichte",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "το χαρτάκι",
+    "answers": [
+     "der zettel"
+    ],
+    "explain": "<b>der Zettel, -<\/b> · auf einen Zettel schreiben",
+    "alsoOk": [
+     "zettel"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>der Zettel<\/b>."
+   },
+   {
+    "id": "m1l2-der-glaube-an-akk-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Glaube",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "der",
+    "explain": "<b>der Glaube<\/b>."
+   },
+   {
+    "id": "m1l2-der-glaube-an-akk-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "der Glaube ___",
+    "options": [
+     "in + Akk.",
+     "an + Dat.",
+     "an + Akk.",
+     "auf + Akk."
+    ],
+    "answer": "an + Akk.",
+    "explain": "<b>der Glaube an + Akk.<\/b> · Ich glaube an dich: στέλνω την πίστη μου"
+   },
+   {
+    "id": "m1l2-etwas-ersetzen-durch-akk-gr",
+    "tag": "Die Geschichte",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "αντικαθιστώ με",
+    "answers": [
+     "ersetzen durch",
+     "etwas durch etwas ersetzen"
+    ],
+    "explain": "<b>etwas ersetzen durch + Akk.<\/b> · das Ersatzteil = το ανταλλακτικό. Τα Ελληνικά λένε «με», ο Γερμανός durch."
+   },
+   {
+    "id": "m1l2-gewinnbringend-gr",
+    "tag": "Die Geschichte",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "κερδοφόρος",
+    "answers": [
+     "gewinnbringend"
+    ],
+    "explain": "<b>gewinnbringend<\/b> · der Gewinn + bringen"
+   },
+   {
+    "id": "m1l2-sich-ausbreiten-gr",
+    "tag": "Die Geschichte",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "εξαπλώνομαι",
+    "answers": [
+     "sich ausbreiten"
+    ],
+    "explain": "<b>sich ausbreiten<\/b> · wie ein Lauffeuer (spread like wildfire)"
+   },
+   {
+    "id": "m1l2-uebrig-gr",
+    "tag": "Die Geschichte",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "υπόλοιπος",
+    "answers": [
+     "übrig"
+    ],
+    "explain": "<b>übrig<\/b> · übrig lassen = αφήνω · übrig bleiben = μένω"
+   },
+   {
+    "id": "m1l2-die-erfindung-en-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Erfindung",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Erfindung<\/b>, -en. Όλες οι λέξεις σε <b>-ung<\/b> είναι θηλυκές: die."
+   },
+   {
+    "id": "m1l2-profitieren-von-dat-gr",
+    "tag": "Die Geschichte",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "επωφελούμαι από",
+    "answers": [
+     "profitieren von"
+    ],
+    "explain": "<b>profitieren von + Dat.<\/b> · der Profit"
+   },
+   {
+    "id": "m1l2-das-los-e-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Los",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "das",
+    "explain": "<b>das Los<\/b>, -e."
+   },
+   {
+    "id": "m1l2-etwas-auffuellen-gr",
+    "tag": "Die Geschichte",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "ξαναγεμίζω",
+    "answers": [
+     "auffüllen"
+    ],
+    "explain": "<b>etwas auffüllen<\/b> · die Staatskassen auffüllen"
+   },
+   {
+    "id": "m1l2-der-zettel-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Zettel",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "der",
+    "explain": "<b>der Zettel<\/b> (ίδιος πληθυντικός)."
+   },
+   {
+    "id": "m1l2-um-1800-herum-gr",
+    "tag": "Die Geschichte",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "γύρω στο 1800",
+    "answers": [
+     "um 1800 herum"
+    ],
+    "explain": "<b>um 1800 herum<\/b> · = ungefähr 1800"
+   },
+   {
+    "id": "m1l2-etwas-ersetzen-durch-akk-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "die Namen ersetzen ___ Zahlen",
+    "options": [
+     "aus + Dat.",
+     "zu + Dat.",
+     "durch + Akk.",
+     "von + Dat."
+    ],
+    "answer": "durch + Akk.",
+    "explain": "<b>etwas ersetzen durch + Akk.<\/b> · das Ersatzteil = το ανταλλακτικό. Τα Ελληνικά λένε «με», ο Γερμανός durch."
+   },
+   {
+    "id": "m1l2-der-buerger-gr",
+    "tag": "Die Geschichte",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "ο πολίτης",
+    "answers": [
+     "der bürger"
+    ],
+    "explain": "<b>der Bürger, -<\/b> · der Bürgersteig = το πεζοδρόμιο",
+    "alsoOk": [
+     "bürger"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>der Bürger<\/b>."
+   },
+   {
+    "id": "m1l2-das-waisenkind-er-gr",
+    "tag": "Lotto heute",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "το ορφανό παιδί",
+    "answers": [
+     "das waisenkind"
+    ],
+    "explain": "<b>das Waisenkind, -er<\/b> · ein elfjähriges Waisenkind",
+    "alsoOk": [
+     "waisenkind"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>das Waisenkind<\/b>."
+   },
+   {
+    "id": "m1l2-die-anzahl-singular-gr",
+    "tag": "Lotto heute",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "ο αριθμός, πόσοι είναι <small>(όχι ο αριθμός 1, 2, 3)<\/small>",
+    "answers": [
+     "die anzahl"
+    ],
+    "explain": "<b>die Anzahl (Singular)<\/b> · die Zahl = ο αριθμός 1, 2, 3",
+    "alsoOk": [
+     "anzahl"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Anzahl<\/b>."
+   },
+   {
+    "id": "m1l2-verglichen-mit-dat-gr",
+    "tag": "Lotto heute",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "σε σύγκριση με",
+    "answers": [
+     "verglichen mit"
+    ],
+    "explain": "<b>verglichen mit + Dat.<\/b> · vergleichen, verglich, verglichen"
+   },
+   {
+    "id": "m1l2-profitieren-von-dat-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "profitieren ___",
+    "options": [
+     "an + Dat.",
+     "durch + Akk.",
+     "aus + Dat.",
+     "von + Dat."
+    ],
+    "answer": "von + Dat.",
+    "explain": "<b>profitieren von + Dat.<\/b> · der Profit"
+   },
+   {
+    "id": "m1l2-gering-gr",
+    "tag": "Lotto heute",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "μικρός, λίγος",
+    "answers": [
+     "gering"
+    ],
+    "explain": "<b>gering<\/b> · Η Anzahl είναι gering ή groß."
+   },
+   {
+    "id": "m1l2-die-ziehung-en-gr",
+    "tag": "Lotto heute",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "η κλήρωση",
+    "answers": [
+     "die ziehung"
+    ],
+    "explain": "<b>die Ziehung, -en<\/b> · ziehen, zog, gezogen = τραβάω",
+    "alsoOk": [
+     "ziehung"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Ziehung<\/b>."
+   },
+   {
+    "id": "m1l2-sich-ueberzeugen-von-dat-gr",
+    "tag": "Lotto heute",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "πείθομαι, βεβαιώνομαι για",
+    "answers": [
+     "sich überzeugen von"
+    ],
+    "explain": "<b>sich überzeugen von + Dat.<\/b> · Ich überzeuge mich davon, dass …"
+   },
+   {
+    "id": "m1l2-der-buerger-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Bürger",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "der",
+    "explain": "<b>der Bürger<\/b> (ίδιος πληθυντικός)."
+   },
+   {
+    "id": "m1l2-ablaufen-gr",
+    "tag": "Lotto heute",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "εξελίσσεται, γίνεται",
+    "answers": [
+     "ablaufen"
+    ],
+    "explain": "<b>ablaufen<\/b> · der Ablauf = η διαδικασία"
+   },
+   {
+    "id": "m1l2-das-waisenkind-er-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Waisenkind",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "das",
+    "explain": "<b>das Waisenkind<\/b>, -er. Σύνθετη λέξη: το τελευταίο κομμάτι αποφασίζει, <b>das Kind<\/b>."
+   },
+   {
+    "id": "m1l2-die-uebertragung-en-gr",
+    "tag": "Lotto heute",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "η μετάδοση",
+    "answers": [
+     "die übertragung"
+    ],
+    "explain": "<b>die Übertragung, -en<\/b> · live übertragen",
+    "alsoOk": [
+     "übertragung"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Übertragung<\/b>."
+   },
+   {
+    "id": "m1l2-die-anzahl-singular-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Anzahl",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Anzahl<\/b>."
+   },
+   {
+    "id": "m1l2-etwas-einstellen-gr",
+    "tag": "Lotto heute",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "διακόπτω, σταματώ",
+    "answers": [
+     "einstellen"
+    ],
+    "explain": "<b>etwas einstellen<\/b> · Die Sendung wurde eingestellt."
+   },
+   {
+    "id": "m1l2-verglichen-mit-dat-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "verglichen ___ früher",
+    "options": [
+     "an + Dat.",
+     "mit + Dat.",
+     "gegen + Akk.",
+     "zu + Dat."
+    ],
+    "answer": "mit + Dat.",
+    "explain": "<b>verglichen mit + Dat.<\/b> · vergleichen, verglich, verglichen"
+   },
+   {
+    "id": "m1l2-an-beliebtheit-verlieren-gr",
+    "tag": "Lotto heute",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "χάνω σε δημοτικότητα",
+    "answers": [
+     "an beliebtheit verlieren"
+    ],
+    "explain": "<b>an Beliebtheit verlieren<\/b> · an + Dat. = στοιχείο αναγνώρισης"
+   },
+   {
+    "id": "m1l2-der-veranstalter-gr",
+    "tag": "Lotto heute",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "ο διοργανωτής",
+    "answers": [
+     "der veranstalter"
+    ],
+    "explain": "<b>der Veranstalter, -<\/b> · veranstalten = διοργανώνω",
+    "alsoOk": [
+     "veranstalter"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>der Veranstalter<\/b>."
+   },
+   {
+    "id": "m1l2-die-ziehung-en-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Ziehung",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Ziehung<\/b>, -en. Όλες οι λέξεις σε <b>-ung<\/b> είναι θηλυκές: die."
+   },
+   {
+    "id": "m1l2-abhaengig-von-dat-gr",
+    "tag": "Lotto heute",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "εξαρτημένος από",
+    "answers": [
+     "abhängig von"
+    ],
+    "explain": "<b>abhängig von + Dat.<\/b> · Das hängt davon ab. = It depends."
+   },
+   {
+    "id": "m1l2-sich-ueberzeugen-von-dat-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "sich überzeugen ___",
+    "options": [
+     "an + Dat.",
+     "von + Dat.",
+     "für + Akk.",
+     "über + Akk."
+    ],
+    "answer": "von + Dat.",
+    "explain": "<b>sich überzeugen von + Dat.<\/b> · Ich überzeuge mich davon, dass …"
+   },
+   {
+    "id": "m1l2-verbunden-mit-dat-gr",
+    "tag": "Lotto heute",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "συνδεδεμένος με",
+    "answers": [
+     "verbunden mit"
+    ],
+    "explain": "<b>verbunden mit + Dat.<\/b> · mit Verantwortung verbunden"
+   },
+   {
+    "id": "m1l2-die-einnahmen-plural-gr",
+    "tag": "Lotto heute",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "τα έσοδα",
+    "answers": [
+     "die einnahmen"
+    ],
+    "explain": "<b>die Einnahmen (Plural)<\/b> · Το αντίθετο: die Ausgaben"
+   },
+   {
+    "id": "m1l2-die-uebertragung-en-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Übertragung",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Übertragung<\/b>, -en. Όλες οι λέξεις σε <b>-ung<\/b> είναι θηλυκές: die."
+   },
+   {
+    "id": "m1l2-geld-ausgeben-fuer-akk-gr",
+    "tag": "Lotto heute",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "ξοδεύω λεφτά για",
+    "answers": [
+     "geld ausgeben für",
+     "ausgeben für"
+    ],
+    "explain": "<b>Geld ausgeben für + Akk.<\/b> · für gute Zwecke"
+   },
+   {
+    "id": "m1l2-der-zweck-e-gr",
+    "tag": "Lotto heute",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "ο σκοπός",
+    "answers": [
+     "der zweck"
+    ],
+    "explain": "<b>der Zweck, -e<\/b> · ein guter Zweck",
+    "alsoOk": [
+     "zweck"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>der Zweck<\/b>."
+   },
+   {
+    "id": "m1l2-an-beliebtheit-verlieren-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "___ Beliebtheit verlieren",
+    "options": [
+     "an + Akk.",
+     "von + Dat.",
+     "an + Dat.",
+     "in + Dat."
+    ],
+    "answer": "an + Dat.",
+    "explain": "<b>an Beliebtheit verlieren<\/b> · an + Dat. = στοιχείο αναγνώρισης"
+   },
+   {
+    "id": "m1l2-sich-erfuellen-gr",
+    "tag": "Lotto heute",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "εκπληρώνεται (ένα όνειρο)",
+    "answers": [
+     "sich erfüllen"
+    ],
+    "explain": "<b>sich erfüllen<\/b> · = in Erfüllung gehen. Όχι sich fühlen!",
+    "alsoOk": [
+     "in erfüllung gehen"
+    ],
+    "alsoNote": "Σωστό κι αυτό. Από το κείμενο: <b>sich erfüllen<\/b>."
+   },
+   {
+    "id": "m1l2-der-veranstalter-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Veranstalter",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "der",
+    "explain": "<b>der Veranstalter<\/b> (ίδιος πληθυντικός)."
+   },
+   {
+    "id": "m1l2-abhaengig-von-dat-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "abhängig ___",
+    "options": [
+     "nach + Dat.",
+     "an + Dat.",
+     "aus + Dat.",
+     "von + Dat."
+    ],
+    "answer": "von + Dat.",
+    "explain": "<b>abhängig von + Dat.<\/b> · Das hängt davon ab. = It depends."
+   },
+   {
+    "id": "m1l2-verbunden-mit-dat-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "verbunden ___ Verantwortung",
+    "options": [
+     "durch + Akk.",
+     "an + Akk.",
+     "zu + Dat.",
+     "mit + Dat."
+    ],
+    "answer": "mit + Dat.",
+    "explain": "<b>verbunden mit + Dat.<\/b> · mit Verantwortung verbunden"
+   },
+   {
+    "id": "m1l2-geld-ausgeben-fuer-akk-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "Geld ausgeben ___ gute Zwecke",
+    "options": [
+     "um + Akk.",
+     "an + Dat.",
+     "auf + Akk.",
+     "für + Akk."
+    ],
+    "answer": "für + Akk.",
+    "explain": "<b>Geld ausgeben für + Akk.<\/b> · für gute Zwecke"
+   },
+   {
+    "id": "m1l2-der-zweck-e-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Zweck",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "der",
+    "explain": "<b>der Zweck<\/b>, -e."
+   }
+  ]
+ },
+ {
+  "id": "1-L3",
+  "title": "Schaustellerkinder",
+  "week": "Modelltest 1 · Lesen Teil 3 · σελ. 10-11",
+  "cards": [
+   {
+    "id": "m1l3-der-schausteller-gr",
+    "tag": "Das Leben auf dem Volksfest",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "αυτός που έχει παιχνίδι ή περίπτερο στο λούνα παρκ",
+    "answers": [
+     "der schausteller"
+    ],
+    "explain": "<b>der Schausteller, -<\/b> · die Schau + stellen",
+    "alsoOk": [
+     "schausteller"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>der Schausteller<\/b>."
+   },
+   {
+    "id": "m1l3-das-volksfest-e-gr",
+    "tag": "Das Leben auf dem Volksfest",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "το λαϊκό πανηγύρι",
+    "answers": [
+     "das volksfest"
+    ],
+    "explain": "<b>das Volksfest, -e<\/b> · von Volksfest zu Volksfest ziehen",
+    "alsoOk": [
+     "volksfest"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>das Volksfest<\/b>."
+   },
+   {
+    "id": "m1l3-der-wohnwagen-gr",
+    "tag": "Das Leben auf dem Volksfest",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "το τροχόσπιτο",
+    "answers": [
+     "der wohnwagen"
+    ],
+    "explain": "<b>der Wohnwagen, -<\/b> · wohnen + der Wagen",
+    "alsoOk": [
+     "wohnwagen"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>der Wohnwagen<\/b>."
+   },
+   {
+    "id": "m1l3-das-wanderleben-gr",
+    "tag": "Das Leben auf dem Volksfest",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "η ζωή από τόπο σε τόπο",
+    "answers": [
+     "das wanderleben"
+    ],
+    "explain": "<b>das Wanderleben<\/b> · wandern",
+    "alsoOk": [
+     "wanderleben"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>das Wanderleben<\/b>."
+   },
+   {
+    "id": "m1l3-etwas-tauschen-gegen-akk-gr",
+    "tag": "Das Leben auf dem Volksfest",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "ανταλλάσσω με",
+    "answers": [
+     "tauschen gegen",
+     "etwas gegen etwas tauschen"
+    ],
+    "explain": "<b>etwas tauschen gegen + Akk.<\/b> · Ich möchte mit niemandem tauschen. (Με πρόσωπο: mit.)"
+   },
+   {
+    "id": "m1l3-die-achterbahn-en-gr",
+    "tag": "Das Leben auf dem Volksfest",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "το τρενάκι του λούνα παρκ",
+    "answers": [
+     "die achterbahn"
+    ],
+    "explain": "<b>die Achterbahn, -en<\/b> · die Acht: έχει σχήμα 8",
+    "alsoOk": [
+     "achterbahn"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Achterbahn<\/b>."
+   },
+   {
+    "id": "m1l3-das-kettenkarussell-s-gr",
+    "tag": "Das Leben auf dem Volksfest",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "τα κουνιστά που γυρίζουν",
+    "answers": [
+     "das kettenkarussell"
+    ],
+    "explain": "<b>das Kettenkarussell, -s<\/b> · die Kette = η αλυσίδα",
+    "alsoOk": [
+     "kettenkarussell"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>das Kettenkarussell<\/b>."
+   },
+   {
+    "id": "m1l3-der-schausteller-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Schausteller",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "der",
+    "explain": "<b>der Schausteller<\/b> (ίδιος πληθυντικός)."
+   },
+   {
+    "id": "m1l3-die-zuckerwatte-gr",
+    "tag": "Das Leben auf dem Volksfest",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "το μαλλί της γριάς",
+    "answers": [
+     "die zuckerwatte"
+    ],
+    "explain": "<b>die Zuckerwatte<\/b> · der Zucker + die Watte (βαμβάκι)",
+    "alsoOk": [
+     "zuckerwatte"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Zuckerwatte<\/b>."
+   },
+   {
+    "id": "m1l3-das-volksfest-e-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Volksfest",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "das",
+    "explain": "<b>das Volksfest<\/b>, -e. Σύνθετη λέξη: το τελευταίο κομμάτι αποφασίζει, <b>das Fest<\/b>."
+   },
+   {
+    "id": "m1l3-die-rutsche-n-gr",
+    "tag": "Das Leben auf dem Volksfest",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "η τσουλήθρα",
+    "answers": [
+     "die rutsche"
+    ],
+    "explain": "<b>die Rutsche, -n<\/b> · rutschen = γλιστράω",
+    "alsoOk": [
+     "rutsche"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Rutsche<\/b>."
+   },
+   {
+    "id": "m1l3-der-wohnwagen-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Wohnwagen",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "der",
+    "explain": "<b>der Wohnwagen<\/b> (ίδιος πληθυντικός). Σύνθετη λέξη: το τελευταίο κομμάτι αποφασίζει, <b>der Wagen<\/b>."
+   },
+   {
+    "id": "m1l3-das-gelaender-gr",
+    "tag": "Das Leben auf dem Volksfest",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "το κάγκελο, το κιγκλίδωμα",
+    "answers": [
+     "das geländer"
+    ],
+    "explain": "<b>das Geländer, -<\/b> · am Geländer festhalten",
+    "alsoOk": [
+     "geländer"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>das Geländer<\/b>."
+   },
+   {
+    "id": "m1l3-das-wanderleben-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Wanderleben",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "das",
+    "explain": "<b>das Wanderleben<\/b>. Σύνθετη λέξη: το τελευταίο κομμάτι αποφασίζει, <b>das Leben<\/b>."
+   },
+   {
+    "id": "m1l3-etwas-einsammeln-gr",
+    "tag": "Das Leben auf dem Volksfest",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "μαζεύω",
+    "answers": [
+     "einsammeln"
+    ],
+    "explain": "<b>etwas einsammeln<\/b> · sammeln = συλλέγω"
+   },
+   {
+    "id": "m1l3-etwas-tauschen-gegen-akk-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "mein Leben tauschen ___ einen geregelten Alltag",
+    "options": [
+     "durch + Akk.",
+     "gegen + Akk.",
+     "zu + Dat.",
+     "an + Dat."
+    ],
+    "answer": "gegen + Akk.",
+    "explain": "<b>etwas tauschen gegen + Akk.<\/b> · Ich möchte mit niemandem tauschen. (Με πρόσωπο: mit.)"
+   },
+   {
+    "id": "m1l3-ein-geregelter-alltag-gr",
+    "tag": "Das Leben auf dem Volksfest",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "μια τακτοποιημένη καθημερινότητα",
+    "answers": [
+     "ein geregelter alltag",
+     "der geregelte alltag"
+    ],
+    "explain": "<b>ein geregelter Alltag<\/b> · die Regel"
+   },
+   {
+    "id": "m1l3-die-achterbahn-en-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Achterbahn",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Achterbahn<\/b>, -en. Σύνθετη λέξη: το τελευταίο κομμάτι αποφασίζει, <b>die Bahn<\/b>."
+   },
+   {
+    "id": "m1l3-sesshaft-gr",
+    "tag": "Das Leben auf dem Volksfest",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "μόνιμα εγκατεστημένος",
+    "answers": [
+     "sesshaft"
+    ],
+    "explain": "<b>sesshaft<\/b> · Το αντίθετο: ständig unterwegs"
+   },
+   {
+    "id": "m1l3-das-kettenkarussell-s-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Kettenkarussell",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "das",
+    "explain": "<b>das Kettenkarussell<\/b>, -s. Σύνθετη λέξη: το τελευταίο κομμάτι αποφασίζει, <b>das Karussell<\/b>."
+   },
+   {
+    "id": "m1l3-der-feste-wohnsitz-gr",
+    "tag": "Das Leben auf dem Volksfest",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "η μόνιμη κατοικία",
+    "answers": [
+     "der feste wohnsitz",
+     "ein fester wohnsitz"
+    ],
+    "explain": "<b>der feste Wohnsitz<\/b> · sitzen: εκεί που «κάθομαι»",
+    "alsoOk": [
+     "feste wohnsitz"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>der Wohnsitz<\/b>."
+   },
+   {
+    "id": "m1l3-die-zuckerwatte-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Zuckerwatte",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Zuckerwatte<\/b>. Σύνθετη λέξη: το τελευταίο κομμάτι αποφασίζει, <b>die Watte<\/b>."
+   },
+   {
+    "id": "m1l3-mithalten-gr",
+    "tag": "Die Schule",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "συμβαδίζω, δεν μένω πίσω",
+    "answers": [
+     "mithalten"
+    ],
+    "explain": "<b>mithalten<\/b> · Er kann gut mithalten."
+   },
+   {
+    "id": "m1l3-die-rutsche-n-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Rutsche",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Rutsche<\/b>, -n."
+   },
+   {
+    "id": "m1l3-drankommen-gr",
+    "tag": "Die Schule",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "είναι η σειρά μου · «πέφτει» στις εξετάσεις",
+    "answers": [
+     "drankommen"
+    ],
+    "explain": "<b>drankommen<\/b> · Was kommt in der Prüfung dran?"
+   },
+   {
+    "id": "m1l3-das-gelaender-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Geländer",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "das",
+    "explain": "<b>das Geländer<\/b> (ίδιος πληθυντικός)."
+   },
+   {
+    "id": "m1l3-die-abschlusspruefung-en-gr",
+    "tag": "Die Schule",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "οι τελικές εξετάσεις",
+    "answers": [
+     "die abschlussprüfung",
+     "die abschlussprüfungen"
+    ],
+    "explain": "<b>die Abschlussprüfung, -en<\/b> · der Schulabschluss = το απολυτήριο",
+    "alsoOk": [
+     "abschlussprüfung",
+     "abschlussprüfungen"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Abschlussprüfung<\/b>."
+   },
+   {
+    "id": "m1l3-sich-vorbereiten-auf-akk-gr",
+    "tag": "Die Schule",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "προετοιμάζομαι για",
+    "answers": [
+     "sich vorbereiten auf",
+     "sich auf etwas vorbereiten"
+    ],
+    "explain": "<b>sich vorbereiten auf + Akk.<\/b> · die Vorbereitung auf"
+   },
+   {
+    "id": "m1l3-der-gewerbeschein-e-gr",
+    "tag": "Die Schule",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "η άδεια άσκησης επαγγέλματος",
+    "answers": [
+     "der gewerbeschein"
+    ],
+    "explain": "<b>der Gewerbeschein, -e<\/b> · der Schein: το χαρτί από το οποίο φαίνεται",
+    "alsoOk": [
+     "gewerbeschein"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>der Gewerbeschein<\/b>."
+   },
+   {
+    "id": "m1l3-etwas-beantragen-gr",
+    "tag": "Die Schule",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "κάνω αίτηση για",
+    "answers": [
+     "beantragen"
+    ],
+    "explain": "<b>etwas beantragen<\/b> · der Antrag = η αίτηση. Χωρίς πρόθεση: einen Gewerbeschein beantragen."
+   },
+   {
+    "id": "m1l3-der-feste-wohnsitz-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Wohnsitz",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "der",
+    "explain": "<b>der Wohnsitz<\/b>. Σύνθετη λέξη: το τελευταίο κομμάτι αποφασίζει, <b>der Sitz<\/b>."
+   },
+   {
+    "id": "m1l3-ausnahmsweise-gr",
+    "tag": "Die Schule",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "κατ’ εξαίρεση",
+    "answers": [
+     "ausnahmsweise"
+    ],
+    "explain": "<b>ausnahmsweise<\/b> · die Ausnahme = η εξαίρεση"
+   },
+   {
+    "id": "m1l3-staendig-gr",
+    "tag": "Die Schule",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "συνέχεια",
+    "answers": [
+     "ständig"
+    ],
+    "explain": "<b>ständig<\/b> · = immer wieder"
+   },
+   {
+    "id": "m1l3-die-bewertung-en-gr",
+    "tag": "Die Schule",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "η αξιολόγηση",
+    "answers": [
+     "die bewertung"
+    ],
+    "explain": "<b>die Bewertung, -en<\/b> · bewerten, der Wert",
+    "alsoOk": [
+     "bewertung"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Bewertung<\/b>."
+   },
+   {
+    "id": "m1l3-die-abschlusspruefung-en-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Abschlussprüfung",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Abschlussprüfung<\/b>, -en. Όλες οι λέξεις σε <b>-ung<\/b> είναι θηλυκές: die."
+   },
+   {
+    "id": "m1l3-etwas-zusammentragen-gr",
+    "tag": "Die Schule",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "συγκεντρώνω",
+    "answers": [
+     "zusammentragen"
+    ],
+    "explain": "<b>etwas zusammentragen<\/b> · tragen = κουβαλάω, zusammen = μαζί"
+   },
+   {
+    "id": "m1l3-sich-vorbereiten-auf-akk-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "sich vorbereiten ___ die Prüfung",
+    "options": [
+     "auf + Akk.",
+     "an + Akk.",
+     "auf + Dat.",
+     "zu + Dat."
+    ],
+    "answer": "auf + Akk.",
+    "explain": "<b>sich vorbereiten auf + Akk.<\/b> · die Vorbereitung auf"
+   },
+   {
+    "id": "m1l3-ein-zeugnis-ausstellen-gr",
+    "tag": "Die Schule",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "εκδίδω ενδεικτικό, έλεγχο",
+    "answers": [
+     "ein zeugnis ausstellen",
+     "zeugnis ausstellen"
+    ],
+    "explain": "<b>ein Zeugnis ausstellen<\/b> · das Zeugnis, -se"
+   },
+   {
+    "id": "m1l3-der-gewerbeschein-e-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Gewerbeschein",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "der",
+    "explain": "<b>der Gewerbeschein<\/b>, -e. Σύνθετη λέξη: το τελευταίο κομμάτι αποφασίζει, <b>der Schein<\/b>."
+   },
+   {
+    "id": "m1l3-die-leistung-en-gr",
+    "tag": "Die Schule",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "η επίδοση",
+    "answers": [
+     "die leistung"
+    ],
+    "explain": "<b>die Leistung, -en<\/b> · gute Leistungen in der Schule",
+    "alsoOk": [
+     "leistung"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Leistung<\/b>."
+   },
+   {
+    "id": "m1l3-freiwillig-gr",
+    "tag": "Die Schule",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "εθελοντικά, με τη θέλησή μου",
+    "answers": [
+     "freiwillig"
+    ],
+    "explain": "<b>freiwillig<\/b> · frei + der Wille"
+   },
+   {
+    "id": "m1l3-jemanden-beneiden-um-akk-gr",
+    "tag": "Gefühle und Entscheidungen",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "ζηλεύω κάποιον για",
+    "answers": [
+     "beneiden um",
+     "jemanden beneiden um",
+     "jemanden um etwas beneiden"
+    ],
+    "explain": "<b>jemanden beneiden um + Akk.<\/b> · be- + αιτιατική · der Neid"
+   },
+   {
+    "id": "m1l3-dagegen-gr",
+    "tag": "Gefühle und Entscheidungen",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "αντίθετα, αντιθέτως",
+    "answers": [
+     "dagegen"
+    ],
+    "explain": "<b>dagegen<\/b> · Για μένα …, για εκείνον dagegen …"
+   },
+   {
+    "id": "m1l3-die-bewertung-en-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Bewertung",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Bewertung<\/b>, -en. Όλες οι λέξεις σε <b>-ung<\/b> είναι θηλυκές: die."
+   },
+   {
+    "id": "m1l3-die-lebensweise-n-gr",
+    "tag": "Gefühle und Entscheidungen",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "ο τρόπος ζωής",
+    "answers": [
+     "die lebensweise"
+    ],
+    "explain": "<b>die Lebensweise, -n<\/b> · die Weise = ο τρόπος",
+    "alsoOk": [
+     "lebensweise"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Lebensweise<\/b>."
+   },
+   {
+    "id": "m1l3-das-nervt-gr",
+    "tag": "Gefühle und Entscheidungen",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "Είναι εκνευριστικό.",
+    "answers": [
+     "das nervt",
+     "das nervt mich"
+    ],
+    "explain": "<b>Das nervt.<\/b> · Das nervt <b>mich<\/b>."
+   },
+   {
+    "id": "m1l3-ein-zeugnis-ausstellen-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Zeugnis",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "das",
+    "explain": "<b>das Zeugnis<\/b>, -se."
+   },
+   {
+    "id": "m1l3-entscheiden-ueber-akk-gr",
+    "tag": "Gefühle und Entscheidungen",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "αποφασίζω, κρίνω για κάτι <small>(π.χ. για επιτυχία και αποτυχία)<\/small>",
+    "answers": [
+     "entscheiden über",
+     "über etwas entscheiden"
+    ],
+    "explain": "<b>entscheiden über + Akk.<\/b> · über Erfolg und Misserfolg"
+   },
+   {
+    "id": "m1l3-die-leistung-en-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Leistung",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Leistung<\/b>, -en. Όλες οι λέξεις σε <b>-ung<\/b> είναι θηλυκές: die."
+   },
+   {
+    "id": "m1l3-sich-entscheiden-fuer-akk-gr",
+    "tag": "Gefühle und Entscheidungen",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "αποφασίζω, διαλέγω <small>(κάτι ή κάποιον)<\/small>",
+    "answers": [
+     "sich entscheiden für",
+     "sich für etwas entscheiden"
+    ],
+    "explain": "<b>sich entscheiden für + Akk.<\/b> · Ich habe mich entschieden."
+   },
+   {
+    "id": "m1l3-der-misserfolg-e-gr",
+    "tag": "Gefühle und Entscheidungen",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "η αποτυχία",
+    "answers": [
+     "der misserfolg"
+    ],
+    "explain": "<b>der Misserfolg, -e<\/b> · Το αντίθετο: der Erfolg",
+    "alsoOk": [
+     "misserfolg"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>der Misserfolg<\/b>."
+   },
+   {
+    "id": "m1l3-jemanden-beneiden-um-akk-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "jemanden beneiden ___ sein Leben",
+    "options": [
+     "um + Akk.",
+     "von + Dat.",
+     "über + Akk.",
+     "an + Dat."
+    ],
+    "answer": "um + Akk.",
+    "explain": "<b>jemanden beneiden um + Akk.<\/b> · be- + αιτιατική · der Neid"
+   },
+   {
+    "id": "m1l3-einen-beruf-erlernen-gr",
+    "tag": "Gefühle und Entscheidungen",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "μαθαίνω ένα επάγγελμα",
+    "answers": [
+     "einen beruf erlernen",
+     "erlernen"
+    ],
+    "explain": "<b>einen Beruf erlernen<\/b> · er- = αποκτώ"
+   },
+   {
+    "id": "m1l3-feststehen-gr",
+    "tag": "Gefühle und Entscheidungen",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "είναι δεδομένο, αποφασισμένο",
+    "answers": [
+     "feststehen"
+    ],
+    "explain": "<b>feststehen<\/b> · Mein Wunsch steht fest."
+   },
+   {
+    "id": "m1l3-die-lebensweise-n-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Lebensweise",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Lebensweise<\/b>, -n. Σύνθετη λέξη: το τελευταίο κομμάτι αποφασίζει, <b>die Weise<\/b>."
+   },
+   {
+    "id": "m1l3-von-klein-auf-gr",
+    "tag": "Gefühle und Entscheidungen",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "από μικρός",
+    "answers": [
+     "von klein auf"
+    ],
+    "explain": "<b>von klein auf<\/b> · = seit der Kindheit"
+   },
+   {
+    "id": "m1l3-der-elterliche-betrieb-gr",
+    "tag": "Gefühle und Entscheidungen",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "η οικογενειακή επιχείρηση",
+    "answers": [
+     "der elterliche betrieb"
+    ],
+    "explain": "<b>der elterliche Betrieb<\/b> · = der Familienbetrieb",
+    "alsoOk": [
+     "der familienbetrieb"
+    ],
+    "alsoNote": "Σωστό κι αυτό. Από το κείμενο: <b>der elterliche Betrieb<\/b>."
+   },
+   {
+    "id": "m1l3-entscheiden-ueber-akk-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "entscheiden ___ Erfolg und Misserfolg",
+    "options": [
+     "über + Dat.",
+     "um + Akk.",
+     "von + Dat.",
+     "über + Akk."
+    ],
+    "answer": "über + Akk.",
+    "explain": "<b>entscheiden über + Akk.<\/b> · über Erfolg und Misserfolg"
+   },
+   {
+    "id": "m1l3-jemanden-begeistern-gr",
+    "tag": "Gefühle und Entscheidungen",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "ενθουσιάζω κάποιον",
+    "answers": [
+     "begeistern",
+     "jemanden begeistern"
+    ],
+    "explain": "<b>jemanden begeistern<\/b> · begeistert sein von + Dat."
+   },
+   {
+    "id": "m1l3-sich-entscheiden-fuer-akk-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "sich entscheiden ___ einen Beruf",
+    "options": [
+     "an + Dat.",
+     "über + Akk.",
+     "auf + Akk.",
+     "für + Akk."
+    ],
+    "answer": "für + Akk.",
+    "explain": "<b>sich entscheiden für + Akk.<\/b> · Ich habe mich entschieden."
+   },
+   {
+    "id": "m1l3-das-liegt-mir-im-blut-gr",
+    "tag": "Gefühle und Entscheidungen",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "Το έχω στο αίμα μου.",
+    "answers": [
+     "das liegt mir im blut"
+    ],
+    "explain": "<b>Das liegt mir im Blut.<\/b> · Ίδια εικόνα και στα Ελληνικά"
+   },
+   {
+    "id": "m1l3-der-misserfolg-e-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Misserfolg",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "der",
+    "explain": "<b>der Misserfolg<\/b>, -e. Σύνθετη λέξη: το τελευταίο κομμάτι αποφασίζει, <b>der Erfolg<\/b>."
+   },
+   {
+    "id": "m1l3-jemanden-begeistern-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "begeistert sein ___ seinem Beruf",
+    "options": [
+     "an + Dat.",
+     "mit + Dat.",
+     "von + Dat.",
+     "aus + Dat."
+    ],
+    "answer": "von + Dat.",
+    "explain": "<b>jemanden begeistern<\/b> · begeistert sein von + Dat."
+   }
+  ]
+ },
+ {
+  "id": "8-L1",
+  "title": "Cybermobbing",
+  "week": "Modelltest 8 · Lesen Teil 1 · σελ. 118-119",
+  "cards": [
+   {
+    "id": "m8l1-kursieren-gr",
+    "tag": "Carsten",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "κυκλοφορώ (βίντεο, φήμες) <small>(όχι «διαδίδω»)<\/small>",
+    "answers": [
+     "kursieren"
+    ],
+    "explain": "<b>kursieren<\/b> · Τα ίδια τα βίντεο kursieren. Gerüchte kursieren."
+   },
+   {
+    "id": "m8l1-die-verbreitung-gr",
+    "tag": "Carsten",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "η διάδοση",
+    "answers": [
+     "die verbreitung"
+    ],
+    "explain": "<b>die Verbreitung<\/b> · breit = φαρδύς, verbreiten = απλώνω, διαδίδω",
+    "alsoOk": [
+     "verbreitung"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Verbreitung<\/b>."
+   },
+   {
+    "id": "m8l1-etwas-als-belastend-empfinden-gr",
+    "tag": "Carsten",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "το νιώθω ως βάρος",
+    "answers": [
+     "als belastend empfinden",
+     "etwas als belastend empfinden"
+    ],
+    "explain": "<b>etwas als belastend empfinden<\/b> · die Last = το βάρος"
+   },
+   {
+    "id": "m8l1-jemanden-laecherlich-machen-gr",
+    "tag": "Carsten",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "γελοιοποιώ",
+    "answers": [
+     "lächerlich machen",
+     "jemanden lächerlich machen"
+    ],
+    "explain": "<b>jemanden lächerlich machen<\/b> · Από το lachen. Όχι lächeln (χαμογελώ)!"
+   },
+   {
+    "id": "m8l1-jemanden-verleumden-gr",
+    "tag": "Carsten",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "συκοφαντώ",
+    "answers": [
+     "verleumden",
+     "jemanden verleumden"
+    ],
+    "explain": "<b>jemanden verleumden<\/b> · die Verleumdung"
+   },
+   {
+    "id": "m8l1-jemanden-blossstellen-gr",
+    "tag": "Carsten",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "εκθέτω, «κάνω ρόμπα»",
+    "answers": [
+     "bloßstellen",
+     "jemanden bloßstellen"
+    ],
+    "explain": "<b>jemanden bloßstellen<\/b> · bloß = γυμνός + stellen"
+   },
+   {
+    "id": "m8l1-beliebig-oft-gr",
+    "tag": "Carsten",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "όσες φορές θέλεις",
+    "answers": [
+     "beliebig oft"
+    ],
+    "explain": "<b>beliebig oft<\/b> · beliebig = κατά βούληση"
+   },
+   {
+    "id": "m8l1-etwas-vervielfaeltigen-gr",
+    "tag": "Carsten",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "πολλαπλασιάζω, αναπαράγω",
+    "answers": [
+     "vervielfältigen",
+     "etwas vervielfältigen"
+    ],
+    "explain": "<b>etwas vervielfältigen<\/b> · viel + falten (διπλώνω)"
+   },
+   {
+    "id": "m8l1-die-verbreitung-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Verbreitung",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Verbreitung<\/b>. Όλες οι λέξεις σε <b>-ung<\/b> είναι θηλυκές: die."
+   },
+   {
+    "id": "m8l1-jemanden-fertigmachen-gr",
+    "tag": "Carsten",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "τσακίζω, ταπεινώνω κάποιον",
+    "answers": [
+     "fertigmachen",
+     "jemanden fertigmachen"
+    ],
+    "explain": "<b>jemanden fertigmachen<\/b> · Ich mach dich fertig! (στο παιχνίδι)"
+   },
+   {
+    "id": "m8l1-jemanden-verspotten-gr",
+    "tag": "Carsten",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "κοροϊδεύω",
+    "answers": [
+     "verspotten",
+     "jemanden verspotten"
+    ],
+    "explain": "<b>jemanden verspotten<\/b> · der Spott = η κοροϊδία"
+   },
+   {
+    "id": "m8l1-jemanden-beleidigen-gr",
+    "tag": "Carsten",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "προσβάλλω",
+    "answers": [
+     "beleidigen",
+     "jemanden beleidigen"
+    ],
+    "explain": "<b>jemanden beleidigen<\/b> · die Beleidigung"
+   },
+   {
+    "id": "m8l1-jemanden-beschimpfen-gr",
+    "tag": "Carsten",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "βρίζω",
+    "answers": [
+     "beschimpfen",
+     "jemanden beschimpfen"
+    ],
+    "explain": "<b>jemanden beschimpfen<\/b> · ≠ mit jemandem schimpfen = μαλώνω, φωνάζω"
+   },
+   {
+    "id": "m8l1-mithalten-gr",
+    "tag": "Carsten",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "τα βγάζω πέρα, ακολουθώ τους άλλους",
+    "answers": [
+     "mithalten"
+    ],
+    "explain": "<b>mithalten<\/b> · im Sportunterricht nicht mithalten können"
+   },
+   {
+    "id": "m8l1-im-nachhinein-gr",
+    "tag": "Carsten",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "εκ των υστέρων",
+    "answers": [
+     "im nachhinein"
+    ],
+    "explain": "<b>im Nachhinein<\/b> · = nachträglich"
+   },
+   {
+    "id": "m8l1-sich-schaemen-gr",
+    "tag": "Carsten",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "ντρέπομαι",
+    "answers": [
+     "sich schämen"
+    ],
+    "explain": "<b>sich schämen<\/b> · Ich schäme mich (όχι mir)."
+   },
+   {
+    "id": "m8l1-die-auswirkung-en-gr",
+    "tag": "Carsten",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "η επίπτωση",
+    "answers": [
+     "die auswirkung"
+    ],
+    "explain": "<b>die Auswirkung, -en<\/b> · wirken, die Nebenwirkungen",
+    "alsoOk": [
+     "auswirkung"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Auswirkung<\/b>."
+   },
+   {
+    "id": "m8l1-etwas-einschaetzen-gr",
+    "tag": "Carsten",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "εκτιμώ, αξιολογώ",
+    "answers": [
+     "einschätzen",
+     "etwas einschätzen"
+    ],
+    "explain": "<b>etwas einschätzen<\/b> · die Einschätzung"
+   },
+   {
+    "id": "m8l1-sich-entschuldigen-bei-dat-gr",
+    "tag": "Carsten",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "ζητώ συγγνώμη από",
+    "answers": [
+     "sich entschuldigen bei",
+     "sich bei jemandem entschuldigen"
+    ],
+    "explain": "<b>sich entschuldigen bei + Dat.<\/b> · Ich entschuldige mich bei ihr."
+   },
+   {
+    "id": "m8l1-was-ist-aus-ihr-geworden-gr",
+    "tag": "Carsten",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "Τι απέγινε (εκείνη);",
+    "answers": [
+     "was ist aus ihr geworden",
+     "was ist aus ihr geworden?"
+    ],
+    "explain": "<b>Was ist aus ihr geworden?<\/b> · werden aus + Dat. · wohl = άραγε"
+   },
+   {
+    "id": "m8l1-der-taeter-gr",
+    "tag": "Viktoria",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "ο θύτης, ο δράστης",
+    "answers": [
+     "der täter"
+    ],
+    "explain": "<b>der Täter, -<\/b> · tun, die Tat, der Täter",
+    "alsoOk": [
+     "täter"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>der Täter<\/b>."
+   },
+   {
+    "id": "m8l1-das-opfer-gr",
+    "tag": "Viktoria",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "το θύμα",
+    "answers": [
+     "das opfer"
+    ],
+    "explain": "<b>das Opfer, -<\/b> · der Täter · das Opfer",
+    "alsoOk": [
+     "opfer"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>das Opfer<\/b>."
+   },
+   {
+    "id": "m8l1-mit-etwas-zu-tun-haben-gr",
+    "tag": "Viktoria",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "έχω να κάνω με, ασχολούμαι με",
+    "answers": [
+     "mit etwas zu tun haben",
+     "zu tun haben mit",
+     "damit zu tun haben"
+    ],
+    "explain": "<b>mit etwas zu tun haben<\/b> · Ich habe fast täglich damit zu tun."
+   },
+   {
+    "id": "m8l1-die-auswirkung-en-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Auswirkung",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Auswirkung<\/b>, die Auswirkungen. Όλες οι λέξεις σε <b>-ung<\/b> είναι θηλυκές: die."
+   },
+   {
+    "id": "m8l1-hemmungen-haben-gr",
+    "tag": "Viktoria",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "έχω αναστολές, διστάζω",
+    "answers": [
+     "hemmungen haben"
+    ],
+    "explain": "<b>Hemmungen haben<\/b> · die Hemmung, -en"
+   },
+   {
+    "id": "m8l1-sich-mitteilen-gr",
+    "tag": "Viktoria",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "ανοίγομαι, εκμυστηρεύομαι",
+    "answers": [
+     "sich mitteilen"
+    ],
+    "explain": "<b>sich mitteilen<\/b> · teilen = μοιράζω: μοιράζομαι τον εαυτό μου"
+   },
+   {
+    "id": "m8l1-sich-entschuldigen-bei-dat-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "sich entschuldigen ___ ihr",
+    "options": [
+     "zu + Dat.",
+     "an + Dat.",
+     "für + Akk.",
+     "bei + Dat."
+    ],
+    "answer": "bei + Dat.",
+    "explain": "<b>sich entschuldigen bei + Dat.<\/b> · Ich entschuldige mich bei ihr."
+   },
+   {
+    "id": "m8l1-aufmerksam-bleiben-gr",
+    "tag": "Viktoria",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "μένω σε εγρήγορση",
+    "answers": [
+     "aufmerksam bleiben"
+    ],
+    "explain": "<b>aufmerksam bleiben<\/b> · aufmerksam werden durch + Akk."
+   },
+   {
+    "id": "m8l1-was-ist-aus-ihr-geworden-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "Was ist ___ ihr geworden?",
+    "options": [
+     "von + Dat.",
+     "mit + Dat.",
+     "zu + Dat.",
+     "aus + Dat."
+    ],
+    "answer": "aus + Dat.",
+    "explain": "<b>Was ist aus ihr geworden?<\/b> · werden aus + Dat. · wohl = άραγε"
+   },
+   {
+    "id": "m8l1-der-verdacht-gr",
+    "tag": "Viktoria",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "η υποψία",
+    "answers": [
+     "der verdacht"
+    ],
+    "explain": "<b>der Verdacht<\/b> · bei einem konkreten Verdacht",
+    "alsoOk": [
+     "verdacht"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>der Verdacht<\/b>."
+   },
+   {
+    "id": "m8l1-der-taeter-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Täter",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "der",
+    "explain": "<b>der Täter<\/b> (ίδιος πληθυντικός)."
+   },
+   {
+    "id": "m8l1-jemanden-ansprechen-gr",
+    "tag": "Viktoria",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "μιλάω σε κάποιον, του απευθύνομαι",
+    "answers": [
+     "ansprechen",
+     "jemanden ansprechen"
+    ],
+    "explain": "<b>jemanden ansprechen<\/b> · die Person offen ansprechen"
+   },
+   {
+    "id": "m8l1-das-opfer-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Opfer",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "das",
+    "explain": "<b>das Opfer<\/b> (ίδιος πληθυντικός)."
+   },
+   {
+    "id": "m8l1-jemandem-vorwuerfe-machen-gr",
+    "tag": "Viktoria",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "κατηγορώ, προσάπτω κατηγορίες",
+    "answers": [
+     "vorwürfe machen",
+     "jemandem vorwürfe machen"
+    ],
+    "explain": "<b>jemandem Vorwürfe machen<\/b> · der Vorwurf · Dem Kind dürfen keine Vorwürfe gemacht werden."
+   },
+   {
+    "id": "m8l1-mit-etwas-zu-tun-haben-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "Ich habe fast täglich ___ zu tun.",
+    "options": [
+     "davon",
+     "dafür",
+     "damit",
+     "darauf"
+    ],
+    "answer": "damit",
+    "explain": "<b>mit etwas zu tun haben<\/b> · Ich habe fast täglich damit zu tun."
+   },
+   {
+    "id": "m8l1-jemanden-belaestigen-gr",
+    "tag": "Viktoria",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "παρενοχλώ",
+    "answers": [
+     "belästigen",
+     "jemanden belästigen"
+    ],
+    "explain": "<b>jemanden belästigen<\/b> · die belästigende Person"
+   },
+   {
+    "id": "m8l1-jemanden-melden-gr",
+    "tag": "Viktoria",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "αναφέρω, δηλώνω (report)",
+    "answers": [
+     "melden",
+     "jemanden melden"
+    ],
+    "explain": "<b>jemanden melden<\/b> · Στα Social Media: melden oder blockieren"
+   },
+   {
+    "id": "m8l1-sich-etwas-zulegen-gr",
+    "tag": "Viktoria",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "αποκτώ",
+    "answers": [
+     "sich etwas zulegen",
+     "zulegen"
+    ],
+    "explain": "<b>sich etwas zulegen<\/b> · Ich lege mir ein neues Profil zu. (mir, γιατί υπάρχει ήδη αιτιατική)"
+   },
+   {
+    "id": "m8l1-jemanden-ernst-nehmen-gr",
+    "tag": "Isabel",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "παίρνω στα σοβαρά",
+    "answers": [
+     "ernst nehmen",
+     "jemanden ernst nehmen"
+    ],
+    "explain": "<b>jemanden ernst nehmen<\/b> · Die Opfer müssen ernst genommen werden."
+   },
+   {
+    "id": "m8l1-der-verdacht-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Verdacht",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "der",
+    "explain": "<b>der Verdacht<\/b>."
+   },
+   {
+    "id": "m8l1-etwas-verarbeiten-gr",
+    "tag": "Isabel",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "επεξεργάζομαι, «χωνεύω»",
+    "answers": [
+     "verarbeiten",
+     "etwas verarbeiten"
+    ],
+    "explain": "<b>etwas verarbeiten<\/b> · das Erfahrene verarbeiten"
+   },
+   {
+    "id": "m8l1-jemanden-draengen-gr",
+    "tag": "Isabel",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "πιέζω",
+    "answers": [
+     "drängen",
+     "jemanden drängen"
+    ],
+    "explain": "<b>jemanden drängen<\/b> · gegen meinen Willen = παρά τη θέλησή μου"
+   },
+   {
+    "id": "m8l1-leiden-unter-dat-gr",
+    "tag": "Isabel",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "υποφέρω από (κάτι, κάποιον)",
+    "answers": [
+     "leiden unter"
+    ],
+    "explain": "<b>leiden unter + Dat.<\/b> · leiden, litt, gelitten · leiden an + Dat. (αρρώστια)"
+   },
+   {
+    "id": "m8l1-dazugehoeren-gr",
+    "tag": "Isabel",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "ανήκω (στην ομάδα)",
+    "answers": [
+     "dazugehören"
+    ],
+    "explain": "<b>dazugehören<\/b> · zu etwas gehören = είναι κομμάτι του"
+   },
+   {
+    "id": "m8l1-der-umgang-mit-dat-gr",
+    "tag": "Isabel",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο και την πρόθεση.",
+    "front": "ο χειρισμός, η συμπεριφορά απέναντι σε",
+    "answers": [
+     "der umgang mit"
+    ],
+    "explain": "<b>der Umgang mit + Dat.<\/b> · umgehen mit: Sie kann gut mit Kindern umgehen.",
+    "alsoOk": [
+     "umgang mit"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>der Umgang<\/b>."
+   },
+   {
+    "id": "m8l1-sich-einer-sache-bewusst-sein-gr",
+    "tag": "Isabel",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "έχω επίγνωση",
+    "answers": [
+     "sich einer sache bewusst sein",
+     "sich bewusst sein",
+     "bewusst sein"
+    ],
+    "explain": "<b>sich einer Sache bewusst sein<\/b> · Ich bin mir dessen bewusst. (Genitiv, mir)"
+   },
+   {
+    "id": "m8l1-durchleben-gr",
+    "tag": "Isabel",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "περνάω, βιώνω (κάτι δύσκολο)",
+    "answers": [
+     "durchleben"
+    ],
+    "explain": "<b>durchleben<\/b> · Nach dem, was ich durchlebt habe, …"
+   },
+   {
+    "id": "m8l1-die-aufklaerung-gr",
+    "tag": "Isabel",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "η ενημέρωση, η διαφώτιση",
+    "answers": [
+     "die aufklärung"
+    ],
+    "explain": "<b>die Aufklärung<\/b> · aufklären = ξεκαθαρίζω, ενημερώνω",
+    "alsoOk": [
+     "aufklärung"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Aufklärung<\/b>."
+   },
+   {
+    "id": "m8l1-die-erziehung-gr",
+    "tag": "Isabel",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "η ανατροφή",
+    "answers": [
+     "die erziehung"
+    ],
+    "explain": "<b>die Erziehung<\/b> · ≠ die Beziehung = η σχέση",
+    "alsoOk": [
+     "erziehung"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Erziehung<\/b>."
+   },
+   {
+    "id": "m8l1-leiden-unter-dat-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "Sie hat sehr ___ dem Stalking gelitten.",
+    "options": [
+     "über + Akk.",
+     "von + Dat.",
+     "unter + Dat.",
+     "an + Dat."
+    ],
+    "answer": "unter + Dat.",
+    "explain": "<b>leiden unter + Dat.<\/b> · leiden, litt, gelitten · leiden an + Dat. (αρρώστια)"
+   },
+   {
+    "id": "m8l1-der-bestandteil-e-gr",
+    "tag": "Isabel",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "το συστατικό",
+    "answers": [
+     "der bestandteil"
+    ],
+    "explain": "<b>der Bestandteil, -e<\/b> · essenzielle Bestandteile",
+    "alsoOk": [
+     "bestandteil"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>der Bestandteil<\/b>."
+   },
+   {
+    "id": "m8l1-angaben-machen-zu-dat-gr",
+    "tag": "Harry",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "δίνω στοιχεία για",
+    "answers": [
+     "angaben machen zu",
+     "angaben machen"
+    ],
+    "explain": "<b>Angaben machen zu + Dat.<\/b> · angeben = δηλώνω"
+   },
+   {
+    "id": "m8l1-der-umgang-mit-dat-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Umgang",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "der",
+    "explain": "<b>der Umgang<\/b>."
+   },
+   {
+    "id": "m8l1-der-umgang-mit-dat-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "der Umgang ___ dem Internet",
+    "options": [
+     "mit + Dat.",
+     "zu + Dat.",
+     "an + Dat.",
+     "für + Akk."
+    ],
+    "answer": "mit + Dat.",
+    "explain": "<b>der Umgang mit + Dat.<\/b> · umgehen mit: Sie kann gut mit Kindern umgehen."
+   },
+   {
+    "id": "m8l1-etwas-veroeffentlichen-gr",
+    "tag": "Harry",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "δημοσιεύω",
+    "answers": [
+     "veröffentlichen",
+     "etwas veröffentlichen"
+    ],
+    "explain": "<b>etwas veröffentlichen<\/b> · öffentlich: öffentliche Verkehrsmittel"
+   },
+   {
+    "id": "m8l1-sich-verletzbar-machen-gr",
+    "tag": "Harry",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "γίνομαι ευάλωτος, εκτίθεμαι",
+    "answers": [
+     "sich verletzbar machen"
+    ],
+    "explain": "<b>sich verletzbar machen<\/b> · verletzen = τραυματίζω"
+   },
+   {
+    "id": "m8l1-angriffsflaeche-bieten-gr",
+    "tag": "Harry",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "δίνω λαβή για επίθεση",
+    "answers": [
+     "angriffsfläche bieten"
+    ],
+    "explain": "<b>Angriffsfläche bieten<\/b> · der Angriff + die Fläche (η επιφάνεια)"
+   },
+   {
+    "id": "m8l1-die-aufklaerung-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Aufklärung",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Aufklärung<\/b>. Όλες οι λέξεις σε <b>-ung<\/b> είναι θηλυκές: die."
+   },
+   {
+    "id": "m8l1-selbst-schuld-sein-gr",
+    "tag": "Harry",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "φταίω ο ίδιος",
+    "answers": [
+     "selbst schuld sein",
+     "selbst schuld"
+    ],
+    "explain": "<b>selbst schuld sein<\/b> · Du bist selbst schuld!"
+   },
+   {
+    "id": "m8l1-die-erziehung-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Erziehung",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Erziehung<\/b>. Όλες οι λέξεις σε <b>-ung<\/b> είναι θηλυκές: die."
+   },
+   {
+    "id": "m8l1-freizuegig-gr",
+    "tag": "Harry",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "αποκαλυπτικός",
+    "answers": [
+     "freizügig"
+    ],
+    "explain": "<b>freizügig<\/b> · (allzu) freizügige Bilder"
+   },
+   {
+    "id": "m8l1-der-bestandteil-e-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Bestandteil",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "der",
+    "explain": "<b>der Bestandteil<\/b>, die Bestandteile."
+   },
+   {
+    "id": "m8l1-nichts-zu-suchen-haben-gr",
+    "tag": "Harry",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "δεν έχει καμία δουλειά (κάπου)",
+    "answers": [
+     "nichts zu suchen haben"
+    ],
+    "explain": "<b>nichts zu suchen haben<\/b> · Das hat auf dem Profil nichts zu suchen."
+   },
+   {
+    "id": "m8l1-angaben-machen-zu-dat-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "Angaben machen ___ meiner Person",
+    "options": [
+     "für + Akk.",
+     "zu + Dat.",
+     "über + Akk.",
+     "von + Dat."
+    ],
+    "answer": "zu + Dat.",
+    "explain": "<b>Angaben machen zu + Dat.<\/b> · angeben = δηλώνω"
+   },
+   {
+    "id": "m8l1-sich-verlagern-gr",
+    "tag": "Harry",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "μετατοπίζομαι, μεταφέρομαι",
+    "answers": [
+     "sich verlagern"
+    ],
+    "explain": "<b>sich verlagern<\/b> · κίνηση: ins Netz"
+   },
+   {
+    "id": "m8l1-die-laesterei-en-gr",
+    "tag": "Harry",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, με το άρθρο.",
+    "front": "το κουτσομπολιό, το κακολόγημα",
+    "answers": [
+     "die lästerei"
+    ],
+    "explain": "<b>die Lästerei, -en<\/b> · lästern über + Akk.",
+    "alsoOk": [
+     "lästerei"
+    ],
+    "alsoNote": "Μάθ' τη όμως μαζί με το άρθρο: <b>die Lästerei<\/b>."
+   },
+   {
+    "id": "m8l1-tueckisch-gr",
+    "tag": "Harry",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "ύπουλος",
+    "answers": [
+     "tückisch"
+    ],
+    "explain": "<b>tückisch<\/b> · = hinterhältig und gefährlich"
+   },
+   {
+    "id": "m8l1-wegfallen-gr",
+    "tag": "Harry",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "λείπει, χάνεται",
+    "answers": [
+     "wegfallen"
+    ],
+    "explain": "<b>wegfallen<\/b> · Gestik und Mimik fallen weg."
+   },
+   {
+    "id": "m8l1-ernst-gemeint-gr",
+    "tag": "Harry",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "σοβαρά εννοημένο",
+    "answers": [
+     "ernst gemeint"
+    ],
+    "explain": "<b>ernst gemeint<\/b> · Ist das ein Scherz oder ernst gemeint?"
+   },
+   {
+    "id": "m8l1-jemanden-beschuldigen-gr",
+    "tag": "Aus den Aufgaben",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "κατηγορώ",
+    "answers": [
+     "beschuldigen",
+     "jemanden beschuldigen"
+    ],
+    "explain": "<b>jemanden beschuldigen<\/b> · die Schuld = η ενοχή, η ευθύνη · = Vorwürfe machen"
+   },
+   {
+    "id": "m8l1-die-verantwortung-auf-akk-schieb-gr",
+    "tag": "Aus den Aufgaben",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά, μαζί με την πρόθεση.",
+    "front": "ρίχνω την ευθύνη σε",
+    "answers": [
+     "die verantwortung auf jemanden schieben",
+     "die verantwortung schieben auf",
+     "die verantwortung auf etwas schieben",
+     "die verantwortung schieben"
+    ],
+    "explain": "<b>die Verantwortung auf + Akk. schieben<\/b> · schieben = σπρώχνω"
+   },
+   {
+    "id": "m8l1-sich-verlagern-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "Das hat sich ___ Netz verlagert.",
+    "options": [
+     "zum (zu + Dat.)",
+     "ins (in + Akk.)",
+     "im (in + Dat.)",
+     "am (an + Dat.)"
+    ],
+    "answer": "ins (in + Akk.)",
+    "explain": "<b>sich verlagern<\/b> · κίνηση: ins Netz"
+   },
+   {
+    "id": "m8l1-jemanden-noetigen-gr",
+    "tag": "Aus den Aufgaben",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "εξαναγκάζω",
+    "answers": [
+     "nötigen",
+     "jemanden nötigen"
+    ],
+    "explain": "<b>jemanden nötigen<\/b> · = drängen (Aufgabe 5)"
+   },
+   {
+    "id": "m8l1-die-laesterei-en-art",
+    "tag": "der, die, das;",
+    "type": "choice",
+    "front": "___ Lästerei",
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": "die",
+    "explain": "<b>die Lästerei<\/b>, die Lästereien."
+   },
+   {
+    "id": "m8l1-qualvoll-gr",
+    "tag": "Aus den Aufgaben",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "βασανιστικός",
+    "answers": [
+     "qualvoll"
+    ],
+    "explain": "<b>qualvoll<\/b> · die Qual · quälen = βασανίζω"
+   },
+   {
+    "id": "m8l1-die-verantwortung-auf-akk-schieb-prep",
+    "tag": "Πρόθεση + πτώση",
+    "type": "choice",
+    "front": "die Verantwortung ___ die Opfer schieben",
+    "options": [
+     "zu + Dat.",
+     "an + Akk.",
+     "auf + Akk.",
+     "über + Akk."
+    ],
+    "answer": "auf + Akk.",
+    "explain": "<b>die Verantwortung auf + Akk. schieben<\/b> · schieben = σπρώχνω"
+   }
+  ]
+ }
+];
+EXTRA.forEach(x => {
+  HANDOUTS.push({ id: x.id, title: x.title, week: x.week });
+  x.cards.forEach(c => { c.h = x.id; CARDS.push(c); });
+});
+
+// ---------- Αναφορά προς την Κλεάνθη (μόνο στην έκδοση του site, build_site.py βάζει το URL) ----------
+const REPORT_URL = "https://script.google.com/macros/s/AKfycbwB2ACNfSkQyAiaWNeLVVU60_c-CVGE0oUWH7WA3LQfDIC_OugK2G3gmwn0lFlzIMmIDQ/exec";
+const PRIVACY_URL = "https://kleanthiliodaki.com/datenschutz.html#lernkarten";
+
+// ---------- Επανάληψη (5 κουτιά) ----------
+const INTERVALS = [0, 1, 3, 7, 16, 35]; // μέρες μέχρι την επόμενη εμφάνιση, ανά κουτί
+const NEW_PER_DAY = 15;
+const LS_KEY = "pb2-lesen-karten";
+const today = () => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); };
+
+const freshState = () => ({ v: 2, cards: {}, active: [], newToday: { day: 0, n: 0 }, updated: 0 });
+let state = freshState();
+let dbRef = null;
+
+// v1: μια καινούργια κάρτα σωστή με την πρώτη πήγαινε κατευθείαν στις 3 μέρες. Από v2 ξαναβγαίνει αύριο.
+function migrate(s) {
+  if (!s.active) s.active = [];
+  if (!s.v || s.v < 2) {
+    const t = today();
+    Object.values(s.cards).forEach(c => { if (c.box === 2) { c.box = 1; c.due = Math.min(c.due, t + 1); } });
+    s.v = 2;
+  }
+  return s;
+}
+function loadLocal() {
+  try { const s = JSON.parse(localStorage.getItem(LS_KEY) || "null"); if (s && s.cards) state = migrate(s); } catch (e) {}
+}
+function save() {
+  state.updated = Date.now();
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+  if (dbRef) dbRef.set({ state: JSON.stringify(state) }).catch(() => {});
+}
+async function connectDb() {
+  try {
+    if (!window.claude || !window.claude.use) return;
+    const [db, user] = await Promise.all([claude.use("db"), claude.use("user")]);
+    if (!db || !user) return;
+    const id = await user.id();
+    if (!id) return;
+    dbRef = db.doc("data/users/" + id + "/progress-b2");
+    const snap = await dbRef.get();
+    if (snap.exists) {
+      const remote = JSON.parse(snap.data().state || "null");
+      if (remote && remote.updated > (state.updated || 0)) { state = migrate(remote); renderHome(); }
+    }
+    document.getElementById("saveNote").textContent = "Η πρόοδός σου αποθηκεύεται στον λογαριασμό σου.";
+  } catch (e) { dbRef = null; }
+}
+
+function newLeftToday() {
+  const t = today();
+  if (state.newToday.day !== t) state.newToday = { day: t, n: 0 };
+  return Math.max(0, NEW_PER_DAY - state.newToday.n);
+}
+function dueCards() { const t = today(); return CARDS.filter(c => state.cards[c.id] && state.cards[c.id].due <= t); }
+// Καινούργιες κάρτες εναλλάξ από όλα τα Handouts που έχει τσεκάρει ο μαθητής (8.11.2026).
+// Πριν έβγαιναν με τη σειρά της λίστας, άρα μόνο από το πρώτο τσεκαρισμένο Handout, ώσπου να τελειώσει.
+function newCards() {
+  const groups = state.active.map(h => CARDS.filter(c => c.h === h && !state.cards[c.id]));
+  const out = [];
+  for (let i = 0; groups.some(g => i < g.length); i++) groups.forEach(g => { if (i < g.length) out.push(g[i]); });
+  return out;
+}
+
+function renderHandouts() {
+  const list = document.getElementById("handouts");
+  list.innerHTML = "";
+  HANDOUTS.forEach(h => {
+    const cards = CARDS.filter(c => c.h === h.id);
+    const seen = cards.filter(c => state.cards[c.id]).length;
+    const lab = document.createElement("label"); lab.className = "handout";
+    lab.innerHTML = `<input type="checkbox" id="h-${h.id.replace(".", "-")}" ${state.active.includes(h.id) ? "checked" : ""}>
+      <span><b>${h.title}</b><small>${h.week} · ${seen} από ${cards.length} κάρτες ξεκίνησαν</small></span>`;
+    lab.querySelector("input").onchange = e => {
+      state.active = e.target.checked ? [...new Set([...state.active, h.id])] : state.active.filter(x => x !== h.id);
+      save(); renderHome();
+    };
+    list.appendChild(lab);
+  });
+}
+
+// ---------- Αρχική ----------
+function renderHome() {
+  const due = dueCards().length, nw = Math.min(newLeftToday(), newCards().length);
+  document.getElementById("nDue").textContent = due;
+  document.getElementById("nNew").textContent = nw;
+  const msg = document.getElementById("homeMsg");
+  const start = document.getElementById("start");
+  if (due + nw === 0) {
+    const next = CARDS.map(c => state.cards[c.id]).filter(Boolean).reduce((m, s) => Math.min(m, s.due), Infinity);
+    const days = next === Infinity ? null : next - today();
+    msg.textContent = days ? `Για σήμερα τελείωσες. Οι επόμενες κάρτες σε ${days === 1 ? "1 μέρα" : days + " μέρες"}.` : "Για σήμερα τελείωσες.";
+    start.disabled = true;
+  } else {
+    msg.textContent = Object.keys(state.cards).length ? "Λίγα λεπτά φτάνουν." : `Κάθε μέρα μπαίνουν μέχρι ${NEW_PER_DAY} καινούργιες κάρτες από τα κείμενα που έχεις διαλέξει παρακάτω.`;
+    start.disabled = false;
+  }
+  if (!state.active.length && due === 0) msg.textContent = "Διάλεξε παρακάτω ένα κείμενο για να ξεκινήσεις.";
+  renderHandouts();
+  renderName();
+  const counts = [0, 0, 0, 0, 0];
+  CARDS.forEach(c => { const s = state.cards[c.id]; if (s) counts[Math.min(s.box, 5) - 1]++; });
+  const labels = ["αύριο ξανά", "σε 3 μέρες", "σε 7 μέρες", "σε 16 μέρες", "σε 35 μέρες"];
+  const box = document.getElementById("box");
+  box.innerHTML = "";
+  counts.forEach((n, i) => {
+    const d = document.createElement("div"); d.className = "slot";
+    d.innerHTML = `<b>${n}</b><span>Κουτί ${i + 1}<br>${labels[i]}</span>`;
+    box.appendChild(d);
+  });
+}
+
+// ---------- Μάθημα ----------
+let queue = [], total = 0, doneCount = 0, correctFirst = 0, seenWrong = new Set();
+
+function startSession() {
+  const due = shuffle(dueCards());
+  const fresh = newCards().slice(0, newLeftToday());
+  queue = [...due, ...fresh];
+  total = queue.length; doneCount = 0; correctFirst = 0; seenWrong = new Set(); sessionWrong = [];
+  show("study"); next();
+}
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function show(id) { ["home", "study", "done"].forEach(s => document.getElementById(s).hidden = s !== id); window.scrollTo(0, 0); }
+
+function grade(card, ok) {
+  const t = today();
+  let s = state.cards[card.id];
+  const isNew = !state.cards[card.id];
+  if (isNew) { s = { box: 1, due: t }; state.cards[card.id] = s; state.newToday.n++; }
+  if (seenWrong.has(card.id)) {
+    // δεύτερη προσπάθεια στην ίδια συνεδρία: μένει στο κουτί 1, ξαναβγαίνει αύριο
+    if (ok) { s.box = 1; s.due = t + 1; doneCount++; } else queue.push(card);
+  } else if (ok) {
+    // καινούργια κάρτα: πρώτα αύριο (μπορεί να ήταν τύχη), μετά 3, 7, 16, 35 μέρες
+    s.box = isNew ? 1 : Math.min(s.box + 1, 5); s.due = t + INTERVALS[s.box]; doneCount++; correctFirst++;
+  } else {
+    s.box = 1; s.due = t; seenWrong.add(card.id); sessionWrong.push(card.id); queue.push(card);
+  }
+  save();
+}
+
+function next() {
+  document.getElementById("bar").style.width = (total ? doneCount / total * 100 : 0) + "%";
+  if (!queue.length) { finish(); return; }
+  const card = queue.shift();
+  const el = document.getElementById("card");
+  const s = state.cards[card.id];
+  el.innerHTML = `<div class="card-top"><span class="tag">${card.tag}</span><span>${s ? "Κουτί " + s.box : "Νέα κάρτα"}</span></div>`;
+  if (card.prompt) el.insertAdjacentHTML("beforeend", `<p class="prompt">${card.prompt}</p>`);
+  const long = card.type === "flip" || card.front.replace(/<[^>]+>/g, "").length > 24;
+  el.insertAdjacentHTML("beforeend", `<div class="front${long ? " small" : ""}">${card.front}</div>`);
+  if (card.type === "choice") renderChoice(el, card);
+  else if (card.type === "type") renderType(el, card);
+  else renderFlip(el, card);
+}
+
+function feedback(el, ok, html) {
+  el.insertAdjacentHTML("beforeend", `<div class="feedback ${ok ? "ok" : "no"}"><span class="verdict">${ok ? "Σωστά!" : "Όχι ακόμα."}</span>${html}</div>`);
+  const b = document.createElement("button"); b.className = "primary"; b.textContent = "Επόμενη";
+  b.onclick = next; el.appendChild(b); b.focus();
+}
+
+function renderChoice(el, card) {
+  const wrap = document.createElement("div"); wrap.className = "opts";
+  card.options.forEach(o => {
+    const b = document.createElement("button"); b.textContent = o;
+    b.onclick = () => {
+      const ok = o === card.answer;
+      wrap.querySelectorAll("button").forEach(x => { x.disabled = true; if (x.textContent === card.answer) x.classList.add("right"); });
+      if (!ok) b.classList.add("wrong");
+      grade(card, ok);
+      feedback(el, ok, `<p>${card.explain}</p>`);
+    };
+    wrap.appendChild(b);
+  });
+  el.appendChild(wrap);
+}
+
+const norm = s => s.toLowerCase().replace(/\.\.\.|[…,]/g, " ").replace(/\+\s*(akk|dat|gen)\.?/g, " ").replace(/(^|\s)(etwas|jemanden|jemandem)(?=\s|$)/g, " ").replace(/\s+/g, " ").trim().replace(/[.!?;:\-]+$/g, "").replace(/^(ich habe|hat|habe|ist) /, "").trim();
+const plain = s => norm(s).replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue");
+
+function renderType(el, card) {
+  const form = document.createElement("form");
+  form.className = "wrap"; form.style.cssText = "max-width:none; gap:10px";
+  form.innerHTML = `<input type="text" id="ans-${card.id}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Γράψε εδώ" aria-label="Η απάντησή σου">
+    <div class="keys">${["ä", "ö", "ü", "ß"].map(k => `<button type="button" data-k="${k}">${k}</button>`).join("")}</div>
+    <div class="row"><button type="submit" class="primary">Έλεγχος</button><button type="button" data-skip>Δεν το ξέρω</button></div>`;
+  el.appendChild(form);
+  const inp = form.querySelector("input");
+  form.querySelectorAll("[data-k]").forEach(b => b.onclick = () => {
+    const p = inp.selectionStart ?? inp.value.length;
+    inp.value = inp.value.slice(0, p) + b.dataset.k + inp.value.slice(inp.selectionEnd ?? p);
+    inp.focus(); inp.setSelectionRange(p + 1, p + 1);
+  });
+  const check = given => {
+    form.querySelectorAll("button, input").forEach(x => x.disabled = true);
+    const g = norm(given), main = card.answers[0];
+    let ok = false, note = "";
+    if (card.answers.some(a => norm(a) === g)) ok = true;
+    else if (card.alsoOk && card.alsoOk.some(a => norm(a) === g)) { ok = true; note = card.alsoNote; }
+    else if (g && card.answers.some(a => plain(a) === plain(g))) { ok = true; note = `Σωστά, μόνο η ορθογραφία: γράφεται <b>${main}</b>.`; }
+    grade(card, ok);
+    let html = "";
+    if (!ok) html += (given ? `<p>Έγραψες: ${escapeHtml(given)}</p>` : "") + `<span class="answer">${main}</span>`;
+    if (note) html += `<p>${note}</p>`;
+    feedback(el, ok, html + `<p>${card.explain}</p>`);
+  };
+  form.onsubmit = e => { e.preventDefault(); if (inp.value.trim()) check(inp.value); else inp.focus(); };
+  form.querySelector("[data-skip]").onclick = () => check("");
+  setTimeout(() => inp.focus(), 50);
+}
+function escapeHtml(s) { return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+function renderFlip(el, card) {
+  const b = document.createElement("button"); b.className = "primary"; b.textContent = "Δείξε την απάντηση";
+  b.onclick = () => {
+    b.remove();
+    el.insertAdjacentHTML("beforeend", `<p class="back">${card.back}</p><p class="muted" style="font-size:14px">Το ήξερες;</p>`);
+    const row = document.createElement("div"); row.className = "row";
+    [["Το ήξερα", true], ["Όχι ακόμα", false]].forEach(([t, ok]) => {
+      const x = document.createElement("button"); x.textContent = t; if (ok) x.className = "primary";
+      x.onclick = () => { grade(card, ok); next(); };
+      row.appendChild(x);
+    });
+    el.appendChild(row); row.firstChild.focus();
+  };
+  el.appendChild(b);
+}
+
+// ---------- Όνομα και αναφορά ----------
+function renderName() {
+  if (!REPORT_URL) return;
+  document.getElementById("nameBox").hidden = state.name !== undefined;
+  const row = document.getElementById("nameRow");
+  row.hidden = state.name === undefined;
+  document.getElementById("nameShown").textContent = state.name ? "Όνομα: " + state.name : "Χωρίς όνομα (δεν στέλνεται τίποτα)";
+}
+document.getElementById("privacyLink").href = PRIVACY_URL;
+document.getElementById("nameBox").onsubmit = e => {
+  e.preventDefault();
+  const v = document.getElementById("nameInput").value.trim();
+  if (!v) { document.getElementById("nameInput").focus(); return; }
+  state.name = v; save(); renderHome();
+};
+document.getElementById("nameSkip").onclick = () => { state.name = ""; save(); renderHome(); };
+document.getElementById("nameChange").onclick = () => {
+  document.getElementById("nameInput").value = state.name || "";
+  delete state.name; renderHome(); document.getElementById("nameInput").focus();
+};
+
+let sessionWrong = [];
+function report() {
+  if (!REPORT_URL || !state.name || !doneCount) return;
+  const counts = [0, 0, 0, 0, 0];
+  Object.values(state.cards).forEach(s => counts[Math.min(s.box, 5) - 1]++);
+  const body = {
+    name: state.name,
+    handouts: state.active.join(", "),
+    cards: doneCount,
+    correct: correctFirst,
+    wrong: sessionWrong.map(id => { const c = CARDS.find(x => x.id === id); return c.h + " " + c.front.replace(/<[^>]+>/g, ""); }).join(" · "),
+    seen: Object.keys(state.cards).length,
+    boxes: counts.join("/")
+  };
+  doneCount = 0;
+  try { fetch(REPORT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body), keepalive: true }).catch(() => {}); } catch (e) {}
+}
+
+function finish() {
+  report();
+  document.getElementById("doneMsg").textContent = total
+    ? `Πέρασες ${total} ${total === 1 ? "κάρτα" : "κάρτες"} και βρήκες ${correctFirst} με την πρώτη.`
+    : "Δεν υπήρχαν κάρτες για σήμερα.";
+  show("done"); renderHome();
+}
+
+// ---------- Μηδενισμός (επιβεβαίωση μέσα στη σελίδα) ----------
+function restoreReset() {
+  document.getElementById("resetRow").innerHTML = `<button class="link" id="reset">Μηδένισε την πρόοδο</button>`;
+  bindReset();
+}
+function bindReset() {
+  document.getElementById("reset").onclick = () => {
+    const row = document.getElementById("resetRow");
+    row.innerHTML = `<span>Σίγουρα; Η πρόοδος σβήνεται.</span><button id="resetYes">Ναι, μηδένισε</button><button id="resetNo">Άκυρο</button>`;
+    document.getElementById("resetYes").onclick = () => { state = freshState(); save(); restoreReset(); renderHome(); show("home"); };
+    document.getElementById("resetNo").onclick = restoreReset;
+  };
+}
+
+bindReset();
+document.getElementById("start").onclick = startSession;
+document.getElementById("quit").onclick = () => { report(); show("home"); renderHome(); };
+document.getElementById("back").onclick = () => { show("home"); renderHome(); };
+
+loadLocal();
+renderHome();
+connectDb();
+</script>
+
+</body>
+</html>
