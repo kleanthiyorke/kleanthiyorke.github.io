@@ -98,6 +98,7 @@ try { const s = JSON.parse(localStorage.getItem(LS) || "null"); if (s && s.v) s.
 function save() { try { localStorage.setItem(LS, JSON.stringify({ v: inputs.map(x => x.value) })); } catch (e) {} }
 // «hat gefunden», «ist gefahren», «er fand» μετράνε κι αυτά σωστά: κρατάμε μόνο τη λέξη του τύπου
 function norm(s) { return s.trim().replace(/\s+/g, " ").toLowerCase().replace(/^(hat|ist|habe|bin|er|sie|es|er\/sie\/es)\s+/, ""); }
+function bare(s) { return norm(s).replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss"); }
 function deUml(s) { return norm(s).replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss"); }
 function count() { document.getElementById("count").textContent = inputs.filter(x => x.value.trim()).length + " / " + inputs.length; }
 count();
@@ -144,7 +145,7 @@ document.getElementById("check").addEventListener("click", () => {
     el.classList.remove("ok", "no", "almost");
     if (!v.trim()) { empty++; el.classList.add("no"); wrong.push(label(i) + ": (κενό) → " + a); return; }
     if (norm(v) === norm(a)) { ok++; el.classList.add("ok"); return; }
-    if (deUml(v) === deUml(a)) { almost++; el.classList.add("almost"); wrong.push(label(i) + ": " + v.trim() + " → " + a + " (Umlaut/ß)"); return; }
+    if (deUml(v) === deUml(a) || bare(v) === bare(a)) { almost++; el.classList.add("almost"); wrong.push(label(i) + ": " + v.trim() + " → " + a + " (Umlaut/ß)"); return; }
     el.classList.add("no"); wrong.push(label(i) + ": " + v.trim() + " → " + a);
   });
   const total = inputs.length;
