@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>No-Brainer · Präsens: ομαλά ρήματα</title>
+<title>No-Brainer · Präsens: ρήματα που δεν αλλάζουν φωνήεν</title>
 <link rel="stylesheet" href="/webfonts/fonts.css">
 <style>
 :root{--acc:#5E7F78;--acc-bg:#E6EEEC;--acc-line:#D5DFDC;--ink:#24302D;--muted:#5D6966;--bg:#FBFAF7;
@@ -71,7 +71,7 @@ padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
 <main>
 <header>
 <div class="kicker">No-Brainer · Werkstatt · Test</div>
-<h1>Präsens: ομαλά ρήματα</h1>
+<h1>Präsens: ρήματα που δεν αλλάζουν φωνήεν</h1>
 <p class="how">Συμπλήρωσε το ρήμα στον Ενεστώτα (Präsens). Το απαρέμφατο είναι στην παρένθεση. Με <b>Enter</b> ή <b>Tab</b> πας στο επόμενο κουτάκι. Στο τέλος πάτα <b>«Έλεγχος»</b>· μπορείς να διορθώσεις και να ξαναπατήσεις όσες φορές θέλεις.</p>
 <div class="name"><label for="name">Όνομα και επώνυμο:</label><input id="name" autocomplete="name" placeholder="π.χ. Μαρία Παπαδάκη"><span class="msg" id="nameMsg" hidden>Γράψε όνομα ΚΑΙ επώνυμο, για να ξέρω ποιος/ποια είσαι.</span></div>
 </header>
@@ -89,7 +89,7 @@ padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
 12. <span class="gap"><input id="g20" data-i="20" style="width:7ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 21"><span class="sol" hidden></span></span> (machen) du mir bitte einen Kaffee? Mit etwas Milch und ein bisschen Zucker. - Sehr gern! Ich <span class="gap"><input id="g21" data-i="21" style="width:7ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 22"><span class="sol" hidden></span></span> (trinken) auch einen.</div>
 <div class="result" id="result" hidden></div>
 <section class="full" id="full" hidden>
-<h2>Präsens: ομαλά ρήματα</h2>
+<h2>Präsens: ρήματα που δεν αλλάζουν φωνήεν</h2>
 <p class="legend">No-Brainer · <b style="color:var(--acc)">έντονα</b> = οι λέξεις των κενών<span id="legendWrong">, <s style="color:var(--bad)">διαγραμμένο</s> = αυτό που έγραψες</span></p>
 <div class="ftext" id="ftext"></div>
 <div class="tools"><button class="btn" id="print" type="button">Αποθήκευσε ως PDF / Εκτύπωση</button> <button class="btn sec" id="copy" type="button">Αντιγραφή κειμένου</button> <span id="copied" class="legend" hidden>✓ Αντιγράφηκε</span></div>
@@ -102,11 +102,12 @@ padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
 </div></div>
 <script>
 const ANSWERS = ["wohnen", "arbeite", "arbeitet", "schreibt", "Kommt", "wohnst", "liegt", "wohnen", "arbeiten", "schneidest", "Reservieren", "lerne", "trinken", "trinkt", "heißt", "heißt", "heißen", "schreibt", "wartet", "kommt", "Machst", "trinke"];
-const THEMA = "Präsens: ομαλά ρήματα";
+const THEMA = "Präsens: ρήματα που δεν αλλάζουν φωνήεν";
 const SLUG = "praesens-schwache-verben";
 const YT = "";
 const REPORT_URL = "https://script.google.com/macros/s/AKfycbypljo9uS5tSb5cylwfcElE_FmeyFtRZ-v3X1JNzJeRaLfBrgPRwTRV0GtBYX4Ya7Ri/exec";
 const LS = "nbtest-" + SLUG;
+const ALT = {};
 const inputs = [...document.querySelectorAll(".gap input, .gap select")];
 const nameEl = document.getElementById("name");
 const t0 = Date.now();
@@ -169,7 +170,7 @@ function showFull() {
     const wrongPart = (v && !el.classList.contains("ok")) ? "<s>" + esc(v) + "</s> " : "";
     if (wrongPart || !v) anyWrong = true;
     const span = document.createElement("span");
-    span.innerHTML = wrongPart + "<b>" + esc(a) + "</b>";
+    span.innerHTML = wrongPart + "<b>" + esc(el.classList.contains("ok") ? v : a) + "</b>";
     g.replaceWith(span);
   });
   const ft = document.getElementById("ftext");
@@ -202,7 +203,7 @@ document.getElementById("check").addEventListener("click", () => {
     const v = el.value, a = ANSWERS[i];
     el.classList.remove("ok", "no", "almost");
     if (!v.trim()) { empty++; el.classList.add("no"); wrong.push((i + 1) + ": (κενό) → " + a); return; }
-    if (norm(v) === norm(a)) { ok++; el.classList.add("ok"); return; }
+    if (norm(v) === norm(a) || (ALT[i] || []).some(x => norm(x) === norm(v))) { ok++; el.classList.add("ok"); return; }
     if (deUml(v) === deUml(a) || bare(v) === bare(a)) { almost++; el.classList.add("almost"); wrong.push((i + 1) + ": " + v.trim() + " → " + a + " (Umlaut/ß)"); return; }
     el.classList.add("no"); wrong.push((i + 1) + ": " + v.trim() + " → " + a);
   });

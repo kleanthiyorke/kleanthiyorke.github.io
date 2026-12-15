@@ -75,7 +75,7 @@ padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
 <p class="how">Διάλεξε από τη λίστα τη σωστή επιλογή. Πρόσεξε: μετά από weil, dass, da το ρήμα πάει στο τέλος· μετά από denn μένει στη 2η θέση. Με <b>Enter</b> ή <b>Tab</b> πας στο επόμενο κουτάκι. Στο τέλος πάτα <b>«Έλεγχος»</b>· μπορείς να διορθώσεις και να ξαναπατήσεις όσες φορές θέλεις.</p>
 <div class="name"><label for="name">Όνομα και επώνυμο:</label><input id="name" autocomplete="name" placeholder="π.χ. Μαρία Παπαδάκη"><span class="msg" id="nameMsg" hidden>Γράψε όνομα ΚΑΙ επώνυμο, για να ξέρω ποιος/ποια είσαι.</span></div>
 </header>
-<div class="text" id="text">1. Wir müssen jetzt gehen, <span class="gap"><select id="g0" data-i="0" aria-label="Lücke 1"><option value=""></option><option>da</option><option>dass</option><option>denn</option><option>weil</option></select><span class="sol" hidden></span></span> wir nur noch wenig Zeit haben.
+<div class="text" id="text">1. Wir müssen jetzt gehen, <span class="gap"><select id="g0" data-i="0" aria-label="Lücke 1"><option value=""></option><option>dass</option><option>denn</option><option>obwohl</option><option>weil</option></select><span class="sol" hidden></span></span> wir nur noch wenig Zeit haben.
 2. Ich weiß, <span class="gap"><select id="g1" data-i="1" aria-label="Lücke 2"><option value=""></option><option>da</option><option>dass</option><option>denn</option><option>weil</option></select><span class="sol" hidden></span></span> ich keinen Kaffee trinken kann.
 3. Er hatte einen Unfall, weil <span class="gap"><select id="g2" data-i="2" aria-label="Lücke 3"><option value=""></option><option>er gefahren schnell ist</option><option>er ist schnell gefahren</option><option>er schnell gefahren ist</option><option>er schnell ist gefahren</option></select><span class="sol" hidden></span></span>.
 4. Er will nichts essen, denn <span class="gap"><select id="g3" data-i="3" aria-label="Lücke 4"><option value=""></option><option>er hat keinen Hunger</option><option>er keinen hat Hunger</option><option>er keinen Hunger hat</option><option>hat er keinen Hunger</option></select><span class="sol" hidden></span></span>.
@@ -105,6 +105,7 @@ const SLUG = "nebensaetze-weil-dass";
 const YT = "";
 const REPORT_URL = "https://script.google.com/macros/s/AKfycbypljo9uS5tSb5cylwfcElE_FmeyFtRZ-v3X1JNzJeRaLfBrgPRwTRV0GtBYX4Ya7Ri/exec";
 const LS = "nbtest-" + SLUG;
+const ALT = {};
 const inputs = [...document.querySelectorAll(".gap input, .gap select")];
 const nameEl = document.getElementById("name");
 const t0 = Date.now();
@@ -167,7 +168,7 @@ function showFull() {
     const wrongPart = (v && !el.classList.contains("ok")) ? "<s>" + esc(v) + "</s> " : "";
     if (wrongPart || !v) anyWrong = true;
     const span = document.createElement("span");
-    span.innerHTML = wrongPart + "<b>" + esc(a) + "</b>";
+    span.innerHTML = wrongPart + "<b>" + esc(el.classList.contains("ok") ? v : a) + "</b>";
     g.replaceWith(span);
   });
   const ft = document.getElementById("ftext");
@@ -200,7 +201,7 @@ document.getElementById("check").addEventListener("click", () => {
     const v = el.value, a = ANSWERS[i];
     el.classList.remove("ok", "no", "almost");
     if (!v.trim()) { empty++; el.classList.add("no"); wrong.push((i + 1) + ": (κενό) → " + a); return; }
-    if (norm(v) === norm(a)) { ok++; el.classList.add("ok"); return; }
+    if (norm(v) === norm(a) || (ALT[i] || []).some(x => norm(x) === norm(v))) { ok++; el.classList.add("ok"); return; }
     if (deUml(v) === deUml(a) || bare(v) === bare(a)) { almost++; el.classList.add("almost"); wrong.push((i + 1) + ": " + v.trim() + " → " + a + " (Umlaut/ß)"); return; }
     el.classList.add("no"); wrong.push((i + 1) + ": " + v.trim() + " → " + a);
   });
