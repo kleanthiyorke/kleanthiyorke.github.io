@@ -9355,6 +9355,761 @@ const EXTRA = [
     "explain": "sprechen von: απλή αναφορά. Σύμφωνο, άρα χωρίς r: Wovon."
    }
   ]
+ },
+ {
+  "id": "9.2",
+  "title": "Τα παραθετικά των επιθέτων",
+  "week": "Woche 9",
+  "cards": [
+   {
+    "id": "h92-vathmoi",
+    "tag": "Οι τρεις βαθμοί",
+    "type": "flip",
+    "front": "Πώς φτιάχνεις τους τρεις βαθμούς του klein;",
+    "back": "Θετικός: klein. Συγκριτικός, + -er: kleiner. Υπερθετικός: am kleinsten (άκλιτος) ή kleinst- + κατάληξη, der kleinste (κλιτός)."
+   },
+   {
+    "id": "h92-aklitos",
+    "tag": "Οι τρεις βαθμοί",
+    "type": "flip",
+    "front": "am kleinsten ή der kleinste; Πότε ποιο;",
+    "back": "Πριν από ουσιαστικό πάντα ο κλιτός τύπος: das kleinste Haus. Μετά το sein γίνονται και τα δύο: Das dritte ist am kleinsten. Das dritte ist das kleinste."
+   },
+   {
+    "id": "h92-haus2",
+    "tag": "Οι τρεις βαθμοί",
+    "type": "type",
+    "prompt": "Βάλε το klein στον σωστό βαθμό.",
+    "front": "Das andere Haus ist ___. (πιο μικρό)",
+    "answers": [
+     "kleiner",
+     "Das andere Haus ist kleiner."
+    ],
+    "explain": "Συγκριτικός: klein + -er."
+   },
+   {
+    "id": "h92-haus3",
+    "tag": "Οι τρεις βαθμοί",
+    "type": "type",
+    "prompt": "Βάλε το klein στον σωστό βαθμό.",
+    "front": "Das dritte ist am ___. (το πιο μικρό)",
+    "answers": [
+     "kleinsten",
+     "Das dritte ist am kleinsten."
+    ],
+    "explain": "Άκλιτος υπερθετικός: am kleinsten."
+   },
+   {
+    "id": "h92-wieals",
+    "tag": "wie ή als;",
+    "type": "flip",
+    "front": "Πότε wie και πότε als;",
+    "back": "Όταν δύο είναι ίδιοι: so … wie. Μετά από συγκριτικό: als."
+   },
+   {
+    "id": "h92-onom",
+    "tag": "wie ή als;",
+    "type": "flip",
+    "front": "«Πιο μεγάλος από εμένα». Γιατί ich και όχι mich;",
+    "back": "Ο Γερμανός βάζει ομοιόπτωτο: το υποκείμενο είναι σε ονομαστική, άρα και αυτό με το οποίο συγκρίνεις. Σκέψου «από εγώ»: älter als ich."
+   },
+   {
+    "id": "h92-wa-lehrer",
+    "tag": "wie ή als;",
+    "type": "choice",
+    "prompt": "wie ή als;",
+    "front": "Der Lehrer ist so alt ___ mein Vater.",
+    "options": [
+     "wie",
+     "als"
+    ],
+    "answer": "wie",
+    "explain": "Ίδιοι: so … wie."
+   },
+   {
+    "id": "h92-wa-schnell",
+    "tag": "wie ή als;",
+    "type": "choice",
+    "prompt": "wie ή als;",
+    "front": "Er fährt schneller ___ ich.",
+    "options": [
+     "wie",
+     "als"
+    ],
+    "answer": "als",
+    "explain": "Συγκριτικός (schneller), άρα als."
+   },
+   {
+    "id": "h92-wa-koffer",
+    "tag": "wie ή als;",
+    "type": "choice",
+    "prompt": "wie ή als;",
+    "front": "Der Koffer ist viermal so schwer ___ die Tasche.",
+    "options": [
+     "wie",
+     "als"
+    ],
+    "answer": "wie",
+    "explain": "Υπάρχει so, άρα wie, ακόμα και με το viermal."
+   },
+   {
+    "id": "h92-wa-tee",
+    "tag": "wie ή als;",
+    "type": "choice",
+    "prompt": "wie ή als;",
+    "front": "Ich trinke lieber Tee ___ Kaffee.",
+    "options": [
+     "wie",
+     "als"
+    ],
+    "answer": "als",
+    "explain": "lieber είναι ο συγκριτικός του gern, άρα als."
+   },
+   {
+    "id": "h92-dyo-bruder",
+    "tag": "wie ή als;",
+    "type": "type",
+    "prompt": "Συμπλήρωσε δύο λέξεις.",
+    "front": "Mein Bruder ist älter ___. (από εμένα)",
+    "answers": [
+     "als ich",
+     "Mein Bruder ist älter als ich."
+    ],
+    "explain": "Συγκριτικός: als. Και μετά ονομαστική, «από εγώ»: als ich."
+   },
+   {
+    "id": "h92-dyo-doppelt",
+    "tag": "wie ή als;",
+    "type": "type",
+    "prompt": "Συμπλήρωσε δύο λέξεις.",
+    "front": "Du bist doppelt so alt ___. (από εμένα)",
+    "answers": [
+     "wie ich",
+     "Du bist doppelt so alt wie ich."
+    ],
+    "explain": "Υπάρχει so, άρα wie. Και μετά ονομαστική: wie ich."
+   },
+   {
+    "id": "h92-dyo-geld",
+    "tag": "wie ή als;",
+    "type": "type",
+    "prompt": "Συμπλήρωσε δύο λέξεις.",
+    "front": "Sie hat mehr Geld ___. (από εσένα)",
+    "answers": [
+     "als du",
+     "Sie hat mehr Geld als du."
+    ],
+    "explain": "mehr: συγκριτικός, άρα als. Και μετά ονομαστική: als du."
+   },
+   {
+    "id": "h92-l-mich",
+    "tag": "wie ή als;",
+    "type": "type",
+    "prompt": "Βρες το λάθος. Γράψε ολόκληρη την πρόταση σωστά.",
+    "front": "Mein Bruder ist älter als mich.",
+    "answers": [
+     "Mein Bruder ist älter als ich."
+    ],
+    "explain": "älter als ich. Μετά το als ονομαστική, όπως το υποκείμενο."
+   },
+   {
+    "id": "h92-l-wie",
+    "tag": "wie ή als;",
+    "type": "type",
+    "prompt": "Βρες το λάθος. Γράψε ολόκληρη την πρόταση σωστά.",
+    "front": "Er fährt schneller wie ich.",
+    "answers": [
+     "Er fährt schneller als ich."
+    ],
+    "explain": "Er fährt schneller als ich. Μετά από συγκριτικό als. Το wie θα το ακούσεις σε κάποιες περιοχές στον προφορικό λόγο, εσύ γράψε als."
+   },
+   {
+    "id": "h92-dreimal",
+    "tag": "wie ή als;",
+    "type": "type",
+    "prompt": "Γράψε τη λέξη που λείπει.",
+    "front": "Er ist ___ so alt wie ich. (Έχει τα τριπλά μου χρόνια.)",
+    "answers": [
+     "dreimal",
+     "Er ist dreimal so alt wie ich."
+    ],
+    "explain": "dreimal so … wie. Για τα διπλά: doppelt so … wie."
+   },
+   {
+    "id": "h92-aelterer",
+    "tag": "Πριν από ουσιαστικό",
+    "type": "flip",
+    "front": "Mein älterer Bruder. Γιατί δύο -er;",
+    "back": "Το πρώτο είναι του συγκριτικού (älter), το δεύτερο η κατάληξη: mein + αρσενικό σε ονομαστική = -er."
+   },
+   {
+    "id": "h92-aeltere",
+    "tag": "Πριν από ουσιαστικό",
+    "type": "flip",
+    "front": "Eine ältere Frau hat dich gesucht. Πώς το μεταφράζεις;",
+    "back": "«Μια όχι και τόσο νέα γυναίκα σε έψαχνε.» Συγκριτικός χωρίς σύγκριση: λες «όχι και τόσο» και βάζεις το αντίθετο επίθετο."
+   },
+   {
+    "id": "h92-poianea",
+    "tag": "Πριν από ουσιαστικό",
+    "type": "choice",
+    "prompt": "Διάλεξε.",
+    "front": "Ποια είναι πιο νέα;",
+    "options": [
+     "eine ältere Frau",
+     "eine alte Frau"
+    ],
+    "answer": "eine ältere Frau",
+    "explain": "Η alte Frau είναι μάλλον ογδόντα χρονών. Η ältere Frau έχει τα χρονάκια της, αλλά στέκεται μια χαρά."
+   },
+   {
+    "id": "h92-k-bruder",
+    "tag": "Πριν από ουσιαστικό",
+    "type": "type",
+    "prompt": "Γράψε το επίθετο στον συγκριτικό ή στον υπερθετικό, μαζί με την κατάληξή του.",
+    "front": "Mein ___ Bruder wohnt in Heidelberg. (alt, συγκριτικός)",
+    "answers": [
+     "älterer",
+     "Mein älterer Bruder wohnt in Heidelberg."
+    ],
+    "explain": "älter + -er: mein + αρσενικό σε ονομαστική."
+   },
+   {
+    "id": "h92-k-monat",
+    "tag": "Πριν από ουσιαστικό",
+    "type": "type",
+    "prompt": "Γράψε το επίθετο στον συγκριτικό ή στον υπερθετικό, μαζί με την κατάληξή του.",
+    "front": "Der ___ Monat ist der August. (heiß, υπερθετικός)",
+    "answers": [
+     "heißeste",
+     "Der heißeste Monat ist der August."
+    ],
+    "explain": "heißest- + -e: der + αρσενικό σε ονομαστική."
+   },
+   {
+    "id": "h92-k-haus",
+    "tag": "Πριν από ουσιαστικό",
+    "type": "type",
+    "prompt": "Γράψε το επίθετο στον συγκριτικό ή στον υπερθετικό, μαζί με την κατάληξή του.",
+    "front": "Das ist das ___ Haus. (klein, υπερθετικός)",
+    "answers": [
+     "kleinste",
+     "Das ist das kleinste Haus."
+    ],
+    "explain": "kleinst- + -e: μετά το das."
+   },
+   {
+    "id": "h92-k-idee",
+    "tag": "Πριν από ουσιαστικό",
+    "type": "type",
+    "prompt": "Γράψε το επίθετο στον συγκριτικό ή στον υπερθετικό, μαζί με την κατάληξή του.",
+    "front": "Sie hat eine ___ Idee. (gut, συγκριτικός)",
+    "answers": [
+     "bessere",
+     "Sie hat eine bessere Idee."
+    ],
+    "explain": "besser + -e: μετά το eine."
+   },
+   {
+    "id": "h92-k-einem",
+    "tag": "Πριν από ουσιαστικό",
+    "type": "type",
+    "prompt": "Γράψε το επίθετο στον συγκριτικό ή στον υπερθετικό, μαζί με την κατάληξή του.",
+    "front": "Wir wohnen in einem ___ Haus. (groß, συγκριτικός)",
+    "answers": [
+     "größeren",
+     "Wir wohnen in einem größeren Haus."
+    ],
+    "explain": "größer + -en: μετά το einem, δοτική."
+   },
+   {
+    "id": "h92-uhu",
+    "tag": "Η κόλλα UHU",
+    "type": "flip",
+    "front": "Πότε μπαίνει ένα e στον υπερθετικό;",
+    "back": "Όταν το επίθετο τελειώνει σε -d, -t ή σε κάτι με σ (-s, -ss, -ß, -z, -x, -sch): am kältesten, am heißesten. Ο συγκριτικός δεν το παίρνει: kälter, heißer."
+   },
+   {
+    "id": "h92-u-laut",
+    "tag": "Η κόλλα UHU",
+    "type": "type",
+    "prompt": "Γράψε τον υπερθετικό.",
+    "front": "laut → am ___",
+    "answers": [
+     "lautesten",
+     "am lautesten"
+    ],
+    "explain": "am lautesten. Τελειώνει σε -t, άρα μπαίνει e. Χωρίς Umlaut: lauter, am lautesten."
+   },
+   {
+    "id": "h92-u-wild",
+    "tag": "Η κόλλα UHU",
+    "type": "type",
+    "prompt": "Γράψε τον υπερθετικό.",
+    "front": "wild → am ___",
+    "answers": [
+     "wildesten",
+     "am wildesten"
+    ],
+    "explain": "am wildesten. Τελειώνει σε -d, άρα μπαίνει e."
+   },
+   {
+    "id": "h92-u-heiss",
+    "tag": "Η κόλλα UHU",
+    "type": "type",
+    "prompt": "Γράψε τον υπερθετικό.",
+    "front": "heiß → am ___",
+    "answers": [
+     "heißesten",
+     "am heißesten"
+    ],
+    "explain": "am heißesten. Τελειώνει σε -ß, άρα μπαίνει e."
+   },
+   {
+    "id": "h92-u-stolz",
+    "tag": "Η κόλλα UHU",
+    "type": "type",
+    "prompt": "Γράψε τον υπερθετικό.",
+    "front": "stolz → am ___",
+    "answers": [
+     "stolzesten",
+     "am stolzesten"
+    ],
+    "explain": "am stolzesten. Το z είναι τσ, άρα μπαίνει e. Χωρίς Umlaut."
+   },
+   {
+    "id": "h92-u-gross",
+    "tag": "Η κόλλα UHU",
+    "type": "type",
+    "prompt": "Γράψε τον υπερθετικό.",
+    "front": "groß → am ___",
+    "answers": [
+     "größten",
+     "am größten"
+    ],
+    "explain": "am größten. Η εξαίρεση: τελειώνει σε -ß, αλλά δεν παίρνει e."
+   },
+   {
+    "id": "h92-umlaut",
+    "tag": "Umlaut",
+    "type": "flip",
+    "front": "Ποια επίθετα παίρνουν Umlaut στα παραθετικά;",
+    "back": "Πολλά μονοσύλλαβα με a, o, u: ο Βλάχος γίνεται Wanna-be. jung, jünger, am jüngsten. Όχι όλα: laut, lauter."
+   },
+   {
+    "id": "h92-m-jung",
+    "tag": "Umlaut",
+    "type": "type",
+    "prompt": "Γράψε τον συγκριτικό.",
+    "front": "jung → ___",
+    "answers": [
+     "jünger"
+    ],
+    "explain": "jung, jünger, am jüngsten."
+   },
+   {
+    "id": "h92-m-klug",
+    "tag": "Umlaut",
+    "type": "type",
+    "prompt": "Γράψε τον συγκριτικό.",
+    "front": "klug → ___",
+    "answers": [
+     "klüger"
+    ],
+    "explain": "klug, klüger, am klügsten. Σαν το επώνυμο του κουρέα, Anton Klüger."
+   },
+   {
+    "id": "h92-m-lang",
+    "tag": "Umlaut",
+    "type": "type",
+    "prompt": "Γράψε τον συγκριτικό.",
+    "front": "lang → ___",
+    "answers": [
+     "länger"
+    ],
+    "explain": "lang, länger, am längsten."
+   },
+   {
+    "id": "h92-m-scharf",
+    "tag": "Umlaut",
+    "type": "type",
+    "prompt": "Γράψε τον συγκριτικό.",
+    "front": "scharf → ___",
+    "answers": [
+     "schärfer"
+    ],
+    "explain": "scharf, schärfer, am schärfsten."
+   },
+   {
+    "id": "h92-m-lautk",
+    "tag": "Umlaut",
+    "type": "type",
+    "prompt": "Γράψε τον συγκριτικό.",
+    "front": "laut → ___",
+    "answers": [
+     "lauter"
+    ],
+    "explain": "laut, lauter, am lautesten. Εδώ χωρίς Umlaut."
+   },
+   {
+    "id": "h92-s-arm",
+    "tag": "Umlaut",
+    "type": "type",
+    "prompt": "Γράψε τον υπερθετικό.",
+    "front": "arm → am ___",
+    "answers": [
+     "ärmsten",
+     "am ärmsten"
+    ],
+    "explain": "arm, ärmer, am ärmsten. Umlaut, χωρίς e."
+   },
+   {
+    "id": "h92-s-dumm",
+    "tag": "Umlaut",
+    "type": "type",
+    "prompt": "Γράψε τον υπερθετικό.",
+    "front": "dumm → am ___",
+    "answers": [
+     "dümmsten",
+     "am dümmsten"
+    ],
+    "explain": "dumm, dümmer, am dümmsten. Umlaut, χωρίς e."
+   },
+   {
+    "id": "h92-s-alt",
+    "tag": "Umlaut",
+    "type": "type",
+    "prompt": "Γράψε τον υπερθετικό.",
+    "front": "alt → am ___",
+    "answers": [
+     "ältesten",
+     "am ältesten"
+    ],
+    "explain": "alt, älter, am ältesten. Umlaut και e."
+   },
+   {
+    "id": "h92-s-kalt",
+    "tag": "Umlaut",
+    "type": "type",
+    "prompt": "Γράψε τον υπερθετικό.",
+    "front": "kalt → am ___",
+    "answers": [
+     "kältesten",
+     "am kältesten"
+    ],
+    "explain": "kalt, kälter, am kältesten. Umlaut και e."
+   },
+   {
+    "id": "h92-s-kurz",
+    "tag": "Umlaut",
+    "type": "type",
+    "prompt": "Γράψε τον υπερθετικό.",
+    "front": "kurz → am ___",
+    "answers": [
+     "kürzesten",
+     "am kürzesten"
+    ],
+    "explain": "kurz, kürzer, am kürzesten. Umlaut και e."
+   },
+   {
+    "id": "h92-gesund",
+    "tag": "Umlaut",
+    "type": "flip",
+    "front": "gesund: gesünder ή gesunder;",
+    "back": "Και τα δύο σωστά. Πιο συχνά θα ακούς gesünder."
+   },
+   {
+    "id": "h92-ele",
+    "tag": "dunkel, teuer",
+    "type": "flip",
+    "front": "Γιατί dunkler και όχι «dunkeler»;",
+    "back": "Ο Γερμανός δεν συμπαθεί το -ele και το -ere, όπως στο ich handle. Τρώει το e του θέματος: dunkler, teurer. Στον υπερθετικό το e ξαναγυρίζει: am dunkelsten, am teuersten."
+   },
+   {
+    "id": "h92-dunkler",
+    "tag": "dunkel, teuer",
+    "type": "type",
+    "prompt": "Γράψε τον συγκριτικό.",
+    "front": "dunkel → ___",
+    "answers": [
+     "dunkler"
+    ],
+    "explain": "dunkel, dunkler, am dunkelsten."
+   },
+   {
+    "id": "h92-teurer",
+    "tag": "dunkel, teuer",
+    "type": "type",
+    "prompt": "Γράψε τον συγκριτικό.",
+    "front": "teuer → ___",
+    "answers": [
+     "teurer"
+    ],
+    "explain": "teuer, teurer, am teuersten."
+   },
+   {
+    "id": "h92-teuersten",
+    "tag": "dunkel, teuer",
+    "type": "type",
+    "prompt": "Γράψε τον υπερθετικό.",
+    "front": "teuer → am ___",
+    "answers": [
+     "teuersten",
+     "am teuersten"
+    ],
+    "explain": "am teuersten: στον υπερθετικό το e ξαναγυρίζει."
+   },
+   {
+    "id": "h92-a-gut",
+    "tag": "Τα ανώμαλα",
+    "type": "type",
+    "prompt": "Γράψε τον συγκριτικό.",
+    "front": "gut → ___",
+    "answers": [
+     "besser"
+    ],
+    "explain": "gut, besser, am besten."
+   },
+   {
+    "id": "h92-a-viel",
+    "tag": "Τα ανώμαλα",
+    "type": "type",
+    "prompt": "Γράψε τον συγκριτικό.",
+    "front": "viel → ___",
+    "answers": [
+     "mehr"
+    ],
+    "explain": "viel, mehr, am meisten."
+   },
+   {
+    "id": "h92-a-hoch",
+    "tag": "Τα ανώμαλα",
+    "type": "type",
+    "prompt": "Γράψε τον συγκριτικό.",
+    "front": "hoch → ___",
+    "answers": [
+     "höher"
+    ],
+    "explain": "hoch, höher, am höchsten. Στον συγκριτικό φεύγει το c."
+   },
+   {
+    "id": "h92-a-nah",
+    "tag": "Τα ανώμαλα",
+    "type": "type",
+    "prompt": "Γράψε τον συγκριτικό.",
+    "front": "nah → ___",
+    "answers": [
+     "näher"
+    ],
+    "explain": "nah, näher, am nächsten."
+   },
+   {
+    "id": "h92-a-gern",
+    "tag": "Τα ανώμαλα",
+    "type": "type",
+    "prompt": "Γράψε τον συγκριτικό.",
+    "front": "gern → ___",
+    "answers": [
+     "lieber"
+    ],
+    "explain": "gern, lieber, am liebsten."
+   },
+   {
+    "id": "h92-a-bald",
+    "tag": "Τα ανώμαλα",
+    "type": "type",
+    "prompt": "Γράψε τον συγκριτικό.",
+    "front": "bald → ___",
+    "answers": [
+     "eher"
+    ],
+    "explain": "bald, eher, am ehesten."
+   },
+   {
+    "id": "h92-y-gut",
+    "tag": "Τα ανώμαλα",
+    "type": "type",
+    "prompt": "Γράψε τον υπερθετικό.",
+    "front": "gut → am ___",
+    "answers": [
+     "besten",
+     "am besten"
+    ],
+    "explain": "gut, besser, am besten."
+   },
+   {
+    "id": "h92-y-hoch",
+    "tag": "Τα ανώμαλα",
+    "type": "type",
+    "prompt": "Γράψε τον υπερθετικό.",
+    "front": "hoch → am ___",
+    "answers": [
+     "höchsten",
+     "am höchsten"
+    ],
+    "explain": "hoch, höher, am höchsten. Το c ξαναγυρίζει."
+   },
+   {
+    "id": "h92-y-gern",
+    "tag": "Τα ανώμαλα",
+    "type": "type",
+    "prompt": "Γράψε τον υπερθετικό.",
+    "front": "gern → am ___",
+    "answers": [
+     "liebsten",
+     "am liebsten"
+    ],
+    "explain": "gern, lieber, am liebsten."
+   },
+   {
+    "id": "h92-oft",
+    "tag": "Τα ανώμαλα",
+    "type": "flip",
+    "front": "Ποια είναι τα παραθετικά του oft;",
+    "back": "oft, öfter, am häufigsten. Ο υπερθετικός έρχεται από το επίθετο häufig."
+   },
+   {
+    "id": "h92-naechste",
+    "tag": "Τα ανώμαλα",
+    "type": "flip",
+    "front": "die nächste Woche: ποια εβδομάδα είναι;",
+    "back": "Η επόμενη. nächst- είναι ο υπερθετικός του nah: η πιο κοντινή. Μοιάζει με το αγγλικό next."
+   },
+   {
+    "id": "h92-isst",
+    "tag": "Τα ανώμαλα",
+    "type": "choice",
+    "prompt": "am meisten, die meisten ή meistens;",
+    "front": "Mein Bruder isst ___.",
+    "options": [
+     "am meisten",
+     "die meisten"
+    ],
+    "answer": "am meisten",
+    "explain": "Ο υπερθετικός του viel: τρώει πιο πολύ απ’ όλους."
+   },
+   {
+    "id": "h92-menschen",
+    "tag": "Τα ανώμαλα",
+    "type": "choice",
+    "prompt": "am meisten, die meisten ή meistens;",
+    "front": "___ Menschen schlafen nachts. (οι περισσότεροι)",
+    "options": [
+     "Am meisten",
+     "Die meisten",
+     "Meistens"
+    ],
+    "answer": "Die meisten",
+    "explain": "die meisten + ουσιαστικό = οι περισσότεροι."
+   },
+   {
+    "id": "h92-tee2",
+    "tag": "Τα ανώμαλα",
+    "type": "choice",
+    "prompt": "am meisten, die meisten ή meistens;",
+    "front": "Ich trinke ___ Tee. (τις περισσότερες φορές)",
+    "options": [
+     "am meisten",
+     "die meisten",
+     "meistens"
+    ],
+    "answer": "meistens",
+    "explain": "meistens = τις περισσότερες φορές. Το «am meistens» δεν υπάρχει."
+   },
+   {
+    "id": "h92-liebe",
+    "tag": "Πόσο πολύ;",
+    "type": "choice",
+    "prompt": "sehr, viel ή lange;",
+    "front": "Ich liebe dich ___.",
+    "options": [
+     "sehr",
+     "viel",
+     "lange"
+    ],
+    "answer": "sehr",
+    "explain": "Ένταση: sehr."
+   },
+   {
+    "id": "h92-esse",
+    "tag": "Πόσο πολύ;",
+    "type": "choice",
+    "prompt": "sehr, viel ή lange;",
+    "front": "Ich esse ___. (μεγάλη ποσότητα)",
+    "options": [
+     "sehr",
+     "viel",
+     "lange"
+    ],
+    "answer": "viel",
+    "explain": "Ποσότητα: viel."
+   },
+   {
+    "id": "h92-schlafe",
+    "tag": "Πόσο πολύ;",
+    "type": "choice",
+    "prompt": "sehr, viel ή lange;",
+    "front": "Ich schlafe ___. (πολλές ώρες)",
+    "options": [
+     "sehr",
+     "viel",
+     "lange"
+    ],
+    "answer": "lange",
+    "explain": "Διάρκεια: lange."
+   },
+   {
+    "id": "h92-besser",
+    "tag": "Πόσο πολύ;",
+    "type": "choice",
+    "prompt": "Διάλεξε.",
+    "front": "Das ist ___ besser. (πολύ καλύτερα)",
+    "options": [
+     "sehr",
+     "viel"
+    ],
+    "answer": "viel",
+    "explain": "Μπροστά από συγκριτικό: viel, όχι sehr. Αλλά: sehr gut."
+   },
+   {
+    "id": "h92-koffer",
+    "tag": "Πόσο πολύ;",
+    "type": "type",
+    "prompt": "Γράψε δύο λέξεις.",
+    "front": "Der Koffer ist ___ als die Tasche. (πολύ πιο βαριά, schwer)",
+    "answers": [
+     "viel schwerer",
+     "Der Koffer ist viel schwerer als die Tasche."
+    ],
+    "explain": "viel schwerer: μπροστά από συγκριτικό μπαίνει viel."
+   },
+   {
+    "id": "h92-elativ",
+    "tag": "Πόσο πολύ;",
+    "type": "flip",
+    "front": "Πώς λες «πάρα πολύ», χωρίς να συγκρίνεις;",
+    "back": "Μια λέξη μπροστά (ein wahnsinnig teurer Mantel), ένα πρόθεμα κολλητά (eine superkluge Antwort) ή aller- + υπερθετικός (am allerbesten)."
+   },
+   {
+    "id": "h92-lexi",
+    "tag": "Πόσο πολύ;",
+    "type": "flip",
+    "front": "Βλέπεις μια άγνωστη λέξη και αμέσως μετά ένα επίθετο που ξέρεις. Τι σκέφτεσαι;",
+    "back": "Ότι μάλλον δίνει ένταση: unglaublich klug, äußerst wichtig. Αν ξέρεις το επίθετο, κατάλαβες το νόημα."
+   },
+   {
+    "id": "h92-maria",
+    "tag": "Πόσο πολύ;",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "Η Μαρία είναι απίστευτα έξυπνη. (unglaublich, klug)",
+    "answers": [
+     "Maria ist unglaublich klug.",
+     "Die Maria ist unglaublich klug."
+    ],
+    "explain": "Maria ist unglaublich klug. Κατηγορούμενο, άρα χωρίς κατάληξη."
+   }
+  ]
  }
 ];
 // @EXTRA_CARDS_END
