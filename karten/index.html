@@ -14095,6 +14095,815 @@ const EXTRA = [
     "explain": "träumen von + δοτική."
    }
   ]
+ },
+ {
+  "id": "12.1",
+  "title": "Χρονικές προτάσεις",
+  "week": "Woche 12",
+  "cards": [
+   {
+    "id": "h121-m-bevor",
+    "tag": "Οι σύνδεσμοι",
+    "type": "choice",
+    "prompt": "Ποιος σύνδεσμος είναι;",
+    "front": "πριν, προτού",
+    "options": [
+     "bevor",
+     "während",
+     "nachdem"
+    ],
+    "answer": "bevor",
+    "explain": "Προτερόχρονο: η πράξη της κύριας γίνεται πρώτη."
+   },
+   {
+    "id": "h121-m-waehrend",
+    "tag": "Οι σύνδεσμοι",
+    "type": "choice",
+    "prompt": "Ποιος σύνδεσμος είναι;",
+    "front": "ενώ, την ώρα που",
+    "options": [
+     "bevor",
+     "während",
+     "nachdem"
+    ],
+    "answer": "während",
+    "explain": "Ταυτόχρονο: γίνονται μαζί."
+   },
+   {
+    "id": "h121-m-nachdem",
+    "tag": "Οι σύνδεσμοι",
+    "type": "choice",
+    "prompt": "Ποιος σύνδεσμος είναι;",
+    "front": "αφού",
+    "options": [
+     "bevor",
+     "während",
+     "nachdem"
+    ],
+    "answer": "nachdem",
+    "explain": "Υστερόχρονο: η πράξη της κύριας γίνεται μετά."
+   },
+   {
+    "id": "h121-kaffee",
+    "tag": "Οι σύνδεσμοι",
+    "type": "type",
+    "prompt": "Ποιος σύνδεσμος λείπει;",
+    "front": "Ich trinke einen Kaffee, ___ ich zur Arbeit gehe. (πριν)",
+    "answers": [
+     "bevor",
+     "Ich trinke einen Kaffee, bevor ich zur Arbeit gehe."
+    ],
+    "explain": "Πρώτα ο καφές, μετά η δουλειά.",
+    "alsoOk": [
+     "Ich trinke einen Kaffee bevor ich zur Arbeit gehe."
+    ],
+    "alsoNote": "Πρόσεξε μόνο το κόμμα: στα Γερμανικά η δευτερεύουσα χωρίζεται πάντα με κόμμα."
+   },
+   {
+    "id": "h121-zaehne",
+    "tag": "Οι σύνδεσμοι",
+    "type": "type",
+    "prompt": "Ποιος σύνδεσμος λείπει;",
+    "front": "Putz dir die Zähne, ___ du ins Bett gehst! (πριν)",
+    "answers": [
+     "bevor",
+     "Putz dir die Zähne, bevor du ins Bett gehst!"
+    ],
+    "explain": "bevor: πριν, προτού.",
+    "alsoOk": [
+     "Putz dir die Zähne bevor du ins Bett gehst!"
+    ],
+    "alsoNote": "Πρόσεξε μόνο το κόμμα: στα Γερμανικά η δευτερεύουσα χωρίζεται πάντα με κόμμα."
+   },
+   {
+    "id": "h121-duscht",
+    "tag": "Οι σύνδεσμοι",
+    "type": "type",
+    "prompt": "Ποιος σύνδεσμος λείπει;",
+    "front": "Sie singt, ___ sie duscht. (την ώρα που)",
+    "answers": [
+     "während",
+     "Sie singt, während sie duscht."
+    ],
+    "explain": "Γίνονται μαζί: während.",
+    "alsoOk": [
+     "Sie singt während sie duscht."
+    ],
+    "alsoNote": "Πρόσεξε μόνο το κόμμα: στα Γερμανικά η δευτερεύουσα χωρίζεται πάντα με κόμμα."
+   },
+   {
+    "id": "h121-podcasts",
+    "tag": "Οι σύνδεσμοι",
+    "type": "type",
+    "prompt": "Ποιος σύνδεσμος λείπει;",
+    "front": "___ sie kocht, hört sie Podcasts. (ενώ)",
+    "answers": [
+     "Während",
+     "Während sie kocht, hört sie Podcasts."
+    ],
+    "explain": "Ταυτόχρονο: während.",
+    "alsoOk": [
+     "Während sie kocht hört sie Podcasts."
+    ],
+    "alsoNote": "Πρόσεξε μόνο το κόμμα: στα Γερμανικά η δευτερεύουσα χωρίζεται πάντα με κόμμα."
+   },
+   {
+    "id": "h121-spazieren",
+    "tag": "Οι σύνδεσμοι",
+    "type": "type",
+    "prompt": "Ποιος σύνδεσμος λείπει;",
+    "front": "___ wir gegessen hatten, gingen wir spazieren. (αφού)",
+    "answers": [
+     "Nachdem",
+     "Nachdem wir gegessen hatten, gingen wir spazieren."
+    ],
+    "explain": "nachdem, και μετά σύνθετος χρόνος: gegessen hatten.",
+    "alsoOk": [
+     "Nachdem wir gegessen hatten gingen wir spazieren."
+    ],
+    "alsoNote": "Πρόσεξε μόνο το κόμμα: στα Γερμανικά η δευτερεύουσα χωρίζεται πάντα με κόμμα."
+   },
+   {
+    "id": "h121-ankommen",
+    "tag": "Οι σύνδεσμοι",
+    "type": "type",
+    "prompt": "Ποιος σύνδεσμος λείπει;",
+    "front": "Wir trinken einen Kaffee, ___ wir angekommen sind. (αφού)",
+    "answers": [
+     "nachdem",
+     "Wir trinken einen Kaffee, nachdem wir angekommen sind."
+    ],
+    "explain": "Πρώτα φτάνουμε, μετά πίνουμε τον καφέ.",
+    "alsoOk": [
+     "Wir trinken einen Kaffee nachdem wir angekommen sind."
+    ],
+    "alsoNote": "Πρόσεξε μόνο το κόμμα: στα Γερμανικά η δευτερεύουσα χωρίζεται πάντα με κόμμα."
+   },
+   {
+    "id": "h121-ende",
+    "tag": "Οι σύνδεσμοι",
+    "type": "flip",
+    "front": "bevor, während, nachdem, als, wenn: τι παθαίνει το κλινόμενο ρήμα;",
+    "back": "Πάει στο τέλος της δευτερεύουσας. Ich trinke einen Kaffee, bevor ich zur Arbeit gehe."
+   },
+   {
+    "id": "h121-aorist",
+    "tag": "nachdem: σύνθετος χρόνος",
+    "type": "flip",
+    "front": "«Αφού μίλησε»: γιατί δεν μεταφράζεται λέξη προς λέξη;",
+    "back": "Μετά το nachdem μπαίνει πάντα σύνθετος χρόνος, Perfekt ή Plusquamperfekt. Σαν να λες «αφού έχει μιλήσει», «αφού είχε μιλήσει»."
+   },
+   {
+    "id": "h121-zeit1",
+    "tag": "nachdem: σύνθετος χρόνος",
+    "type": "choice",
+    "prompt": "Ποιος χρόνος μπαίνει μετά το nachdem;",
+    "front": "Η κύρια είναι στον Ενεστώτα (Präsens).",
+    "options": [
+     "Perfekt",
+     "Plusquamperfekt"
+    ],
+    "answer": "Perfekt",
+    "explain": "Ζευγαράκι: Präsens, Perfekt. Wir trinken einen Kaffee, nachdem wir angekommen sind."
+   },
+   {
+    "id": "h121-zeit2",
+    "tag": "nachdem: σύνθετος χρόνος",
+    "type": "choice",
+    "prompt": "Ποιος χρόνος μπαίνει μετά το nachdem;",
+    "front": "Η κύρια είναι στον Αόριστο (Präteritum).",
+    "options": [
+     "Perfekt",
+     "Plusquamperfekt"
+    ],
+    "answer": "Plusquamperfekt",
+    "explain": "Ζευγαράκι: Präteritum, Plusquamperfekt. Nachdem wir gegessen hatten, gingen wir spazieren."
+   },
+   {
+    "id": "h121-v-essen",
+    "tag": "nachdem: σύνθετος χρόνος",
+    "type": "choice",
+    "prompt": "Διάλεξε το ρήμα που ταιριάζει.",
+    "front": "Nachdem wir gegessen ___, gehen wir spazieren.",
+    "options": [
+     "haben",
+     "hatten"
+    ],
+    "answer": "haben",
+    "explain": "Κύρια σε Präsens (gehen), άρα Perfekt."
+   },
+   {
+    "id": "h121-v-fruehstueck",
+    "tag": "nachdem: σύνθετος χρόνος",
+    "type": "choice",
+    "prompt": "Διάλεξε το ρήμα που ταιριάζει.",
+    "front": "Nachdem er gefrühstückt ___, ging er zur Arbeit.",
+    "options": [
+     "hat",
+     "hatte"
+    ],
+    "answer": "hatte",
+    "explain": "Κύρια σε Präteritum (ging), άρα Plusquamperfekt."
+   },
+   {
+    "id": "h121-v-kommen",
+    "tag": "nachdem: σύνθετος χρόνος",
+    "type": "choice",
+    "prompt": "Διάλεξε το ρήμα που ταιριάζει.",
+    "front": "Ich rufe dich an, nachdem ich nach Hause gekommen ___.",
+    "options": [
+     "bin",
+     "habe"
+    ],
+    "answer": "bin",
+    "explain": "Το kommen φτιάχνει Perfekt με sein."
+   },
+   {
+    "id": "h121-v-ankunft",
+    "tag": "nachdem: σύνθετος χρόνος",
+    "type": "choice",
+    "prompt": "Διάλεξε το ρήμα που ταιριάζει.",
+    "front": "Nachdem wir angekommen ___, tranken wir einen Kaffee.",
+    "options": [
+     "sind",
+     "waren"
+    ],
+    "answer": "waren",
+    "explain": "Κύρια σε Präteritum (tranken), άρα Plusquamperfekt: waren."
+   },
+   {
+    "id": "h121-t-schreiben",
+    "tag": "nachdem: σύνθετος χρόνος",
+    "type": "type",
+    "prompt": "Γράψε το ρήμα στον σωστό χρόνο (δύο λέξεις).",
+    "front": "Nachdem er den Brief ___, ging er zur Post. (schreiben)",
+    "answers": [
+     "geschrieben hatte",
+     "Nachdem er den Brief geschrieben hatte, ging er zur Post."
+    ],
+    "explain": "ging: Präteritum, άρα Plusquamperfekt.",
+    "alsoOk": [
+     "Nachdem er den Brief geschrieben hatte ging er zur Post."
+    ],
+    "alsoNote": "Πρόσεξε μόνο το κόμμα: στα Γερμανικά η δευτερεύουσα χωρίζεται πάντα με κόμμα."
+   },
+   {
+    "id": "h121-t-film",
+    "tag": "nachdem: σύνθετος χρόνος",
+    "type": "type",
+    "prompt": "Γράψε το ρήμα στον σωστό χρόνο (δύο λέξεις).",
+    "front": "Nachdem der Film ___, schliefen alle. (anfangen)",
+    "answers": [
+     "angefangen hatte",
+     "Nachdem der Film angefangen hatte, schliefen alle."
+    ],
+    "explain": "schliefen: Präteritum, άρα Plusquamperfekt.",
+    "alsoOk": [
+     "Nachdem der Film angefangen hatte schliefen alle."
+    ],
+    "alsoNote": "Πρόσεξε μόνο το κόμμα: στα Γερμανικά η δευτερεύουσα χωρίζεται πάντα με κόμμα."
+   },
+   {
+    "id": "h121-t-lesen",
+    "tag": "nachdem: σύνθετος χρόνος",
+    "type": "type",
+    "prompt": "Γράψε το ρήμα στον σωστό χρόνο (δύο λέξεις).",
+    "front": "Ich gebe dir das Buch, nachdem ich es ___. (lesen)",
+    "answers": [
+     "gelesen habe",
+     "Ich gebe dir das Buch, nachdem ich es gelesen habe."
+    ],
+    "explain": "gebe: Präsens, άρα Perfekt.",
+    "alsoOk": [
+     "Ich gebe dir das Buch nachdem ich es gelesen habe."
+    ],
+    "alsoNote": "Πρόσεξε μόνο το κόμμα: στα Γερμανικά η δευτερεύουσα χωρίζεται πάντα με κόμμα."
+   },
+   {
+    "id": "h121-aw-klein",
+    "tag": "als ή wenn;",
+    "type": "choice",
+    "prompt": "Διάλεξε τον σύνδεσμο.",
+    "front": "___ ich klein war, wohnten wir in Athen.",
+    "options": [
+     "als",
+     "wenn"
+    ],
+    "answer": "als",
+    "explain": "Μία περίοδος στο παρελθόν, μία φορά."
+   },
+   {
+    "id": "h121-aw-regen",
+    "tag": "als ή wenn;",
+    "type": "choice",
+    "prompt": "Διάλεξε τον σύνδεσμο.",
+    "front": "___ es regnet, bleibe ich zu Hause.",
+    "options": [
+     "als",
+     "wenn"
+    ],
+    "answer": "wenn",
+    "explain": "Συνήθεια, κάθε φορά που βρέχει."
+   },
+   {
+    "id": "h121-aw-immer",
+    "tag": "als ή wenn;",
+    "type": "choice",
+    "prompt": "Διάλεξε τον σύνδεσμο.",
+    "front": "Immer ___ ich ihn sehe, lacht er.",
+    "options": [
+     "als",
+     "wenn"
+    ],
+    "answer": "wenn",
+    "explain": "Το immer σου το λέει: κάθε φορά."
+   },
+   {
+    "id": "h121-aw-berlin",
+    "tag": "als ή wenn;",
+    "type": "choice",
+    "prompt": "Διάλεξε τον σύνδεσμο.",
+    "front": "___ wir in Berlin ankamen, war es schon dunkel.",
+    "options": [
+     "als",
+     "wenn"
+    ],
+    "answer": "als",
+    "explain": "Μία φορά στο παρελθόν."
+   },
+   {
+    "id": "h121-aw-frueher",
+    "tag": "als ή wenn;",
+    "type": "choice",
+    "prompt": "Διάλεξε τον σύνδεσμο.",
+    "front": "Immer ___ wir Oma besuchten, backte sie einen Kuchen.",
+    "options": [
+     "als",
+     "wenn"
+    ],
+    "answer": "wenn",
+    "explain": "Παρελθόν, αλλά πολλές φορές: wenn."
+   },
+   {
+    "id": "h121-aw-morgen",
+    "tag": "als ή wenn;",
+    "type": "choice",
+    "prompt": "Διάλεξε τον σύνδεσμο.",
+    "front": "Ich rufe dich morgen an, ___ ich mit der Arbeit fertig bin.",
+    "options": [
+     "als",
+     "wenn"
+    ],
+    "answer": "wenn",
+    "explain": "Μέλλον: wenn. Ο Ενεστώτας αποδίδει και μέλλοντα."
+   },
+   {
+    "id": "h121-aw-gestern",
+    "tag": "als ή wenn;",
+    "type": "choice",
+    "prompt": "Διάλεξε τον σύνδεσμο.",
+    "front": "Es regnete, ___ ich gestern nach Hause kam.",
+    "options": [
+     "als",
+     "wenn"
+    ],
+    "answer": "als",
+    "explain": "Χθες, μία φορά: als."
+   },
+   {
+    "id": "h121-aw-regel",
+    "tag": "als ή wenn;",
+    "type": "flip",
+    "front": "als ή wenn: ποια ερώτηση κάνεις στον εαυτό σου;",
+    "back": "Πόσες φορές, και πότε; Μία φορά στο παρελθόν: als. Πολλές φορές, συνήθεια ή μέλλον: wenn."
+   },
+   {
+    "id": "h121-p-bevor",
+    "tag": "Το pattern",
+    "type": "type",
+    "prompt": "Συμπλήρωσε το pattern.",
+    "front": "Ich bin nach Hause gekommen, ___ mein Vater zu Abend aß. (Δεν είχε φάει ακόμα.)",
+    "answers": [
+     "bevor",
+     "Ich bin nach Hause gekommen, bevor mein Vater zu Abend aß."
+    ],
+    "explain": "Προτερόχρονο: η άφιξή μου γίνεται πρώτη.",
+    "alsoOk": [
+     "Ich bin nach Hause gekommen bevor mein Vater zu Abend aß."
+    ],
+    "alsoNote": "Πρόσεξε μόνο το κόμμα: στα Γερμανικά η δευτερεύουσα χωρίζεται πάντα με κόμμα."
+   },
+   {
+    "id": "h121-p-waehrend",
+    "tag": "Το pattern",
+    "type": "type",
+    "prompt": "Συμπλήρωσε το pattern.",
+    "front": "Ich bin nach Hause gekommen, ___ mein Vater zu Abend aß. (Έτρωγε εκείνη την ώρα.)",
+    "answers": [
+     "während",
+     "Ich bin nach Hause gekommen, während mein Vater zu Abend aß."
+    ],
+    "explain": "Ταυτόχρονο.",
+    "alsoOk": [
+     "Ich bin nach Hause gekommen während mein Vater zu Abend aß."
+    ],
+    "alsoNote": "Πρόσεξε μόνο το κόμμα: στα Γερμανικά η δευτερεύουσα χωρίζεται πάντα με κόμμα."
+   },
+   {
+    "id": "h121-p-nachdem",
+    "tag": "Το pattern",
+    "type": "type",
+    "prompt": "Συμπλήρωσε το pattern.",
+    "front": "Ich bin nach Hause gekommen, ___ mein Vater zu Abend gegessen hatte.",
+    "answers": [
+     "nachdem",
+     "Ich bin nach Hause gekommen, nachdem mein Vater zu Abend gegessen hatte."
+    ],
+    "explain": "Υστερόχρονο: το gegessen hatte σου δείχνει ότι είχε ήδη φάει.",
+    "alsoOk": [
+     "Ich bin nach Hause gekommen nachdem mein Vater zu Abend gegessen hatte."
+    ],
+    "alsoNote": "Πρόσεξε μόνο το κόμμα: στα Γερμανικά η δευτερεύουσα χωρίζεται πάντα με κόμμα."
+   },
+   {
+    "id": "h121-p-nochnicht",
+    "tag": "Το pattern",
+    "type": "type",
+    "prompt": "Συμπλήρωσε το pattern.",
+    "front": "Das heißt, mein Vater hatte ___ zu Abend gegessen, als ich nach Hause kam. (όχι ακόμα)",
+    "answers": [
+     "noch nicht",
+     "Das heißt, mein Vater hatte noch nicht zu Abend gegessen, als ich nach Hause kam."
+    ],
+    "explain": "Ζευγάρι με το bevor. Οι Γερμανοί το αγαπούν.",
+    "alsoOk": [
+     "Das heißt mein Vater hatte noch nicht zu Abend gegessen als ich nach Hause kam."
+    ],
+    "alsoNote": "Πρόσεξε μόνο το κόμμα: στα Γερμανικά η δευτερεύουσα χωρίζεται πάντα με κόμμα."
+   },
+   {
+    "id": "h121-p-schon",
+    "tag": "Το pattern",
+    "type": "type",
+    "prompt": "Συμπλήρωσε το pattern.",
+    "front": "Das heißt, mein Vater hatte ___ zu Abend gegessen, als ich nach Hause kam. (ήδη)",
+    "answers": [
+     "schon",
+     "Das heißt, mein Vater hatte schon zu Abend gegessen, als ich nach Hause kam."
+    ],
+    "explain": "Ζευγάρι με το nachdem.",
+    "alsoOk": [
+     "Das heißt mein Vater hatte schon zu Abend gegessen als ich nach Hause kam."
+    ],
+    "alsoNote": "Πρόσεξε μόνο το κόμμα: στα Γερμανικά η δευτερεύουσα χωρίζεται πάντα με κόμμα."
+   },
+   {
+    "id": "h121-p-als",
+    "tag": "Το pattern",
+    "type": "type",
+    "prompt": "Συμπλήρωσε το pattern.",
+    "front": "Das heißt, mein Vater aß zu Abend, ___ ich nach Hause kam. (όταν)",
+    "answers": [
+     "als",
+     "Das heißt, mein Vater aß zu Abend, als ich nach Hause kam."
+    ],
+    "explain": "Μία φορά στο παρελθόν: als.",
+    "alsoOk": [
+     "Das heißt mein Vater aß zu Abend als ich nach Hause kam."
+    ],
+    "alsoNote": "Πρόσεξε μόνο το κόμμα: στα Γερμανικά η δευτερεύουσα χωρίζεται πάντα με κόμμα."
+   },
+   {
+    "id": "h121-p-heisst",
+    "tag": "Το pattern",
+    "type": "choice",
+    "prompt": "Διάλεξε τη σωστή συνέχεια.",
+    "front": "Das heißt, …",
+    "options": [
+     "mein Vater hatte schon gegessen.",
+     "hatte mein Vater schon gegessen."
+    ],
+    "answer": "mein Vater hatte schon gegessen.",
+    "explain": "Το Das heißt είναι σαν να μην υπάρχει: μετά το κόμμα έρχεται κανονική κύρια, με το ρήμα στη θέση 2."
+   },
+   {
+    "id": "h121-k-bevor",
+    "tag": "Το pattern",
+    "type": "choice",
+    "prompt": "Ποιο Das heißt ταιριάζει;",
+    "front": "Ich bin in die Küche gekommen, bevor meine Mutter den Kuchen backte.",
+    "options": [
+     "Meine Mutter hatte den Kuchen noch nicht gebacken.",
+     "Meine Mutter backte den Kuchen.",
+     "Meine Mutter hatte den Kuchen schon gebacken."
+    ],
+    "answer": "Meine Mutter hatte den Kuchen noch nicht gebacken.",
+    "explain": "bevor: όχι ακόμα, noch nicht."
+   },
+   {
+    "id": "h121-k-waehrend",
+    "tag": "Το pattern",
+    "type": "choice",
+    "prompt": "Ποιο Das heißt ταιριάζει;",
+    "front": "Ich bin in die Küche gekommen, während meine Mutter den Kuchen backte.",
+    "options": [
+     "Meine Mutter hatte den Kuchen noch nicht gebacken.",
+     "Meine Mutter backte den Kuchen.",
+     "Meine Mutter hatte den Kuchen schon gebacken."
+    ],
+    "answer": "Meine Mutter backte den Kuchen.",
+    "explain": "während: εκείνη την ώρα."
+   },
+   {
+    "id": "h121-k-nachdem",
+    "tag": "Το pattern",
+    "type": "choice",
+    "prompt": "Ποιο Das heißt ταιριάζει;",
+    "front": "Ich bin in die Küche gekommen, nachdem meine Mutter den Kuchen gebacken hatte.",
+    "options": [
+     "Meine Mutter hatte den Kuchen noch nicht gebacken.",
+     "Meine Mutter backte den Kuchen.",
+     "Meine Mutter hatte den Kuchen schon gebacken."
+    ],
+    "answer": "Meine Mutter hatte den Kuchen schon gebacken.",
+    "explain": "nachdem: ήδη, schon."
+   },
+   {
+    "id": "h121-p-zeiten",
+    "tag": "Το pattern",
+    "type": "flip",
+    "front": "Ich bin nach Hause gekommen, bevor mein Vater zu Abend aß. Γιατί Perfekt στην κύρια;",
+    "back": "Γιατί μιλάς σε έναν φίλο, τον κοιτάς στα μάτια, δεν λες παραμύθι. Στη δευτερεύουσα το Präteritum (aß) είναι πρακτικά πιο εύκολο."
+   },
+   {
+    "id": "h121-o-bild",
+    "tag": "Δευτερεύουσα πρώτη",
+    "type": "flip",
+    "front": "Η δευτερεύουσα μπαίνει πρώτη. Πού πάει μέσα στον ελέφαντα και τι έρχεται μετά το κόμμα;",
+    "back": "Μπαίνει ολόκληρη στην προβοσκίδα, στη θέση 1. Μετά το κόμμα έρχεται αμέσως το κεφάλι, το ρήμα της κύριας: ρήμα, κόμμα, ρήμα."
+   },
+   {
+    "id": "h121-o-fertig",
+    "tag": "Δευτερεύουσα πρώτη",
+    "type": "choice",
+    "prompt": "Διάλεξε τη σωστή συνέχεια.",
+    "front": "Wenn ich mit der Arbeit fertig bin, …",
+    "options": [
+     "ich gehe nach Hause.",
+     "gehe ich nach Hause."
+    ],
+    "answer": "gehe ich nach Hause.",
+    "explain": "Ρήμα, κόμμα, ρήμα."
+   },
+   {
+    "id": "h121-o-mued",
+    "tag": "Δευτερεύουσα πρώτη",
+    "type": "choice",
+    "prompt": "Διάλεξε τη σωστή συνέχεια.",
+    "front": "Als er nach Hause kam, …",
+    "options": [
+     "war er sehr müde.",
+     "er war sehr müde."
+    ],
+    "answer": "war er sehr müde.",
+    "explain": "Ρήμα, κόμμα, ρήμα."
+   },
+   {
+    "id": "h121-o-zeitung",
+    "tag": "Δευτερεύουσα πρώτη",
+    "type": "type",
+    "prompt": "Ξεκίνα με τη δευτερεύουσα. Γράψε όλη την πρόταση.",
+    "front": "Ich lese die Zeitung, während ich frühstücke.",
+    "answers": [
+     "Während ich frühstücke, lese ich die Zeitung."
+    ],
+    "explain": "Ρήμα, κόμμα, ρήμα.",
+    "alsoOk": [
+     "Während ich frühstücke lese ich die Zeitung."
+    ],
+    "alsoNote": "Πρόσεξε μόνο το κόμμα: στα Γερμανικά η δευτερεύουσα χωρίζεται πάντα με κόμμα."
+   },
+   {
+    "id": "h121-o-kino",
+    "tag": "Δευτερεύουσα πρώτη",
+    "type": "type",
+    "prompt": "Ξεκίνα με τη δευτερεύουσα. Γράψε όλη την πρόταση.",
+    "front": "Wir gehen ins Kino, wenn du Zeit hast.",
+    "answers": [
+     "Wenn du Zeit hast, gehen wir ins Kino."
+    ],
+    "explain": "Ρήμα, κόμμα, ρήμα.",
+    "alsoOk": [
+     "Wenn du Zeit hast gehen wir ins Kino."
+    ],
+    "alsoNote": "Πρόσεξε μόνο το κόμμα: στα Γερμανικά η δευτερεύουσα χωρίζεται πάντα με κόμμα."
+   },
+   {
+    "id": "h121-o-kaffee2",
+    "tag": "Δευτερεύουσα πρώτη",
+    "type": "type",
+    "prompt": "Ξεκίνα με τη δευτερεύουσα. Γράψε όλη την πρόταση.",
+    "front": "Wir trinken einen Kaffee, nachdem wir angekommen sind.",
+    "answers": [
+     "Nachdem wir angekommen sind, trinken wir einen Kaffee."
+    ],
+    "explain": "Ρήμα, κόμμα, ρήμα.",
+    "alsoOk": [
+     "Nachdem wir angekommen sind trinken wir einen Kaffee."
+    ],
+    "alsoNote": "Πρόσεξε μόνο το κόμμα: στα Γερμανικά η δευτερεύουσα χωρίζεται πάντα με κόμμα."
+   },
+   {
+    "id": "h121-n-ankunft1",
+    "tag": "Από πρόθεση σε χρονική πρόταση",
+    "type": "type",
+    "prompt": "Κάν’ το χρονική πρόταση.",
+    "front": "vor seiner Ankunft → ___ er ankam",
+    "answers": [
+     "bevor",
+     "bevor er ankam"
+    ],
+    "explain": "vor γίνεται bevor."
+   },
+   {
+    "id": "h121-n-reise",
+    "tag": "Από πρόθεση σε χρονική πρόταση",
+    "type": "type",
+    "prompt": "Κάν’ το χρονική πρόταση.",
+    "front": "während der Reise → ___ wir reisten",
+    "answers": [
+     "während",
+     "während wir reisten"
+    ],
+    "explain": "Το während είναι και πρόθεση και σύνδεσμος."
+   },
+   {
+    "id": "h121-n-ankunft2",
+    "tag": "Από πρόθεση σε χρονική πρόταση",
+    "type": "type",
+    "prompt": "Κάν’ το χρονική πρόταση.",
+    "front": "nach unserer Ankunft → ___ wir angekommen waren",
+    "answers": [
+     "nachdem",
+     "nachdem wir angekommen waren"
+    ],
+    "explain": "nach γίνεται nachdem, με σύνθετο χρόνο."
+   },
+   {
+    "id": "h121-n-achtzehn",
+    "tag": "Από πρόθεση σε χρονική πρόταση",
+    "type": "type",
+    "prompt": "Κάν’ το χρονική πρόταση.",
+    "front": "mit 18 Jahren → ___ er 18 war",
+    "answers": [
+     "als",
+     "als er 18 war"
+    ],
+    "explain": "Μία φορά στο παρελθόν: als."
+   },
+   {
+    "id": "h121-n-kind",
+    "tag": "Από πρόθεση σε χρονική πρόταση",
+    "type": "type",
+    "prompt": "Κάν’ το χρονική πρόταση.",
+    "front": "in seiner Kindheit → ___ er ein Kind war",
+    "answers": [
+     "als",
+     "als er ein Kind war"
+    ],
+    "explain": "Μία περίοδος στο παρελθόν: als."
+   },
+   {
+    "id": "h121-n-essen",
+    "tag": "Από πρόθεση σε χρονική πρόταση",
+    "type": "type",
+    "prompt": "Κάν’ το χρονική πρόταση. Γράψε όλη την πρόταση.",
+    "front": "Vor dem Essen wasche ich mir die Hände.",
+    "answers": [
+     "Bevor ich esse, wasche ich mir die Hände."
+    ],
+    "explain": "vor γίνεται bevor, το Essen γίνεται ρήμα.",
+    "alsoOk": [
+     "Bevor ich esse wasche ich mir die Hände."
+    ],
+    "alsoNote": "Πρόσεξε μόνο το κόμμα: στα Γερμανικά η δευτερεύουσα χωρίζεται πάντα με κόμμα."
+   },
+   {
+    "id": "h121-g-kafe",
+    "tag": "Πες το στα Γερμανικά",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "Πίνω έναν καφέ πριν πάω στη δουλειά. (zur Arbeit gehen)",
+    "answers": [
+     "Ich trinke einen Kaffee, bevor ich zur Arbeit gehe.",
+     "Bevor ich zur Arbeit gehe, trinke ich einen Kaffee."
+    ],
+    "explain": "Το ρήμα της δευτερεύουσας στο τέλος.",
+    "alsoOk": [
+     "Ich trinke einen Kaffee bevor ich zur Arbeit gehe.",
+     "Bevor ich zur Arbeit gehe trinke ich einen Kaffee."
+    ],
+    "alsoNote": "Πρόσεξε μόνο το κόμμα: στα Γερμανικά η δευτερεύουσα χωρίζεται πάντα με κόμμα."
+   },
+   {
+    "id": "h121-g-spiti",
+    "tag": "Πες το στα Γερμανικά",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "Όταν τελειώσω με τη δουλειά, πάω σπίτι. (mit der Arbeit fertig sein)",
+    "answers": [
+     "Wenn ich mit der Arbeit fertig bin, gehe ich nach Hause.",
+     "Ich gehe nach Hause, wenn ich mit der Arbeit fertig bin."
+    ],
+    "explain": "Συνήθεια ή μέλλον: wenn.",
+    "alsoOk": [
+     "Wenn ich mit der Arbeit fertig bin gehe ich nach Hause.",
+     "Ich gehe nach Hause wenn ich mit der Arbeit fertig bin."
+    ],
+    "alsoNote": "Πρόσεξε μόνο το κόμμα: στα Γερμανικά η δευτερεύουσα χωρίζεται πάντα με κόμμα."
+   },
+   {
+    "id": "h121-g-volta",
+    "tag": "Πες το στα Γερμανικά",
+    "type": "type",
+    "prompt": "Γράψε στα Γερμανικά.",
+    "front": "Αφού φάγαμε, πήγαμε βόλτα. (essen, spazieren gehen)",
+    "answers": [
+     "Nachdem wir gegessen hatten, gingen wir spazieren.",
+     "Nachdem wir gegessen hatten, sind wir spazieren gegangen.",
+     "Wir gingen spazieren, nachdem wir gegessen hatten.",
+     "Wir sind spazieren gegangen, nachdem wir gegessen hatten."
+    ],
+    "explain": "«Αφού είχαμε φάει»: nachdem και σύνθετος χρόνος.",
+    "alsoOk": [
+     "Nachdem wir gegessen hatten gingen wir spazieren.",
+     "Nachdem wir gegessen hatten sind wir spazieren gegangen.",
+     "Wir gingen spazieren nachdem wir gegessen hatten.",
+     "Wir sind spazieren gegangen nachdem wir gegessen hatten."
+    ],
+    "alsoNote": "Πρόσεξε μόνο το κόμμα: στα Γερμανικά η δευτερεύουσα χωρίζεται πάντα με κόμμα."
+   },
+   {
+    "id": "h121-l-wenn",
+    "tag": "Πες το στα Γερμανικά",
+    "type": "type",
+    "prompt": "Ένα λάθος έχει. Γράψε σωστά όλη την πρόταση.",
+    "front": "Wenn ich klein war, wohnten wir in Athen.",
+    "answers": [
+     "Als ich klein war, wohnten wir in Athen."
+    ],
+    "explain": "Μία περίοδος στο παρελθόν: als.",
+    "alsoOk": [
+     "Als ich klein war wohnten wir in Athen."
+    ],
+    "alsoNote": "Πρόσεξε μόνο το κόμμα: στα Γερμανικά η δευτερεύουσα χωρίζεται πάντα με κόμμα."
+   },
+   {
+    "id": "h121-l-ordnung",
+    "tag": "Πες το στα Γερμανικά",
+    "type": "type",
+    "prompt": "Ένα λάθος έχει. Γράψε σωστά όλη την πρόταση.",
+    "front": "Während sie kocht, sie hört Podcasts.",
+    "answers": [
+     "Während sie kocht, hört sie Podcasts."
+    ],
+    "explain": "Ρήμα, κόμμα, ρήμα.",
+    "alsoOk": [
+     "Während sie kocht hört sie Podcasts."
+    ],
+    "alsoNote": "Πρόσεξε μόνο το κόμμα: στα Γερμανικά η δευτερεύουσα χωρίζεται πάντα με κόμμα."
+   },
+   {
+    "id": "h121-l-ende",
+    "tag": "Πες το στα Γερμανικά",
+    "type": "type",
+    "prompt": "Ένα λάθος έχει. Γράψε σωστά όλη την πρόταση.",
+    "front": "Ich trinke einen Kaffee, bevor ich gehe zur Arbeit.",
+    "answers": [
+     "Ich trinke einen Kaffee, bevor ich zur Arbeit gehe."
+    ],
+    "explain": "Το κλινόμενο ρήμα στο τέλος της δευτερεύουσας.",
+    "alsoOk": [
+     "Ich trinke einen Kaffee bevor ich zur Arbeit gehe."
+    ],
+    "alsoNote": "Πρόσεξε μόνο το κόμμα: στα Γερμανικά η δευτερεύουσα χωρίζεται πάντα με κόμμα."
+   },
+   {
+    "id": "h121-l-nachdem",
+    "tag": "Πες το στα Γερμανικά",
+    "type": "type",
+    "prompt": "Ένα λάθος έχει. Γράψε σωστά όλη την πρόταση.",
+    "front": "Nachdem wir aßen, gingen wir spazieren.",
+    "answers": [
+     "Nachdem wir gegessen hatten, gingen wir spazieren."
+    ],
+    "explain": "Μετά το nachdem πάντα σύνθετος χρόνος.",
+    "alsoOk": [
+     "Nachdem wir gegessen hatten gingen wir spazieren."
+    ],
+    "alsoNote": "Πρόσεξε μόνο το κόμμα: στα Γερμανικά η δευτερεύουσα χωρίζεται πάντα με κόμμα."
+   }
+  ]
  }
 ];
 // @EXTRA_CARDS_END
