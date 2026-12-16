@@ -9627,7 +9627,7 @@ const EXTRA = [
     "tag": "Η κόλλα UHU",
     "type": "flip",
     "front": "Πότε μπαίνει ένα e στον υπερθετικό;",
-    "back": "Όταν το επίθετο τελειώνει σε -d, -t ή σε κάτι με σ (-s, -ss, -ß, -z, -x, -sch): am kältesten, am heißesten. Ο συγκριτικός δεν το παίρνει: kälter, heißer."
+    "back": "Όταν το επίθετο τελειώνει σε -d, -t ή σε κάτι με σ (-s, -ss, -ß, -z, -x, -sch): am kältesten, am heißesten. Ο συγκριτικός δεν το παίρνει: kälter, heißer. Χωρίς e και τα επίθετα σε -isch και -end: am praktischsten, am spannendsten."
    },
    {
     "id": "h92-u-laut",
@@ -9688,6 +9688,30 @@ const EXTRA = [
      "am größten"
     ],
     "explain": "am größten. Η εξαίρεση: τελειώνει σε -ß, αλλά δεν παίρνει e."
+   },
+   {
+    "id": "h92-u-praktisch",
+    "tag": "Η κόλλα UHU",
+    "type": "type",
+    "prompt": "Γράψε τον υπερθετικό.",
+    "front": "praktisch → am ___",
+    "answers": [
+     "praktischsten",
+     "am praktischsten"
+    ],
+    "explain": "am praktischsten. Τα επίθετα σε -isch δεν παίρνουν e."
+   },
+   {
+    "id": "h92-u-spannend",
+    "tag": "Η κόλλα UHU",
+    "type": "type",
+    "prompt": "Γράψε τον υπερθετικό.",
+    "front": "spannend → am ___",
+    "answers": [
+     "spannendsten",
+     "am spannendsten"
+    ],
+    "explain": "am spannendsten. Τα επίθετα σε -end δεν παίρνουν e."
    },
    {
     "id": "h92-umlaut",
@@ -10121,7 +10145,7 @@ const EXTRA = [
     "tag": "Πρώτος, δεύτερος, τρίτος",
     "type": "flip",
     "front": "Πώς φτιάχνεις τα τακτικά αριθμητικά;",
-    "back": "Από το 1 ως το 19: αριθμός + -t-. Από το 20 και μετά: αριθμός + -st-. Και πάνω τους η κατάληξη του επιθέτου: der zweite, der zwanzigste."
+    "back": "Από το 1 ως το 19: αριθμός + -t-. Από το 20 και μετά: αριθμός + -st-. Και πάνω τους η κατάληξη του επιθέτου: der zweite, der zwanzigste. Πάνω από το 100 κοιτάς το τέλος του αριθμού: der hundertzweite."
    },
    {
     "id": "h93-exaireseis",
@@ -10326,6 +10350,18 @@ const EXTRA = [
      "der hundertste"
     ],
     "explain": "hundert + st: der hundertste."
+   },
+   {
+    "id": "h93-n102",
+    "tag": "Πρώτος, δεύτερος, τρίτος",
+    "type": "type",
+    "prompt": "Γράψε το τακτικό με λέξη.",
+    "front": "102 → der ___",
+    "answers": [
+     "hundertzweite",
+     "der hundertzweite"
+    ],
+    "explain": "Πάνω από το 100 κοιτάς το τέλος του αριθμού: zwei, άρα der hundertzweite."
    },
    {
     "id": "h93-l-achtte",
