@@ -8035,6 +8035,719 @@ const EXTRA = [
     "explain": "Εξαίρεση στα θηλυκά: Umlaut + -e αντί για -en, όπως die Städte."
    }
   ]
+ },
+ {
+  "id": "8.1",
+  "title": "Καταλήξεις επιθέτων: ο αλγόριθμος",
+  "week": "Woche 8",
+  "cards": [
+   {
+    "id": "h81-klinetai",
+    "tag": "Κλίνεται ή όχι;",
+    "type": "flip",
+    "front": "Πότε κλίνεται το επίθετο στα Γερμανικά και πότε όχι;",
+    "back": "Κατηγορούμενο (μετά το είναι, γίνομαι): δεν κλίνεται. Επιθετικός προσδιορισμός (μπροστά από το ουσιαστικό): κλίνεται."
+   },
+   {
+    "id": "h81-petra",
+    "tag": "Κλίνεται ή όχι;",
+    "type": "choice",
+    "prompt": "Διάλεξε.",
+    "front": "Petra ist ___.",
+    "options": [
+     "dumm",
+     "dumme"
+    ],
+    "answer": "dumm",
+    "explain": "Κατηγορούμενο: δεν κλίνεται. Στα Ελληνικά αλλάζει (ηλίθιος, ηλίθια, ηλίθιο), στα Γερμανικά μένει dumm."
+   },
+   {
+    "id": "h81-peter",
+    "tag": "Κλίνεται ή όχι;",
+    "type": "type",
+    "prompt": "Γράψε την κατάληξη.",
+    "front": "der dumm___ Peter",
+    "answers": [
+     "-e",
+     "e",
+     "dumme"
+    ],
+    "explain": "Επιθετικός προσδιορισμός, άρα κλίνεται. der + Ονομαστική: -e."
+   },
+   {
+    "id": "h81-koitao",
+    "tag": "Οι τρεις κατηγορίες",
+    "type": "flip",
+    "front": "Τι κοιτάς για να διαλέξεις κατάληξη στο επίθετο;",
+    "back": "Τι υπάρχει πριν από το επίθετο. Από αυτό ξέρεις σε ποια από τις τρεις κατηγορίες είσαι."
+   },
+   {
+    "id": "h81-kat1",
+    "tag": "Οι τρεις κατηγορίες",
+    "type": "flip",
+    "front": "Ποιες λέξεις ανήκουν στην 1η κατηγορία;",
+    "back": "Το οριστικό άρθρο der, die, das και η παρέα του: dieser, jener, welcher, mancher, solcher, jeder, alle, beide."
+   },
+   {
+    "id": "h81-kat2",
+    "tag": "Οι τρεις κατηγορίες",
+    "type": "flip",
+    "front": "Ποιες λέξεις ανήκουν στη 2η κατηγορία;",
+    "back": "Το ein, το kein και οι κτητικές αντωνυμίες: mein, dein, sein, ihr, unser, euer, ihr, Ihr."
+   },
+   {
+    "id": "h81-kat3",
+    "tag": "Οι τρεις κατηγορίες",
+    "type": "flip",
+    "front": "Πότε είσαι στην 3η κατηγορία;",
+    "back": "Όταν πριν από το επίθετο δεν υπάρχει τίποτα από την 1η και τη 2η: viele, einige, ein paar, ένας αριθμός ή κανένα άρθρο."
+   },
+   {
+    "id": "h81-k-diesem",
+    "tag": "Οι τρεις κατηγορίες",
+    "type": "choice",
+    "prompt": "Σε ποια κατηγορία είσαι;",
+    "front": "mit diesem neuen Auto",
+    "options": [
+     "1η",
+     "2η",
+     "3η"
+    ],
+    "answer": "1η",
+    "explain": "Το dieser είναι στην παρέα του οριστικού άρθρου."
+   },
+   {
+    "id": "h81-k-viele",
+    "tag": "Οι τρεις κατηγορίες",
+    "type": "choice",
+    "prompt": "Σε ποια κατηγορία είσαι;",
+    "front": "viele junge Leute",
+    "options": [
+     "1η",
+     "2η",
+     "3η"
+    ],
+    "answer": "3η",
+    "explain": "Το viele δεν ανήκει ούτε στην 1η ούτε στη 2η."
+   },
+   {
+    "id": "h81-k-unser",
+    "tag": "Οι τρεις κατηγορίες",
+    "type": "choice",
+    "prompt": "Σε ποια κατηγορία είσαι;",
+    "front": "unser altes Haus",
+    "options": [
+     "1η",
+     "2η",
+     "3η"
+    ],
+    "answer": "2η",
+    "explain": "Το unser είναι κτητική αντωνυμία."
+   },
+   {
+    "id": "h81-k-alle",
+    "tag": "Οι τρεις κατηγορίες",
+    "type": "choice",
+    "prompt": "Σε ποια κατηγορία είσαι;",
+    "front": "alle guten Freunde",
+    "options": [
+     "1η",
+     "2η",
+     "3η"
+    ],
+    "answer": "1η",
+    "explain": "Προσοχή: το alle πάει με το οριστικό άρθρο, όχι με τα viele, einige."
+   },
+   {
+    "id": "h81-k-drei",
+    "tag": "Οι τρεις κατηγορίες",
+    "type": "choice",
+    "prompt": "Σε ποια κατηγορία είσαι;",
+    "front": "drei kleine Kinder",
+    "options": [
+     "1η",
+     "2η",
+     "3η"
+    ],
+    "answer": "3η",
+    "explain": "Αριθμός: 3η κατηγορία."
+   },
+   {
+    "id": "h81-k-beide",
+    "tag": "Οι τρεις κατηγορίες",
+    "type": "choice",
+    "prompt": "Σε ποια κατηγορία είσαι;",
+    "front": "beide jungen Frauen",
+    "options": [
+     "1η",
+     "2η",
+     "3η"
+    ],
+    "answer": "1η",
+    "explain": "Προσοχή: το beide πάει με το οριστικό άρθρο, όπως το alle."
+   },
+   {
+    "id": "h81-k-paar",
+    "tag": "Οι τρεις κατηγορίες",
+    "type": "choice",
+    "prompt": "Σε ποια κατηγορία είσαι;",
+    "front": "ein paar schöne Tage",
+    "options": [
+     "1η",
+     "2η",
+     "3η"
+    ],
+    "answer": "3η",
+    "explain": "Το ein paar (μερικά, κάνα δυο) πάει με τα viele, einige. Μη σε ξεγελάσει το ein."
+   },
+   {
+    "id": "h81-thilyko",
+    "tag": "Η βάση",
+    "type": "flip",
+    "front": "Το θηλυκό άρθρο είναι ένα σάντουιτς. Πώς πάει; (Ονομαστική, Γενική, Δοτική, Αιτιατική)",
+    "back": "die, der, der, die: ψωμί πάνω, διπλό τυρί στη μέση, ψωμί κάτω."
+   },
+   {
+    "id": "h81-plith",
+    "tag": "Η βάση",
+    "type": "flip",
+    "front": "Ο πληθυντικός είναι το δεύτερο σάντουιτς. Πώς πάει; (Ονομαστική, Γενική, Δοτική, Αιτιατική)",
+    "back": "die, der, den, die: ψωμί, τυρί (der), ζαμπόν (den), ψωμί."
+   },
+   {
+    "id": "h81-arsoud",
+    "tag": "Η βάση",
+    "type": "flip",
+    "front": "Σε ποιες πτώσεις το άρθρο του αρσενικού είναι ίδιο με του ουδετέρου;",
+    "back": "Στη Γενική (des) και στη Δοτική (dem)."
+   },
+   {
+    "id": "h81-der",
+    "tag": "1η κατηγορία",
+    "type": "flip",
+    "front": "Πριν από το επίθετο βλέπεις der. Ποια είναι η ερώτηση και ποια η κατάληξη;",
+    "back": "Διχάλα: Ονομαστική ή όχι; Ονομαστική: -e. Όχι Ονομαστική: -en."
+   },
+   {
+    "id": "h81-die",
+    "tag": "1η κατηγορία",
+    "type": "flip",
+    "front": "Πριν από το επίθετο βλέπεις die. Ποια είναι η ερώτηση και ποια η κατάληξη;",
+    "back": "Διχάλα: ενικός ή πληθυντικός; Ενικός: -e. Πληθυντικός: -en."
+   },
+   {
+    "id": "h81-das",
+    "tag": "1η κατηγορία",
+    "type": "flip",
+    "front": "Πριν από το επίθετο βλέπεις das. Τι κάνεις;",
+    "back": "Μονόδρομος: -e. Δεν έχεις να σκεφτείς τίποτα."
+   },
+   {
+    "id": "h81-saki1",
+    "tag": "1η κατηγορία",
+    "type": "flip",
+    "front": "Πριν από το επίθετο βλέπεις dem, den ή des. Τι κάνεις;",
+    "back": "Σακί: κατευθείαν -en."
+   },
+   {
+    "id": "h81-1-mann",
+    "tag": "1η κατηγορία",
+    "type": "type",
+    "prompt": "Γράψε την κατάληξη.",
+    "front": "der gut___ Mann (ο καλός άντρας)",
+    "answers": [
+     "-e",
+     "e",
+     "gute"
+    ],
+    "explain": "der, Ονομαστική: -e."
+   },
+   {
+    "id": "h81-1-frau",
+    "tag": "1η κατηγορία",
+    "type": "type",
+    "prompt": "Γράψε την κατάληξη.",
+    "front": "der gut___ Frau (της καλής γυναίκας)",
+    "answers": [
+     "-en",
+     "en",
+     "guten"
+    ],
+    "explain": "der, όχι Ονομαστική: -en."
+   },
+   {
+    "id": "h81-1-schfrau",
+    "tag": "1η κατηγορία",
+    "type": "type",
+    "prompt": "Γράψε την κατάληξη.",
+    "front": "die schön___ Frau (η όμορφη γυναίκα)",
+    "answers": [
+     "-e",
+     "e",
+     "schöne"
+    ],
+    "explain": "die, ενικός: -e."
+   },
+   {
+    "id": "h81-1-schfrauen",
+    "tag": "1η κατηγορία",
+    "type": "type",
+    "prompt": "Γράψε την κατάληξη.",
+    "front": "die schön___ Frauen (οι όμορφες γυναίκες)",
+    "answers": [
+     "-en",
+     "en",
+     "schönen"
+    ],
+    "explain": "die, πληθυντικός: -en."
+   },
+   {
+    "id": "h81-1-kind",
+    "tag": "1η κατηγορία",
+    "type": "type",
+    "prompt": "Γράψε την κατάληξη.",
+    "front": "das schön___ Kind (το όμορφο παιδί)",
+    "answers": [
+     "-e",
+     "e",
+     "schöne"
+    ],
+    "explain": "das: μονόδρομος, -e."
+   },
+   {
+    "id": "h81-1-dem",
+    "tag": "1η κατηγορία",
+    "type": "type",
+    "prompt": "Γράψε την κατάληξη.",
+    "front": "dem gut___ Mann (στον καλό άντρα)",
+    "answers": [
+     "-en",
+     "en",
+     "guten"
+    ],
+    "explain": "dem: σακί, -en."
+   },
+   {
+    "id": "h81-1-des",
+    "tag": "1η κατηγορία",
+    "type": "type",
+    "prompt": "Γράψε την κατάληξη.",
+    "front": "des gut___ Kindes (του καλού παιδιού)",
+    "answers": [
+     "-en",
+     "en",
+     "guten"
+    ],
+    "explain": "des: σακί, -en."
+   },
+   {
+    "id": "h81-1-auto",
+    "tag": "1η κατηγορία",
+    "type": "type",
+    "prompt": "Γράψε την κατάληξη.",
+    "front": "mit diesem neu___ Auto (με αυτό το καινούργιο αυτοκίνητο)",
+    "answers": [
+     "-en",
+     "en",
+     "neuen"
+    ],
+    "explain": "Το diesem είναι σαν να λες dem: σακί, -en."
+   },
+   {
+    "id": "h81-1-freunde",
+    "tag": "1η κατηγορία",
+    "type": "type",
+    "prompt": "Γράψε την κατάληξη.",
+    "front": "alle gut___ Freunde (όλοι οι καλοί φίλοι)",
+    "answers": [
+     "-en",
+     "en",
+     "guten"
+    ],
+    "explain": "Το alle είναι σαν να λες το die του πληθυντικού: -en."
+   },
+   {
+    "id": "h81-krymmena",
+    "tag": "1η κατηγορία",
+    "type": "flip",
+    "front": "Ποια πέντε κρυμμένα άρθρα έχουν μέσα τους ένα dem;",
+    "back": "im, am, zum, beim, vom (in, an, zu, bei, von + dem). Άρα σακί: -en."
+   },
+   {
+    "id": "h81-1-im",
+    "tag": "1η κατηγορία",
+    "type": "type",
+    "prompt": "Γράψε την κατάληξη.",
+    "front": "im neu___ Haus (στο καινούργιο σπίτι)",
+    "answers": [
+     "-en",
+     "en",
+     "neuen"
+    ],
+    "explain": "im = in dem: σακί, -en."
+   },
+   {
+    "id": "h81-kein",
+    "tag": "2η κατηγορία",
+    "type": "flip",
+    "front": "Πριν από το επίθετο βλέπεις ein, kein ή mein, σκέτο, χωρίς κατάληξη. Ποια είναι η ερώτηση και ποια η κατάληξη;",
+    "back": "Διχάλα: αρσενικό ή ουδέτερο; Αρσενικό: -er. Ουδέτερο: -es. Το kein δεν δείχνει το γένος, οπότε το δείχνει το επίθετο."
+   },
+   {
+    "id": "h81-keine",
+    "tag": "2η κατηγορία",
+    "type": "flip",
+    "front": "Πριν από το επίθετο βλέπεις keine ή meine. Ποια είναι η ερώτηση και ποια η κατάληξη;",
+    "back": "Όπως το die. Διχάλα: ενικός ή πληθυντικός; Ενικός: -e. Πληθυντικός: -en."
+   },
+   {
+    "id": "h81-saki2",
+    "tag": "2η κατηγορία",
+    "type": "flip",
+    "front": "Πριν από το επίθετο βλέπεις keines, keinem, keinen ή keiner. Τι κάνεις;",
+    "back": "Σακί: κατευθείαν -en."
+   },
+   {
+    "id": "h81-2-mann",
+    "tag": "2η κατηγορία",
+    "type": "type",
+    "prompt": "Γράψε την κατάληξη.",
+    "front": "ein alt___ Mann (ένας ηλικιωμένος άντρας)",
+    "answers": [
+     "-er",
+     "er",
+     "alter"
+    ],
+    "explain": "ein + αρσενικό: -er."
+   },
+   {
+    "id": "h81-2-kind",
+    "tag": "2η κατηγορία",
+    "type": "type",
+    "prompt": "Γράψε την κατάληξη.",
+    "front": "mein schön___ Kind (το όμορφο παιδί μου)",
+    "answers": [
+     "-es",
+     "es",
+     "schönes"
+    ],
+    "explain": "mein + ουδέτερο: -es."
+   },
+   {
+    "id": "h81-2-nachricht",
+    "tag": "2η κατηγορία",
+    "type": "type",
+    "prompt": "Γράψε την κατάληξη.",
+    "front": "keine gut___ Nachricht (κανένα καλό νέο)",
+    "answers": [
+     "-e",
+     "e",
+     "gute"
+    ],
+    "explain": "keine, ενικός: -e."
+   },
+   {
+    "id": "h81-2-nachrichten",
+    "tag": "2η κατηγορία",
+    "type": "type",
+    "prompt": "Γράψε την κατάληξη.",
+    "front": "keine gut___ Nachrichten (καθόλου καλά νέα)",
+    "answers": [
+     "-en",
+     "en",
+     "guten"
+    ],
+    "explain": "keine, πληθυντικός: -en."
+   },
+   {
+    "id": "h81-2-tochter",
+    "tag": "2η κατηγορία",
+    "type": "type",
+    "prompt": "Γράψε την κατάληξη.",
+    "front": "mit seiner klein___ Tochter (με τη μικρή του κόρη)",
+    "answers": [
+     "-en",
+     "en",
+     "kleinen"
+    ],
+    "explain": "seiner: σακί, -en."
+   },
+   {
+    "id": "h81-2-schild",
+    "tag": "2η κατηγορία",
+    "type": "type",
+    "prompt": "Γράψε την κατάληξη.",
+    "front": "Er hängt ein groß___ Schild an seine Bürotür. (das Schild)",
+    "answers": [
+     "-es",
+     "es",
+     "großes"
+    ],
+    "explain": "ein + ουδέτερο: -es."
+   },
+   {
+    "id": "h81-2-zettel",
+    "tag": "2η κατηγορία",
+    "type": "type",
+    "prompt": "Γράψε την κατάληξη.",
+    "front": "An der Tür hängt ein klein___ Zettel. (der Zettel)",
+    "answers": [
+     "-er",
+     "er",
+     "kleiner"
+    ],
+    "explain": "ein + αρσενικό: -er."
+   },
+   {
+    "id": "h81-klevoun",
+    "tag": "3η κατηγορία",
+    "type": "flip",
+    "front": "Δεν υπάρχει τίποτα πριν από το επίθετο. Από πού παίρνει την κατάληξη;",
+    "back": "Κλέβει τις καταλήξεις του οριστικού άρθρου: der → guter, dem → gutem, den → guten. Κάνεις copy-paste."
+   },
+   {
+    "id": "h81-prosarmoges",
+    "tag": "3η κατηγορία",
+    "type": "flip",
+    "front": "Ποιες δύο μικρές προσαρμογές κάνουμε στο copy-paste, για να ακούγεται καλά;",
+    "back": "Από το die κρατάμε μόνο το -e (gute). Από το das κρατάμε το s και βάζουμε e: -es (gutes)."
+   },
+   {
+    "id": "h81-geniki",
+    "tag": "3η κατηγορία",
+    "type": "flip",
+    "front": "Ποιο είναι το μόνο σημείο που θέλει προσοχή στην 3η κατηγορία;",
+    "back": "Η Γενική αρσενικού και ουδετέρου: -en (guten Mannes, guten Kindes). Το ουσιαστικό δείχνει ήδη ότι είναι Γενική, οπότε το επίθετο παίρνει την πιο «τεμπέλικη» κατάληξη."
+   },
+   {
+    "id": "h81-3-brot",
+    "tag": "3η κατηγορία",
+    "type": "type",
+    "prompt": "Γράψε την κατάληξη.",
+    "front": "Frisch___ Brot schmeckt gut. (das Brot)",
+    "answers": [
+     "-es",
+     "es",
+     "frisches"
+    ],
+    "explain": "das → -es. Ονομαστική ουδετέρου."
+   },
+   {
+    "id": "h81-3-milch",
+    "tag": "3η κατηγορία",
+    "type": "type",
+    "prompt": "Γράψε την κατάληξη.",
+    "front": "Ich trinke gern kalt___ Milch. (die Milch)",
+    "answers": [
+     "-e",
+     "e",
+     "kalte"
+    ],
+    "explain": "die → -e. Αιτιατική θηλυκού."
+   },
+   {
+    "id": "h81-3-kaffee",
+    "tag": "3η κατηγορία",
+    "type": "type",
+    "prompt": "Γράψε την κατάληξη.",
+    "front": "kalt___ Kaffee (Ονομαστική, der Kaffee)",
+    "answers": [
+     "-er",
+     "er",
+     "kalter"
+    ],
+    "explain": "der → -er."
+   },
+   {
+    "id": "h81-3-brotdat",
+    "tag": "3η κατηγορία",
+    "type": "type",
+    "prompt": "Γράψε την κατάληξη.",
+    "front": "frisch___ Brot (Δοτική, das Brot)",
+    "answers": [
+     "-em",
+     "em",
+     "frischem"
+    ],
+    "explain": "dem → -em."
+   },
+   {
+    "id": "h81-3-wetter",
+    "tag": "3η κατηγορία",
+    "type": "type",
+    "prompt": "Γράψε την κατάληξη.",
+    "front": "Wegen schlecht___ Wetters bleiben wir zu Hause.",
+    "answers": [
+     "-en",
+     "en",
+     "schlechten"
+    ],
+    "explain": "Γενική ουδετέρου: -en. Το Wetters δείχνει ήδη τη Γενική."
+   },
+   {
+    "id": "h81-3-viele",
+    "tag": "3η κατηγορία",
+    "type": "type",
+    "prompt": "Γράψε την κατάληξη.",
+    "front": "viele gut___ Freunde",
+    "answers": [
+     "-e",
+     "e",
+     "gute"
+    ],
+    "explain": "viele: 3η κατηγορία. die → -e."
+   },
+   {
+    "id": "h81-3-drei",
+    "tag": "3η κατηγορία",
+    "type": "type",
+    "prompt": "Γράψε την κατάληξη.",
+    "front": "drei alt___ Männer",
+    "answers": [
+     "-e",
+     "e",
+     "alte"
+    ],
+    "explain": "Αριθμός: 3η κατηγορία. die → -e."
+   },
+   {
+    "id": "h81-r-sohn",
+    "tag": "Η ρόδα",
+    "type": "type",
+    "prompt": "Γράψε την κατάληξη.",
+    "front": "Er hilft seinem klein___ Sohn bei den Hausaufgaben.",
+    "answers": [
+     "-en",
+     "en",
+     "kleinen"
+    ],
+    "explain": "seinem: σακί, -en."
+   },
+   {
+    "id": "h81-r-krank",
+    "tag": "Η ρόδα",
+    "type": "type",
+    "prompt": "Γράψε την κατάληξη.",
+    "front": "Wegen des krank___ Kindes bleibe ich zu Hause.",
+    "answers": [
+     "-en",
+     "en",
+     "kranken"
+    ],
+    "explain": "des: σακί, -en."
+   },
+   {
+    "id": "h81-r-jacke",
+    "tag": "Η ρόδα",
+    "type": "type",
+    "prompt": "Γράψε την κατάληξη.",
+    "front": "Die braun___ Jacke ist in der Reinigung.",
+    "answers": [
+     "-e",
+     "e",
+     "braune"
+    ],
+    "explain": "die, ενικός: -e."
+   },
+   {
+    "id": "h81-r-augen",
+    "tag": "Η ρόδα",
+    "type": "type",
+    "prompt": "Γράψε την κατάληξη.",
+    "front": "Mein Mann hat blau___ Augen.",
+    "answers": [
+     "-e",
+     "e",
+     "blaue"
+    ],
+    "explain": "Τίποτα πριν από το επίθετο: 3η κατηγορία, πληθυντικός, die → -e."
+   },
+   {
+    "id": "h81-r-fahrraeder",
+    "tag": "Η ρόδα",
+    "type": "type",
+    "prompt": "Γράψε την κατάληξη.",
+    "front": "Alle günstig___ Fahrräder waren ausverkauft.",
+    "answers": [
+     "-en",
+     "en",
+     "günstigen"
+    ],
+    "explain": "alle = σαν το die του πληθυντικού: -en."
+   },
+   {
+    "id": "h81-r-morgen",
+    "tag": "Η ρόδα",
+    "type": "type",
+    "prompt": "Γράψε την κατάληξη.",
+    "front": "Wir müssen am früh___ Morgen abreisen.",
+    "answers": [
+     "-en",
+     "en",
+     "frühen"
+    ],
+    "explain": "am = an dem: σακί, -en."
+   },
+   {
+    "id": "h81-r-termin",
+    "tag": "Η ρόδα",
+    "type": "type",
+    "prompt": "Γράψε την κατάληξη.",
+    "front": "Ich habe einen wichtig___ Termin beim Arzt.",
+    "answers": [
+     "-en",
+     "en",
+     "wichtigen"
+    ],
+    "explain": "einen: σακί, -en."
+   },
+   {
+    "id": "h81-r-fahrrad",
+    "tag": "Η ρόδα",
+    "type": "type",
+    "prompt": "Γράψε την κατάληξη.",
+    "front": "Meine Großmutter hat ein neu___ Fahrrad.",
+    "answers": [
+     "-es",
+     "es",
+     "neues"
+    ],
+    "explain": "ein + ουδέτερο: -es."
+   },
+   {
+    "id": "h81-prothesi",
+    "tag": "Να προσέξεις",
+    "type": "flip",
+    "front": "Μετά από πρόθεση βλέπεις der: mit der, bei der. Μπορεί να είναι Ονομαστική;",
+    "back": "Ποτέ. Η Ονομαστική είναι για το υποκείμενο, το κατηγορούμενο και την προσφώνηση. Άρα -en: mit der guten Frau."
+   },
+   {
+    "id": "h81-athen",
+    "tag": "Να προσέξεις",
+    "type": "type",
+    "prompt": "Γράψε την κατάληξη.",
+    "front": "Wir fliegen über das historisch___ Athen.",
+    "answers": [
+     "-e",
+     "e",
+     "historische"
+    ],
+    "explain": "Τα περισσότερα τοπωνύμια δεν έχουν άρθρο (nach Athen). Με επιθετικό προσδιορισμό παίρνουν άρθρο, ουδέτερο. das: μονόδρομος, -e."
+   },
+   {
+    "id": "h81-lila",
+    "tag": "Να προσέξεις",
+    "type": "choice",
+    "prompt": "Διάλεξε.",
+    "front": "Er trägt gern ___ Krawatten.",
+    "options": [
+     "lila",
+     "lilae"
+    ],
+    "answer": "lila",
+    "explain": "Το lila και το rosa δεν κλίνονται."
+   }
+  ]
  }
 ];
 // @EXTRA_CARDS_END
