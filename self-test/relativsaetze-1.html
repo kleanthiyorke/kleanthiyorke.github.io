@@ -50,6 +50,11 @@ padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
 .result{margin:16px 0 0;padding:14px 16px;border-radius:12px;background:#fff;border:1px solid var(--acc-line);line-height:1.5}
 .result b{color:var(--acc)}
 .msg{color:var(--bad);font-weight:600}
+.why{margin:16px 0 0;padding:16px 20px;border-radius:12px;background:#fff;border:1px solid var(--acc-line);line-height:1.55}
+.why h3{margin:0 0 4px;color:var(--acc);font-size:1.1rem}
+.why p{margin:12px 0 0}
+.why .ph{display:block;font-family:Literata,Georgia,serif;color:var(--muted)}
+.full .why{border:0;border-top:1px solid var(--acc-line);border-radius:0;padding:16px 0 0}
 .full{scroll-margin-top:calc(min(32vh,293px) + 24px);margin:16px 0 0;padding:20px 22px;border-radius:12px;background:#fff;border:1px solid var(--acc-line)}
 .full h2{margin:0 0 4px;font-size:1.3rem;color:var(--acc)}
 .full .legend{color:var(--muted);font-size:.9rem;margin:0 0 12px}
@@ -108,10 +113,12 @@ Mein Freund, <span class="gap"><input id="g9" data-i="9" style="width:4ch" autoc
 Ich habe den Brief bekommen. Ich habe auf den Brief gewartet.
 Ich habe den Brief bekommen, <span class="gap"><input id="g11" data-i="11" style="width:4ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 12"><span class="sol" hidden></span></span> <span class="gap"><input id="g12" data-i="12" style="width:4ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 13"><span class="sol" hidden></span></span> ich gewartet habe.</div>
 <div class="result" id="result" hidden></div>
+<section class="why" id="why" hidden></section>
 <section class="full" id="full" hidden>
 <h2>Αναφορικές προτάσεις (1)</h2>
 <p class="legend">No-Brainer · <b style="color:var(--acc)">έντονα</b> = οι λέξεις των κενών<span id="legendWrong">, <s style="color:var(--bad)">διαγραμμένο</s> = αυτό που έγραψες</span></p>
 <div class="ftext" id="ftext"></div>
+<div class="why" id="whyFull" hidden></div>
 <div class="tools"><button class="btn" id="print" type="button">Αποθήκευσε ως PDF / Εκτύπωση</button> <button class="btn sec" id="copy" type="button">Αντιγραφή κειμένου</button> <span id="copied" class="legend" hidden>✓ Αντιγράφηκε</span></div>
 </section>
 </main>
@@ -122,11 +129,14 @@ Ich habe den Brief bekommen, <span class="gap"><input id="g11" data-i="11" style
 </div></div>
 <script>
 const ANSWERS = ["die", "der", "die", "der", "dessen", "dem", "den", "den", "den", "bei", "dem", "auf", "den"];
+const WHY = [];
 const THEMA = "Αναφορικές προτάσεις (1)";
 const SLUG = "relativsaetze-1";
 const YT = "";
 const REPORT_URL = "https://script.google.com/macros/s/AKfycbypljo9uS5tSb5cylwfcElE_FmeyFtRZ-v3X1JNzJeRaLfBrgPRwTRV0GtBYX4Ya7Ri/exec";
 const LS = "nbtest-" + SLUG;
+const ALT = {};
+const CAPS = [];
 const inputs = [...document.querySelectorAll(".gap input, .gap select")];
 const nameEl = document.getElementById("name");
 const t0 = Date.now();
@@ -180,7 +190,18 @@ nameEl.addEventListener("input", () => {
 });
 
 function esc(s) { return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function whyHtml(onlyWrong) {
+  if (!WHY.length) return "";
+  const rows = WHY.map((w, i) => !w || (onlyWrong && inputs[i].classList.contains("ok") && norm(inputs[i].value) === norm(ANSWERS[i])) ? "" :
+    '<p><span class="ph">' + (i + 1) + ". " + esc(w[0]) + "</span>" + esc(w[1]).replace(/^([^:]+):/, "<b>$1</b>:") + "</p>").join("");
+  return rows ? "<h3>Γιατί;</h3>" + rows : "";
+}
+function putWhy(id, onlyWrong) {
+  const box = document.getElementById(id), h = whyHtml(onlyWrong);
+  box.innerHTML = h; box.hidden = !h;
+}
 function showFull() {
+  putWhy("whyFull", false);
   const clone = document.getElementById("text").cloneNode(true);
   let anyWrong = false;
   clone.querySelectorAll(".gap").forEach(g => {
@@ -189,7 +210,7 @@ function showFull() {
     const wrongPart = (v && !el.classList.contains("ok")) ? "<s>" + esc(v) + "</s> " : "";
     if (wrongPart || !v) anyWrong = true;
     const span = document.createElement("span");
-    span.innerHTML = wrongPart + "<b>" + esc(a) + "</b>";
+    span.innerHTML = wrongPart + "<b>" + esc(el.classList.contains("ok") ? v : a) + "</b>";
     g.replaceWith(span);
   });
   const ft = document.getElementById("ftext");
@@ -222,15 +243,19 @@ document.getElementById("check").addEventListener("click", () => {
     const v = el.value, a = ANSWERS[i];
     el.classList.remove("ok", "no", "almost");
     if (!v.trim()) { empty++; el.classList.add("no"); wrong.push((i + 1) + ": (κενό) → " + a); return; }
-    if (norm(v) === norm(a)) { ok++; el.classList.add("ok"); return; }
+    const hit = [a, ...(ALT[i] || [])].find(x => norm(x) === norm(v));
+    // κεφαλαίο που έχει σημασία (ουσιαστικά, Sie/Ihnen), όχι στην αρχή πρότασης (16.12.)
+    if (hit && CAPS.includes(i) && /^\p{Lu}/u.test(hit) && /^\p{Ll}/u.test(v.trim())) { almost++; el.classList.add("almost"); wrong.push((i + 1) + ": " + v.trim() + " → " + hit + " (κεφαλαίο)"); return; }
+    if (hit) { ok++; el.classList.add("ok"); return; }
     if (deUml(v) === deUml(a) || bare(v) === bare(a)) { almost++; el.classList.add("almost"); wrong.push((i + 1) + ": " + v.trim() + " → " + a + " (Umlaut/ß)"); return; }
     el.classList.add("no"); wrong.push((i + 1) + ": " + v.trim() + " → " + a);
   });
   const total = inputs.length;
   const r = document.getElementById("result");
   r.hidden = false;
+  document.getElementById("why").hidden = true;
   r.innerHTML = "<b>" + ok + " από " + total + "</b> σωστά" +
-    (almost ? " · " + almost + " σχεδόν (πρόσεξε ä ö ü ß, πορτοκαλί)" : "") +
+    (almost ? " · " + almost + " σχεδόν (πορτοκαλί: πρόσεξε ä ö ü ß και τα κεφαλαία)" : "") +
     (empty ? " · " + empty + (empty === 1 ? " κενό" : " κενά") : "") +
     ".<br>Τα κόκκινα μπορείς να τα διορθώσεις και να ξαναπατήσεις «Έλεγχος». " +
     '<button class="btn sec" id="show" type="button" style="margin-top:8px">Δείξε μου τις σωστές λέξεις</button> ' +
@@ -238,7 +263,8 @@ document.getElementById("check").addEventListener("click", () => {
   document.getElementById("fullBtn").onclick = showFull;
   if (!document.getElementById("full").hidden) showFull();
   document.getElementById("show").onclick = () => {
-    inputs.forEach((el, i) => { if (!el.classList.contains("ok")) { const s = el.nextElementSibling; s.textContent = "→ " + ANSWERS[i]; s.hidden = false; } });
+    inputs.forEach((el, i) => { if (!el.classList.contains("ok")) { const s = el.nextElementSibling; s.textContent = "→ " + [ANSWERS[i], ...(ALT[i] || [])].join(" ή "); s.hidden = false; } });
+    putWhy("why", true);
   };
   r.scrollIntoView({ behavior: "smooth", block: "center" });
   if (REPORT_URL) {

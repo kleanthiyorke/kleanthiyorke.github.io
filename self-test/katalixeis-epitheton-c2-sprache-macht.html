@@ -32,6 +32,9 @@ border-radius:12px;padding:18px 20px;margin-top:6px;white-space:pre-line}
 .gap{white-space:nowrap}
 .gap input{font:inherit;font-family:Commissioner,Lato,sans-serif;font-size:1rem;padding:1px 4px;margin:0 2px;border:0;
 border-bottom:2px solid var(--acc);background:var(--acc-bg);border-radius:4px 4px 0 0;color:var(--ink);text-align:center;max-width:90vw}
+.gap select{font:inherit;font-size:1rem;padding:2px 4px;margin:2px;border:0;border-bottom:2px solid var(--acc);background:var(--acc-bg);border-radius:4px 4px 0 0;color:var(--ink);max-width:90vw;white-space:normal}
+.gap select.ok{background:var(--good-bg);border-bottom-color:var(--good);color:var(--good)}
+.gap select.no{background:var(--bad-bg);border-bottom-color:var(--bad);color:var(--bad)}
 .gap input:focus{outline:2px solid var(--acc);outline-offset:1px;background:#fff}
 .gap input.ok{background:var(--good-bg);border-bottom-color:var(--good);color:var(--good)}
 .gap input.no{background:var(--bad-bg);border-bottom-color:var(--bad);color:var(--bad)}
@@ -47,6 +50,11 @@ padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
 .result{margin:16px 0 0;padding:14px 16px;border-radius:12px;background:#fff;border:1px solid var(--acc-line);line-height:1.5}
 .result b{color:var(--acc)}
 .msg{color:var(--bad);font-weight:600}
+.why{margin:16px 0 0;padding:16px 20px;border-radius:12px;background:#fff;border:1px solid var(--acc-line);line-height:1.55}
+.why h3{margin:0 0 4px;color:var(--acc);font-size:1.1rem}
+.why p{margin:12px 0 0}
+.why .ph{display:block;font-family:Literata,Georgia,serif;color:var(--muted)}
+.full .why{border:0;border-top:1px solid var(--acc-line);border-radius:0;padding:16px 0 0}
 .full{scroll-margin-top:calc(min(32vh,293px) + 24px);margin:16px 0 0;padding:20px 22px;border-radius:12px;background:#fff;border:1px solid var(--acc-line)}
 .full h2{margin:0 0 4px;font-size:1.3rem;color:var(--acc)}
 .full .legend{color:var(--muted);font-size:.9rem;margin:0 0 12px}
@@ -78,10 +86,12 @@ Historisch betrachtet haben politisch<span class="gap"><input id="g7" data-i="7"
 Gleichzeitig eröffnen emanzipatorisch<span class="gap"><input id="g15" data-i="15" style="width:4ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 16"><span class="sol" hidden></span></span> Sprachpraktiken neu<span class="gap"><input id="g16" data-i="16" style="width:4ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 17"><span class="sol" hidden></span></span> Räume, in denen gesellschaftlich<span class="gap"><input id="g17" data-i="17" style="width:4ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 18"><span class="sol" hidden></span></span> Ungleichheiten hinterfragt und verfestigte Machtverhältnisse dekonstruiert werden können. In diesem Zusammenhang spricht man häufig von sprachlich<span class="gap"><input id="g18" data-i="18" style="width:4ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 19"><span class="sol" hidden></span></span> Sensibilisierung, die nicht nur eine ästhetisch<span class="gap"><input id="g19" data-i="19" style="width:4ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 20"><span class="sol" hidden></span></span> Dimension, sondern auch eine zutiefst ethisch-politisch<span class="gap"><input id="g20" data-i="20" style="width:4ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 21"><span class="sol" hidden></span></span> Verantwortung impliziert.
 In einer zunehmend globalisiert<span class="gap"><input id="g21" data-i="21" style="width:4ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 22"><span class="sol" hidden></span></span> Diskurslandschaft stellt sich daher die Frage, inwiefern eine bewusst<span class="gap"><input id="g22" data-i="22" style="width:4ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 23"><span class="sol" hidden></span></span> Reflexion über den Gebrauch von Sprache zur Förderung einer gerechter<span class="gap"><input id="g23" data-i="23" style="width:4ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 24"><span class="sol" hidden></span></span> Gesellschaftsordnung beitragen kann.</div>
 <div class="result" id="result" hidden></div>
+<section class="why" id="why" hidden></section>
 <section class="full" id="full" hidden>
 <h2>Καταλήξεις επιθέτων · C2 · Sprache als Instrument der Macht</h2>
 <p class="legend">No-Brainer · <b style="color:var(--acc)">έντονα</b> = οι λέξεις των κενών<span id="legendWrong">, <s style="color:var(--bad)">διαγραμμένο</s> = αυτό που έγραψες</span></p>
 <div class="ftext" id="ftext"></div>
+<div class="why" id="whyFull" hidden></div>
 <div class="tools"><button class="btn" id="print" type="button">Αποθήκευσε ως PDF / Εκτύπωση</button> <button class="btn sec" id="copy" type="button">Αντιγραφή κειμένου</button> <span id="copied" class="legend" hidden>✓ Αντιγράφηκε</span></div>
 </section>
 </main>
@@ -92,12 +102,15 @@ In einer zunehmend globalisiert<span class="gap"><input id="g21" data-i="21" sty
 </div></div>
 <script>
 const ANSWERS = ["es", "es", "e", "er", "er", "en", "e", "e", "e", "en", "e", "en", "en", "es", "e", "e", "e", "e", "er", "e", "e", "en", "e", "en"];
+const WHY = [];
 const THEMA = "Καταλήξεις επιθέτων · C2 · Sprache als Instrument der Macht";
 const SLUG = "katalixeis-epitheton-c2-sprache-macht";
 const YT = "";
 const REPORT_URL = "https://script.google.com/macros/s/AKfycbypljo9uS5tSb5cylwfcElE_FmeyFtRZ-v3X1JNzJeRaLfBrgPRwTRV0GtBYX4Ya7Ri/exec";
 const LS = "nbtest-" + SLUG;
-const inputs = [...document.querySelectorAll(".gap input")];
+const ALT = {};
+const CAPS = [];
+const inputs = [...document.querySelectorAll(".gap input, .gap select")];
 const nameEl = document.getElementById("name");
 const t0 = Date.now();
 let lastFocus = inputs[0];
@@ -130,6 +143,8 @@ inputs.forEach((el, i) => {
   });
 });
 
+inputs.forEach(el => { if (el.tagName === "SELECT") el.addEventListener("change", () => el.dispatchEvent(new Event("input"))); });
+
 document.querySelectorAll(".uml button").forEach(b => {
   b.addEventListener("mousedown", e => e.preventDefault());
   b.addEventListener("click", () => {
@@ -148,16 +163,27 @@ nameEl.addEventListener("input", () => {
 });
 
 function esc(s) { return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function whyHtml(onlyWrong) {
+  if (!WHY.length) return "";
+  const rows = WHY.map((w, i) => !w || (onlyWrong && inputs[i].classList.contains("ok") && norm(inputs[i].value) === norm(ANSWERS[i])) ? "" :
+    '<p><span class="ph">' + (i + 1) + ". " + esc(w[0]) + "</span>" + esc(w[1]).replace(/^([^:]+):/, "<b>$1</b>:") + "</p>").join("");
+  return rows ? "<h3>Γιατί;</h3>" + rows : "";
+}
+function putWhy(id, onlyWrong) {
+  const box = document.getElementById(id), h = whyHtml(onlyWrong);
+  box.innerHTML = h; box.hidden = !h;
+}
 function showFull() {
+  putWhy("whyFull", false);
   const clone = document.getElementById("text").cloneNode(true);
   let anyWrong = false;
   clone.querySelectorAll(".gap").forEach(g => {
-    const el = inputs[Number(g.querySelector("input").dataset.i)], a = ANSWERS[Number(el.dataset.i)];
+    const el = inputs[Number(g.querySelector("input,select").dataset.i)], a = ANSWERS[Number(el.dataset.i)];
     const v = el.value.trim();
     const wrongPart = (v && !el.classList.contains("ok")) ? "<s>" + esc(v) + "</s> " : "";
     if (wrongPart || !v) anyWrong = true;
     const span = document.createElement("span");
-    span.innerHTML = wrongPart + "<b>" + esc(a) + "</b>";
+    span.innerHTML = wrongPart + "<b>" + esc(el.classList.contains("ok") ? v : a) + "</b>";
     g.replaceWith(span);
   });
   const ft = document.getElementById("ftext");
@@ -169,7 +195,7 @@ function showFull() {
 }
 function plainText() {
   const clone = document.getElementById("text").cloneNode(true);
-  clone.querySelectorAll(".gap").forEach(g => g.replaceWith(ANSWERS[Number(g.querySelector("input").dataset.i)]));
+  clone.querySelectorAll(".gap").forEach(g => g.replaceWith(ANSWERS[Number(g.querySelector("input,select").dataset.i)]));
   return THEMA + "\n\n" + clone.textContent.replace(/[ \t]+/g, " ").replace(/ *\n */g, "\n").trim();
 }
 document.getElementById("print").onclick = () => window.print();
@@ -190,15 +216,19 @@ document.getElementById("check").addEventListener("click", () => {
     const v = el.value, a = ANSWERS[i];
     el.classList.remove("ok", "no", "almost");
     if (!v.trim()) { empty++; el.classList.add("no"); wrong.push((i + 1) + ": (κενό) → " + a); return; }
-    if (norm(v) === norm(a)) { ok++; el.classList.add("ok"); return; }
+    const hit = [a, ...(ALT[i] || [])].find(x => norm(x) === norm(v));
+    // κεφαλαίο που έχει σημασία (ουσιαστικά, Sie/Ihnen), όχι στην αρχή πρότασης (16.12.)
+    if (hit && CAPS.includes(i) && /^\p{Lu}/u.test(hit) && /^\p{Ll}/u.test(v.trim())) { almost++; el.classList.add("almost"); wrong.push((i + 1) + ": " + v.trim() + " → " + hit + " (κεφαλαίο)"); return; }
+    if (hit) { ok++; el.classList.add("ok"); return; }
     if (deUml(v) === deUml(a) || bare(v) === bare(a)) { almost++; el.classList.add("almost"); wrong.push((i + 1) + ": " + v.trim() + " → " + a + " (Umlaut/ß)"); return; }
     el.classList.add("no"); wrong.push((i + 1) + ": " + v.trim() + " → " + a);
   });
   const total = inputs.length;
   const r = document.getElementById("result");
   r.hidden = false;
+  document.getElementById("why").hidden = true;
   r.innerHTML = "<b>" + ok + " από " + total + "</b> σωστά" +
-    (almost ? " · " + almost + " σχεδόν (πρόσεξε ä ö ü ß, πορτοκαλί)" : "") +
+    (almost ? " · " + almost + " σχεδόν (πορτοκαλί: πρόσεξε ä ö ü ß και τα κεφαλαία)" : "") +
     (empty ? " · " + empty + (empty === 1 ? " κενό" : " κενά") : "") +
     ".<br>Τα κόκκινα μπορείς να τα διορθώσεις και να ξαναπατήσεις «Έλεγχος». " +
     '<button class="btn sec" id="show" type="button" style="margin-top:8px">Δείξε μου τις σωστές λέξεις</button> ' +
@@ -206,7 +236,8 @@ document.getElementById("check").addEventListener("click", () => {
   document.getElementById("fullBtn").onclick = showFull;
   if (!document.getElementById("full").hidden) showFull();
   document.getElementById("show").onclick = () => {
-    inputs.forEach((el, i) => { if (!el.classList.contains("ok")) { const s = el.nextElementSibling; s.textContent = "→ " + ANSWERS[i]; s.hidden = false; } });
+    inputs.forEach((el, i) => { if (!el.classList.contains("ok")) { const s = el.nextElementSibling; s.textContent = "→ " + [ANSWERS[i], ...(ALT[i] || [])].join(" ή "); s.hidden = false; } });
+    putWhy("why", true);
   };
   r.scrollIntoView({ behavior: "smooth", block: "center" });
   if (REPORT_URL) {

@@ -50,6 +50,11 @@ padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
 .result{margin:16px 0 0;padding:14px 16px;border-radius:12px;background:#fff;border:1px solid var(--acc-line);line-height:1.5}
 .result b{color:var(--acc)}
 .msg{color:var(--bad);font-weight:600}
+.why{margin:16px 0 0;padding:16px 20px;border-radius:12px;background:#fff;border:1px solid var(--acc-line);line-height:1.55}
+.why h3{margin:0 0 4px;color:var(--acc);font-size:1.1rem}
+.why p{margin:12px 0 0}
+.why .ph{display:block;font-family:Literata,Georgia,serif;color:var(--muted)}
+.full .why{border:0;border-top:1px solid var(--acc-line);border-radius:0;padding:16px 0 0}
 .full{scroll-margin-top:calc(min(32vh,293px) + 24px);margin:16px 0 0;padding:20px 22px;border-radius:12px;background:#fff;border:1px solid var(--acc-line)}
 .full h2{margin:0 0 4px;font-size:1.3rem;color:var(--acc)}
 .full .legend{color:var(--muted);font-size:.9rem;margin:0 0 12px}
@@ -72,7 +77,7 @@ padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
 <header>
 <div class="kicker">THEMEN · B1 · Lückentext</div>
 <h1>Thema 5 · Gesundheit</h1>
-<p class="how">Συμπλήρωσε τις λέξεις που λείπουν: μία λέξη σε κάθε κουτάκι. Με <b>Enter</b> ή <b>Tab</b> πας στο επόμενο κουτάκι. Στο τέλος πάτα <b>«Έλεγχος»</b>· μπορείς να διορθώσεις και να ξαναπατήσεις όσες φορές θέλεις.</p>
+<p class="how">Συμπλήρωσε τις λέξεις που λείπουν: μία λέξη σε κάθε κουτάκι. Σε μερικά ταιριάζουν και άλλες λέξεις, μετράνε σωστές. Με <b>Enter</b> ή <b>Tab</b> πας στο επόμενο κουτάκι. Στο τέλος πάτα <b>«Έλεγχος»</b>· μπορείς να διορθώσεις και να ξαναπατήσεις όσες φορές θέλεις.</p>
 <div class="name"><label for="name">Όνομα και επώνυμο:</label><input id="name" autocomplete="name" placeholder="π.χ. Μαρία Παπαδάκη"><span class="msg" id="nameMsg" hidden>Γράψε όνομα ΚΑΙ επώνυμο, για να ξέρω ποιος/ποια είσαι.</span></div>
 </header>
 <div class="text" id="text">Heute spricht man oft <span class="gap"><input id="g0" data-i="0" style="width:5ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 1"><span class="sol" hidden></span></span> die Gesundheit. Leben <span class="gap"><input id="g1" data-i="1" style="width:4ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 2"><span class="sol" hidden></span></span> gesund? Was sollte <span class="gap"><input id="g2" data-i="2" style="width:4ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 3"><span class="sol" hidden></span></span> für die Gesundheit tun? Man sollte <span class="gap"><input id="g3" data-i="3" style="width:4ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 4"><span class="sol" hidden></span></span> allem <span class="gap"><input id="g4" data-i="4" style="width:4ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 5"><span class="sol" hidden></span></span> eine gesunde Ernährung achten und Sport treiben.
@@ -89,12 +94,14 @@ Man sollte einmal pro Tag warm essen. Außerdem sollte man regelmäßig essen.
 Man sollte Gerichte bevorzugen, <span class="gap"><input id="g20" data-i="20" style="width:4ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 21"><span class="sol" hidden></span></span> nicht viel Fett enthalten.
 Man sollte oft frisches <span class="gap"><input id="g21" data-i="21" style="width:5ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 22"><span class="sol" hidden></span></span> und Gemüse essen. Man sollte nur wenig Süßigkeiten und Kuchen essen, weil zu <span class="gap"><input id="g22" data-i="22" style="width:5ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 23"><span class="sol" hidden></span></span> Zucker nicht gesund ist.
 Gekochtes Fleisch ist besser für die Gesundheit <span class="gap"><input id="g23" data-i="23" style="width:4ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 24"><span class="sol" hidden></span></span> gebratenes Fleisch. Fisch ist sehr gesund.
-Man sollte auch genug Wasser trinken, denn <span class="gap"><input id="g24" data-i="24" style="width:4ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 25"><span class="sol" hidden></span></span> Körper braucht 2 Liter Wasser pro Tag. Die richtige Ernährung ist sehr wichtig <span class="gap"><input id="g25" data-i="25" style="width:4ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 26"><span class="sol" hidden></span></span> unsere Gesundheit.</div>
+Man sollte auch genug Wasser trinken, denn <span class="gap"><input id="g24" data-i="24" style="width:6ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 25"><span class="sol" hidden></span></span> Körper braucht 2 Liter Wasser pro Tag. Die richtige Ernährung ist sehr wichtig <span class="gap"><input id="g25" data-i="25" style="width:4ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Lücke 26"><span class="sol" hidden></span></span> unsere Gesundheit.</div>
 <div class="result" id="result" hidden></div>
+<section class="why" id="why" hidden></section>
 <section class="full" id="full" hidden>
 <h2>Thema 5 · Gesundheit</h2>
 <p class="legend">THEMEN · <b style="color:var(--acc)">έντονα</b> = οι λέξεις των κενών<span id="legendWrong">, <s style="color:var(--bad)">διαγραμμένο</s> = αυτό που έγραψες</span></p>
 <div class="ftext" id="ftext"></div>
+<div class="why" id="whyFull" hidden></div>
 <div class="tools"><button class="btn" id="print" type="button">Αποθήκευσε ως PDF / Εκτύπωση</button> <button class="btn sec" id="copy" type="button">Αντιγραφή κειμένου</button> <span id="copied" class="legend" hidden>✓ Αντιγράφηκε</span></div>
 </section>
 </main>
@@ -105,11 +112,14 @@ Man sollte auch genug Wasser trinken, denn <span class="gap"><input id="g24" dat
 </div></div>
 <script>
 const ANSWERS = ["über", "wir", "man", "vor", "auf", "der", "machen", "den", "bis", "als", "Ernährung", "was", "die", "kein", "aus", "sie", "aber", "am", "den", "zum", "die", "Obst", "viel", "als", "der", "für"];
+const WHY = [];
 const THEMA = "Thema 5 · Gesundheit";
 const SLUG = "themen-05-gesundheit";
 const YT = "";
 const REPORT_URL = "https://script.google.com/macros/s/AKfycbypljo9uS5tSb5cylwfcElE_FmeyFtRZ-v3X1JNzJeRaLfBrgPRwTRV0GtBYX4Ya7Ri/exec";
 const LS = "nbtest-" + SLUG;
+const ALT = {"1": ["Sie"], "16": ["doch"], "24": ["unser"]};
+const CAPS = [1, 10, 21];
 const inputs = [...document.querySelectorAll(".gap input, .gap select")];
 const nameEl = document.getElementById("name");
 const t0 = Date.now();
@@ -163,7 +173,18 @@ nameEl.addEventListener("input", () => {
 });
 
 function esc(s) { return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function whyHtml(onlyWrong) {
+  if (!WHY.length) return "";
+  const rows = WHY.map((w, i) => !w || (onlyWrong && inputs[i].classList.contains("ok") && norm(inputs[i].value) === norm(ANSWERS[i])) ? "" :
+    '<p><span class="ph">' + (i + 1) + ". " + esc(w[0]) + "</span>" + esc(w[1]).replace(/^([^:]+):/, "<b>$1</b>:") + "</p>").join("");
+  return rows ? "<h3>Γιατί;</h3>" + rows : "";
+}
+function putWhy(id, onlyWrong) {
+  const box = document.getElementById(id), h = whyHtml(onlyWrong);
+  box.innerHTML = h; box.hidden = !h;
+}
 function showFull() {
+  putWhy("whyFull", false);
   const clone = document.getElementById("text").cloneNode(true);
   let anyWrong = false;
   clone.querySelectorAll(".gap").forEach(g => {
@@ -172,7 +193,7 @@ function showFull() {
     const wrongPart = (v && !el.classList.contains("ok")) ? "<s>" + esc(v) + "</s> " : "";
     if (wrongPart || !v) anyWrong = true;
     const span = document.createElement("span");
-    span.innerHTML = wrongPart + "<b>" + esc(a) + "</b>";
+    span.innerHTML = wrongPart + "<b>" + esc(el.classList.contains("ok") ? v : a) + "</b>";
     g.replaceWith(span);
   });
   const ft = document.getElementById("ftext");
@@ -205,15 +226,19 @@ document.getElementById("check").addEventListener("click", () => {
     const v = el.value, a = ANSWERS[i];
     el.classList.remove("ok", "no", "almost");
     if (!v.trim()) { empty++; el.classList.add("no"); wrong.push((i + 1) + ": (κενό) → " + a); return; }
-    if (norm(v) === norm(a)) { ok++; el.classList.add("ok"); return; }
+    const hit = [a, ...(ALT[i] || [])].find(x => norm(x) === norm(v));
+    // κεφαλαίο που έχει σημασία (ουσιαστικά, Sie/Ihnen), όχι στην αρχή πρότασης (16.12.)
+    if (hit && CAPS.includes(i) && /^\p{Lu}/u.test(hit) && /^\p{Ll}/u.test(v.trim())) { almost++; el.classList.add("almost"); wrong.push((i + 1) + ": " + v.trim() + " → " + hit + " (κεφαλαίο)"); return; }
+    if (hit) { ok++; el.classList.add("ok"); return; }
     if (deUml(v) === deUml(a) || bare(v) === bare(a)) { almost++; el.classList.add("almost"); wrong.push((i + 1) + ": " + v.trim() + " → " + a + " (Umlaut/ß)"); return; }
     el.classList.add("no"); wrong.push((i + 1) + ": " + v.trim() + " → " + a);
   });
   const total = inputs.length;
   const r = document.getElementById("result");
   r.hidden = false;
+  document.getElementById("why").hidden = true;
   r.innerHTML = "<b>" + ok + " από " + total + "</b> σωστά" +
-    (almost ? " · " + almost + " σχεδόν (πρόσεξε ä ö ü ß, πορτοκαλί)" : "") +
+    (almost ? " · " + almost + " σχεδόν (πορτοκαλί: πρόσεξε ä ö ü ß και τα κεφαλαία)" : "") +
     (empty ? " · " + empty + (empty === 1 ? " κενό" : " κενά") : "") +
     ".<br>Τα κόκκινα μπορείς να τα διορθώσεις και να ξαναπατήσεις «Έλεγχος». " +
     '<button class="btn sec" id="show" type="button" style="margin-top:8px">Δείξε μου τις σωστές λέξεις</button> ' +
@@ -221,7 +246,8 @@ document.getElementById("check").addEventListener("click", () => {
   document.getElementById("fullBtn").onclick = showFull;
   if (!document.getElementById("full").hidden) showFull();
   document.getElementById("show").onclick = () => {
-    inputs.forEach((el, i) => { if (!el.classList.contains("ok")) { const s = el.nextElementSibling; s.textContent = "→ " + ANSWERS[i]; s.hidden = false; } });
+    inputs.forEach((el, i) => { if (!el.classList.contains("ok")) { const s = el.nextElementSibling; s.textContent = "→ " + [ANSWERS[i], ...(ALT[i] || [])].join(" ή "); s.hidden = false; } });
+    putWhy("why", true);
   };
   r.scrollIntoView({ behavior: "smooth", block: "center" });
   if (REPORT_URL) {
