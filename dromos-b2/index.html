@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ο δρόμος σου ως το B2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;800&family=Sofia+Sans+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--cream:#F7F1E5;--paper:#FBF7EE;--sage:#BFD1CD;--sageD:#5E7F78;--terra:#D0764F;--rosa:#FAC0C3;--senf:#E0A63C;--ink:#33322D;--soft:#6b6a62;--brown:#9A5B34;--grey:#7C7F82;--blue:#3E5C76;--plum:#6B4E71}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.55 'Sofia Sans',system-ui,sans-serif;overflow-x:clip}
+.disp{font-family:'Sofia Sans Condensed',sans-serif;font-weight:900;letter-spacing:.01em;line-height:1.02;text-transform:uppercase}
+h1,h2,h3{margin:0;line-height:1.05}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.draft{background:var(--rosa);font-size:14px;padding:8px max(5vw,16px);text-align:center}
+button:focus-visible,.stop:focus-visible{outline:3px solid var(--brown);outline-offset:3px}
+
+/* header */
+header{position:relative}
+.weg{display:block;width:100%;height:46px;margin-bottom:6px}
+.weg text{font:600 14px 'Sofia Sans Condensed',sans-serif}
+.htop{display:flex;gap:20px;align-items:flex-start;justify-content:space-between}
+header h1{font-size:clamp(36px,6vw,64px);color:var(--terra)}
+.badge{flex:none;width:clamp(78px,10vw,104px);aspect-ratio:1;border-radius:50%;background:var(--terra);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(8deg);box-shadow:0 8px 18px -10px rgba(0,0,0,.4)}
+.badge b{font:900 clamp(28px,3.6vw,38px)/1 'Sofia Sans Condensed',sans-serif}
+.badge i{font-style:normal;font-size:12px}
+.lead{font-family:'Sofia Sans',sans-serif;font-size:18px;max-width:58ch;margin:14px 0 6px}
+.lead small{display:block;font-family:'Sofia Sans';font-size:15px;color:var(--soft);margin-top:4px}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:22px}
+.who button{font:inherit;text-align:start;cursor:pointer;background:var(--paper);color:var(--ink);border:2px solid var(--terra);border-radius:14px;padding:12px 16px;min-height:44px}
+.who button b{display:block;color:var(--terra);font-size:15px}
+.who button small{display:block;font-size:14px;color:var(--soft)}
+.who button[aria-pressed=true]{background:var(--terra);color:#fff}
+.who button[aria-pressed=true] b,.who button[aria-pressed=true] small{color:#fff}
+
+/* road */
+.roadband{background:var(--sage)}
+.route-intro{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between;margin-bottom:26px}
+.route-intro h2{font-size:clamp(24px,3.2vw,34px)}
+.route-intro p{margin:0;max-width:60ch;font-family:'Sofia Sans',sans-serif}
+.road{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px;padding-top:8px;--d:84px;--rw:34px}
+.road::before,.road::after{content:"";position:absolute;pointer-events:none}
+.road::before{left:calc(100%/var(--n)/2);right:calc(100%/var(--n)/2);top:calc(8px + var(--d)/2 - var(--rw)/2);height:var(--rw);border-radius:var(--rw);background:var(--cream);box-shadow:inset 0 0 0 2px #a9bfba}
+.road::after{left:calc(100%/var(--n)/2);right:calc(100%/var(--n)/2);top:calc(8px + var(--d)/2 - 1.5px);height:3px;background:repeating-linear-gradient(90deg,var(--brown) 0 12px,transparent 12px 22px)}
+.stop{position:relative;z-index:1;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.dot{width:var(--d);height:var(--d);border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;border:5px solid var(--sage);box-shadow:0 10px 18px -10px rgba(0,0,0,.45);transition:transform .2s}
+.dot svg{width:36px;height:36px}
+.stop:nth-child(even) .dot{transform:rotate(-6deg)}.stop:nth-child(odd) .dot{transform:rotate(6deg)}
+.stop:hover .dot,.stop[aria-expanded=true] .dot{transform:rotate(0) scale(1.07)}
+.stop[aria-expanded=true] .dot{box-shadow:0 0 0 4px var(--c),0 10px 18px -10px rgba(0,0,0,.45)}
+.stop b{font-family:'Sofia Sans Condensed',sans-serif;font-weight:600;font-size:19px;line-height:1.2}
+.stop span.meta{font-size:14px;color:#46514e;line-height:1.35}
+.stop .sh{display:none}
+@media(max-width:760px){.stop .sh{display:inline}}
+.stop span.open{display:inline-flex;align-items:center;gap:6px;margin-top:6px;background:var(--c);color:#fff;font-size:15px;font-weight:600;border-radius:999px;padding:8px 12px 8px 15px;white-space:nowrap;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 65%,#000);transition:transform .15s,box-shadow .15s}
+.stop span.open svg{width:18px;height:18px;stroke-width:2.4;transition:transform .2s}
+.stop:hover span.open{transform:translateY(-2px);box-shadow:0 6px 0 color-mix(in srgb,var(--c) 65%,#000)}
+.stop[aria-expanded=true] span.open{background:color-mix(in srgb,var(--c) 70%,#000);box-shadow:0 4px 0 color-mix(in srgb,var(--c) 50%,#000)}
+.stop[aria-expanded=true] span.open svg{transform:rotate(90deg)}
+.mile{cursor:default;--m:112px}
+.mile .dot{width:var(--m);height:var(--m);margin-top:calc((var(--d) - var(--m))/2);background:var(--sageD);color:#fff;border-width:6px;transform:rotate(-8deg)!important;box-shadow:0 0 0 4px var(--sageD),0 14px 24px -12px rgba(0,0,0,.5)}
+.mile .dot svg{width:52px;height:52px}
+.mile .txt{background:var(--paper);border:3px solid var(--sageD);border-radius:16px;padding:10px 16px;transform:rotate(-1deg);box-shadow:0 10px 18px -14px rgba(0,0,0,.5)}
+.mile b{color:var(--sageD);font-size:30px;line-height:1.1}
+.mile span.meta{font-size:16px;font-weight:600;color:var(--ink)}
+.mile .ready{display:flex;gap:6px;align-items:center;margin-top:8px;padding-top:8px;border-top:2px dashed var(--sageD);font-size:15px;font-weight:700;color:var(--terra);line-height:1.3}
+.mile .ready svg{flex:none;width:20px;height:20px}
+.mile .tag{font-size:13px;font-weight:600;color:#fff;background:var(--sageD);border-radius:6px;padding:2px 8px;align-self:flex-start}
+@media(min-width:761px){.mile .tag{align-self:center}.mile{grid-column:span 2}.road.hasmile::before,.road.hasmile::after{right:calc(100%/var(--n))}}
+@media(max-width:760px){.mile .dot{margin-top:0;margin-left:calc((var(--d) - var(--m))/2)}}
+.branch{position:relative;margin-top:44px;background:var(--cream);border:3px dashed var(--brown);border-radius:22px;padding:22px clamp(14px,2.5vw,28px) 26px}
+.branch::before{content:"";position:absolute;top:-47px;left:calc(var(--cx) - 4.5px);width:3px;height:44px;background:repeating-linear-gradient(180deg,var(--brown) 0 12px,transparent 12px 22px)}
+.bhead{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.bic{flex:none;width:44px;height:44px;border-radius:50%;background:var(--brown);color:#fff;display:grid;place-items:center;transform:rotate(-8deg)}
+.bic svg{width:24px;height:24px}
+.bnote{margin:-12px auto 18px;font-size:11.5px;font-weight:600;color:var(--brown);background:#fff;border:1px solid var(--brown);border-radius:999px;padding:2px 10px;display:block;width:fit-content;max-width:100%;text-align:center}
+@media(max-width:420px){.bnote{font-size:10.5px;padding:2px 8px}}
+.bhead h3{font-size:clamp(18px,2.4vw,24px);color:var(--brown)}
+.branch .dot{border-color:var(--cream)}
+@media(max-width:760px){.branch::before{left:calc(38px - 4.5px)}}
+.start{cursor:default}.start .dot{background:var(--paper);color:var(--grey)}
+.start b{font-family:'Sofia Sans',sans-serif;font-weight:400}
+.goal{cursor:default}.goal .dot{background:var(--rosa);color:var(--terra)}
+@media(max-width:760px){
+ .road{grid-template-columns:minmax(0,1fr);gap:26px;--d:76px}
+ .road::before{left:calc(var(--d)/2 - var(--rw)/2);right:auto;top:calc(8px + var(--d)/2);bottom:calc(var(--d)/2);width:var(--rw);height:auto}
+ .road::after{left:calc(var(--d)/2 - 1.5px);right:auto;top:calc(8px + var(--d)/2);bottom:calc(var(--d)/2);width:3px;height:auto;background:repeating-linear-gradient(180deg,var(--brown) 0 12px,transparent 12px 22px)}
+ .stop{flex-direction:row;text-align:start;align-items:center;gap:16px}
+ .stop .txt{display:flex;flex-direction:column;gap:2px}
+ .stop span.meta{font-size:12.5px}
+ .stop .lg{display:none}
+ .dot{flex:none}
+}
+@media(min-width:761px) and (max-width:1100px){.stop span.open{font-size:13.5px;padding:7px 9px 7px 12px;gap:3px}}
+@media(min-width:761px){.stop .txt{display:flex;flex-direction:column;align-items:center;gap:4px}}
+
+.stop.keystop b{font-size:clamp(28px,3.4vw,34px);line-height:1.05;color:var(--sageD)}
+.stop.keystop .ktag{font-size:13px;font-weight:700;letter-spacing:.04em;color:#fff;background:var(--sageD);border-radius:6px;padding:3px 9px;align-self:flex-start}
+.stop.keystop .dot{box-shadow:0 0 0 4px color-mix(in srgb,var(--sageD) 45%,#fff),0 10px 18px -10px rgba(0,0,0,.45)}
+.stop.keystop span.meta{font-size:15px;max-width:none;white-space:nowrap}
+@media(max-width:420px){.stop.keystop span.meta{font-size:13.5px}}
+@media(min-width:761px){.stop.keystop .ktag{align-self:center}}
+.dbanner{background:#BDD0CB;display:grid;place-items:center;padding:14px;border-bottom:2px dotted var(--c)}
+.dbanner img{display:block;width:100%;max-width:560px;height:auto;border-radius:8px}
+.stop.keystop .klogo{display:block;width:clamp(230px,30vw,380px);height:auto;border-radius:8px;box-shadow:0 0 0 2px var(--sageD)}
+.stop .lthumb{display:block;width:150px;height:auto;border-radius:8px;box-shadow:0 0 0 2px var(--terra);margin-bottom:4px}
+.branch.nolead{margin-top:0}.branch.nolead::before{display:none}
+/* detail */
+.detail{--cT:color-mix(in srgb,var(--c) 10%,#fff);--cT2:color-mix(in srgb,var(--c) 20%,#fff);--cD:color-mix(in srgb,var(--c) 70%,#000);background:color-mix(in srgb,var(--c) 4%,#fff);border:2px solid var(--c);border-radius:18px;margin-top:30px;overflow:hidden}
+.dhead{padding:clamp(18px,3vw,30px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end;border-bottom:2px dotted var(--c)}
+.dhead h3{font-size:clamp(24px,3.2vw,34px);color:var(--c)}
+.dhead p{margin:10px 0 0;max-width:60ch;font-family:'Sofia Sans',sans-serif}
+.price{display:inline-block;margin-top:16px;background:var(--c);color:#fff;border-radius:10px;padding:8px 14px;font-weight:600;font-size:18px}
+.price small{display:block;font-weight:400;font-size:13px;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px}
+.stat{border:2px solid var(--c);border-radius:14px;padding:12px 14px;background:var(--cT)}
+.stat:nth-child(2){transform:rotate(-1.5deg)}
+.stat strong{display:block;font:800 34px/1 'Sofia Sans Condensed',sans-serif;color:var(--c)}
+.stat span{font-size:14px;line-height:1.3;display:block;margin-top:4px}
+@media(max-width:760px){.dhead{grid-template-columns:minmax(0,1fr)}}
+.dbody{padding:clamp(18px,3vw,30px)}
+.lanes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px;margin-bottom:10px;font-size:14px}
+.lanes span{color:var(--soft)}.lanes span:last-child{color:var(--cD);text-align:end}
+.steps{list-style:none;margin:0;padding:0;position:relative}
+.steps::before{content:"";position:absolute;left:50%;top:6px;bottom:6px;border-left:3px dashed var(--c);transform:translateX(-1.5px);opacity:.55}
+.step{display:grid;grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);gap:14px;align-items:center;margin:0 0 14px;opacity:0;transform:translateY(10px);animation:in .45s ease forwards;animation-delay:calc(var(--i)*90ms)}
+.step .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--paper);color:var(--c);border:2px solid var(--c);position:relative;z-index:1}
+.step.me .ic{background:var(--c);border-color:var(--c);color:#fff}
+.step .ic svg{width:22px;height:22px}
+.box{border-radius:14px;padding:12px 16px}
+.step .box{background:var(--cT);border:2px solid var(--c)}
+.step.me .box{background:var(--c);border-color:var(--c);color:#fff}
+.box b{display:block;font-size:16px}
+.box p{margin:2px 0 0;font-size:15px}
+.step.you .box p{color:var(--soft)}
+.step.you .box{grid-column:1}.step.you .ic{grid-column:2}
+.step.me .ic{grid-column:2;grid-row:1}.step.me .box{grid-column:3;grid-row:1}
+.week{margin:4px 0 18px;position:relative;z-index:1;text-align:center}
+.week span{display:inline-block;background:var(--c);color:#fff;font-weight:600;font-size:14px;border-radius:8px;padding:6px 14px;transform:rotate(-2deg)}
+@media(max-width:640px){
+ .lanes{display:none}
+ .steps::before{left:23px}
+ .step{grid-template-columns:46px minmax(0,1fr)}
+ .step.you .ic,.step.me .ic{grid-column:1;grid-row:1}
+ .step.you .box,.step.me .box{grid-column:2;grid-row:1}
+ .week{text-align:start}
+}
+@keyframes in{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.step{animation:none;opacity:1;transform:none}.dot{transition:none}}
+.tlead{margin:0 0 14px;font-family:'Sofia Sans Condensed',sans-serif;font-weight:600;font-size:18px;color:var(--c)}
+.topics{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.topics li{display:flex;gap:12px;align-items:flex-start;background:var(--cT);border:2px solid var(--c);border-radius:14px;padding:12px 14px;opacity:0;transform:translateY(10px);animation:in .45s ease forwards;animation-delay:calc(var(--i)*80ms)}
+.topics li:nth-child(3n+2){transform:rotate(-.6deg)}
+.topics .ic{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff}
+.topics .ic svg{width:20px;height:20px}
+.topics b{display:block;font-size:16px;line-height:1.35}
+.topics i{display:block;margin-top:3px;font-style:normal;color:var(--cD);font-family:'Sofia Sans',sans-serif;font-size:15px}
+.speak{margin-top:18px;display:flex;gap:16px;align-items:center;background:var(--c);color:#fff;border-radius:18px;padding:18px 20px;transform:rotate(-.6deg);box-shadow:0 10px 20px -14px rgba(0,0,0,.5)}
+.speak .mic{flex:none;width:58px;height:58px;border-radius:50%;background:#fff;color:var(--c);display:grid;place-items:center}
+.speak .mic svg{width:30px;height:30px}
+.speak b{display:block;font-family:'Sofia Sans Condensed',sans-serif;font-size:21px;line-height:1.2}
+.speak p{margin:6px 0 0;font-size:16px}
+.speak.small{transform:none;background:var(--cT2);color:var(--ink);box-shadow:none}
+.speak.small .mic{width:46px;height:46px}.speak.small b{font-size:18px;color:var(--cD)}
+.est{margin:12px 0 0;font-size:14px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){.topics li{animation:none;opacity:1}}
+.note{margin-top:18px;background:var(--cT2);border-radius:14px;padding:14px 18px;font-size:15px}
+
+/* contact */
+.contact h2{font-size:clamp(28px,4vw,44px);color:var(--terra);max-width:20ch}
+.contact p.sub{max-width:60ch;margin:12px 0 28px;font-family:'Sofia Sans',sans-serif;font-size:17px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.fig{background:var(--paper);border:2px solid var(--terra);border-radius:16px;padding:18px}
+.fig:nth-child(odd){transform:rotate(-1deg)}.fig:nth-child(even){transform:rotate(1deg)}
+.fig strong{font:800 clamp(36px,4.6vw,50px)/1 'Sofia Sans Condensed',sans-serif;color:var(--terra);display:block}
+.fig span{display:block;margin-top:12px;font-size:clamp(18px,1.7vw,21px);line-height:1.4}
+.fig.full{background:var(--terra);color:#fff}.fig.full strong{color:#fff}
+/* coach */
+.coach .kick{margin:0 0 6px;font:800 15px 'Sofia Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--plum)}
+.coach h2{font-size:clamp(28px,4vw,44px);color:var(--plum);max-width:22ch}
+.coach p.sub{max-width:62ch;margin:12px 0 26px;font-size:17px}
+.coach p.close{max-width:62ch;margin:6px 0 0;font-size:17px;font-weight:600}
+.sign{margin-top:30px;background:var(--plum);color:#fff;border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:center;transform:rotate(-.4deg)}
+.sign h3{margin:0;font-size:clamp(22px,2.6vw,28px)}
+.sign p{margin:8px 0 0;max-width:58ch;font-size:16px}
+.signbtn{display:inline-block;background:var(--senf);color:var(--ink);text-decoration:none;font:800 18px 'Sofia Sans',sans-serif;padding:14px 22px;border-radius:999px;box-shadow:0 5px 0 #9A6F1F;text-align:center}
+.signbtn:hover{transform:translateY(-1px)}
+@media(max-width:640px){.sign{grid-template-columns:minmax(0,1fr)}}
+.gift .wrap{background:var(--rosa);border-radius:20px;padding:clamp(20px,3vw,34px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.gift .tree{width:clamp(110px,14vw,150px);height:auto;transform:rotate(-4deg);filter:drop-shadow(0 10px 10px rgba(0,0,0,.18))}
+.gift h2{font-size:clamp(22px,3vw,30px);color:var(--terra)}
+.gift p{margin:8px 0 0;max-width:62ch;font-family:'Sofia Sans',sans-serif}
+@media(max-width:560px){.gift .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{padding:22px max(5vw,16px) 34px;font-size:14px;color:var(--soft);text-align:center}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <svg class="weg" viewBox="0 0 1000 46" preserveAspectRatio="none" aria-hidden="true"><circle cx="9" cy="23" r="7" fill="#7C7F82"/><path d="M60 23 C 140 5, 220 41, 300 23 S 460 5, 540 23 S 700 41, 780 23 S 900 8, 960 23" fill="none" stroke="#9A5B34" stroke-width="3" stroke-dasharray="10 9" stroke-linecap="round"/><path d="M958 15 l14 8 l-14 8" fill="none" stroke="#9A5B34" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="htop">
+   <div><h1 class="disp">Ο δρόμος σου ως το B2</h1>
+   <p class="lead">Κάθε μαθητής ξεκινά από άλλο σημείο. Διάλεξε το δικό σου και δες τους σταθμούς της διαδρομής.<small>Πάτα πάνω σε κάθε σταθμό για να δεις τι κρύβει, βήμα βήμα.</small></p></div>
+   <div class="badge" aria-hidden="true"><b>B2</b><i>Ziel</i></div>
+  </div>
+  <div class="who" id="who" role="group" aria-label="Από πού ξεκινάς"></div>
+ </div>
+</header>
+
+<section class="band roadband" aria-live="polite">
+ <div class="wrap">
+  <div class="route-intro"><h2 id="rtitle" class="disp"></h2><p id="rtext"></p></div>
+  <div id="road"></div>
+ </div>
+</section>
+
+<section class="band contact">
+ <div class="wrap">
+  <h2 class="disp">Δεν είμαστε Live, αλλά είμαι πάντα δίπλα σου</h2>
+  <p class="sub">Ακόμα και ανάμεσα στα μαθήματα, κάθε τι που μου στέλνεις το βλέπω και το διορθώνω.</p>
+  <div class="figs">
+   <div class="fig full"><strong>20+</strong><span>προσωπικές διορθώσεις στις 5 εβδομάδες των Lückentexte και Fehlerkorrekturen</span></div>
+   <div class="fig"><strong>1 μέρα</strong><span>η διόρθωση έρχεται την ίδια μέρα ή την επόμενη, και τα Σαββατοκύριακα</span></div>
+   <div class="fig"><strong>Εγώ</strong><span>βλέπω και διορθώνω κάθε άσκηση</span></div>
+   <div class="fig"><strong>1 φάκελος</strong><span>στο Google Drive μόνο για σένα: ανεβάζεις εκεί, παίρνεις πίσω διορθωμένο στο ίδιο σημείο</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band coach">
+ <div class="wrap">
+  <p class="kick">Το 2027 στήνεται τώρα</p>
+  <h2 class="disp">Εσύ φέρνεις τη διάθεση. Εγώ θα σε κατευθύνω.</h2>
+  <p class="sub">Οι περισσότερες αποφάσεις της 1ης Ιανουαρίου σβήνουν μέσα σε λίγες εβδομάδες. Η έρευνα δείχνει ότι μια συνήθεια θέλει κατά μέσο όρο περίπου δύο μήνες για να γίνει αυτόματη, και ότι μια χαμένη μέρα δεν τη χαλάει. Γι’ αυτό το στήσιμο γίνεται τώρα, για να μη σβήσει τον Φεβρουάριο.</p>
+  <p class="close">Στέκομαι δίπλα σου και σου δείχνω ποιο είναι το σωστό επόμενο βήμα.</p>
+  <div class="sign">
+   <div><h3 class="disp">Πού θέλεις να είσαι στο τέλος του 2027;</h3>
+   <p>Γράψε μου σε δυο γραμμές πού βρίσκεσαι και τι θέλεις να καταφέρεις το 2027. Σου απαντώ εγώ, με το σωστό επόμενο βήμα για σένα.</p></div>
+   <a class="signbtn" href="https://kleanthi-liodaki.kit.com/6719446695" target="_blank" rel="noopener">Θέλω να φτιάξουμε μαζί το πλάνο μου</a>
+  </div>
+ </div>
+</section>
+
+<section class="band gift">
+ <div class="wrap">
+  <svg class="tree" viewBox="0 0 120 150" aria-hidden="true">
+   <path d="M60 14 L100 66 H82 L108 104 H86 L114 132 H6 L34 104 H12 L38 66 H20 Z" fill="#2F7D4B"/>
+   <path d="M60 14 L100 66 H82 L108 104 H86 L114 132 H60 Z" fill="#256A3E"/>
+   <rect x="52" y="132" width="16" height="14" rx="2" fill="#9A5B34"/>
+   <path d="M60 2 l3.5 7.5 8 1-6 5.5 1.6 8-7.1-4-7.1 4 1.6-8-6-5.5 8-1z" fill="#E0A63C"/>
+   <path d="M38 72 Q62 84 88 70M30 110 Q62 122 96 106" fill="none" stroke="#F7F1E5" stroke-width="2.5" stroke-dasharray="3 4" stroke-linecap="round"/>
+   <g stroke="#fff" stroke-width="1.5"><circle cx="48" cy="56" r="5.5" fill="#D93A3A"/><circle cx="72" cy="48" r="4.5" fill="#E0A63C"/><circle cx="62" cy="88" r="6" fill="#D0764F"/><circle cx="36" cy="94" r="5" fill="#E0A63C"/><circle cx="86" cy="90" r="5.5" fill="#D93A3A"/><circle cx="24" cy="124" r="5.5" fill="#D93A3A"/><circle cx="52" cy="122" r="5" fill="#FAC0C3"/><circle cx="80" cy="124" r="6" fill="#E0A63C"/><circle cx="100" cy="124" r="4.5" fill="#D0764F"/></g>
+  </svg>
+  <div>
+   <h2 class="disp">Ξεκινάς πριν από τα Χριστούγεννα; Παίρνεις το πλάνο γιορτών</h2>
+   <p>Ένα προσωπικό πλάνο για τις γιορτές: τι διαβάζεις και πότε, για να μπεις στον Ιανουάριο με ένα σαφές σχέδιο.</p>
+  </div>
+ </div>
+</section>
+
+<footer>german4greeks · Κλεάνθη Λιοδάκη</footer>
+
+<script>
+{
+const I={
+ duo:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.6c3 .2 5.5 1.9 5.5 5"/>',
+ key:'<circle cx="7.5" cy="12" r="4"/><path d="M11.5 12H21M18 12v3.2M21 12v2.4"/>',
+ text:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h2.5M13.5 12H16M8 16h8"/><path d="M10.5 11v2.2h3V11" />',
+ book:'<path d="M3.5 5.5c3-1.2 6-1 8.5 1 2.5-2 5.5-2.2 8.5-1v13.5c-3-1.2-6-1-8.5 1-2.5-2-5.5-2.2-8.5-1z"/><path d="M12 6.5v13.5"/>',
+ flag:'<path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/>',
+ pen:'<path d="M4 20l4.2-1L19 8.2 15.8 5 5 15.8z"/><path d="M13.8 7l3.2 3.2"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
+ bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
+ check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7L16 9.6"/>',
+ folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ play:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.2v5.6l4.6-2.8z"/>',
+ cards:'<rect x="6" y="3" width="13" height="16" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h10"/>',
+ map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+ ear:'<path d="M7 9a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-5.5 1.6"/><path d="M10 9.5a2 2 0 0 1 4 0"/>',
+ talk:'<path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-3.5-3H12"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ split:'<path d="M6 3v6c0 3 2 4.5 6 6.5M6 9c0 3-2 4.5 0 12"/><path d="M12 15.5c3 1.5 6 2 6 5.5"/><path d="M15.5 18.5L18 21l2.5-2.5"/>',
+ chev:'<path d="M9 6l6 6-6 6"/>',
+ pin:'<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'
+};
+const svg=(k)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
+
+const ST={
+ one:{name:'1:1 μαθήματα',icon:'duo',c:'var(--plum)',
+  meta:'Live, μόνο εσύ κι εγώ',
+  lead:'Μαθήματα μόνο για σένα, στον δικό σου ρυθμό. Το No-Brainer είναι μέσα στο πακέτο, για να έχεις το σύστημα και ανάμεσα στα μαθήματα.',
+  price:'Πακέτο 20 ωρών: 1.100€',priceNote:'2 μαθητές: 1.400€ · 3 μαθητές: 1.500€',
+  stats:[['20','ώρες σε κάθε πακέτο'],['80','ώρες για όλη τη Γραμματική του B1']],
+  steps:[
+   ['me','map','Πλάνο για εσένα','Ξεκινάμε από εκεί που είσαι, όχι από το κεφάλαιο 1 ενός βιβλίου.'],
+   ['you','duo','Μάθημα Live','Μιλάς, ρωτάς, κολλάς, και το λύνουμε τη στιγμή που γίνεται.'],
+   ['me','folder','Φάκελος μόνο για σένα','Το υλικό κάθε μαθήματος μπαίνει στον φάκελό σου στο Google Drive.'],
+   ['you','pen','Ασκήσεις στο σπίτι','Δουλεύεις ανάμεσα στα μαθήματα, με το No-Brainer δίπλα σου.'],
+   ['me','check','Διόρθωση και επόμενο βήμα','Διορθώνω ό,τι μου στέλνεις και ξέρω πάντα πού φτάσαμε, για να συνεχίσουμε από εκεί.']
+  ]},
+ nb:{name:'No-Brainer',icon:'key',c:'var(--sageD)',img:'logo-nb.png',
+  meta:'Τα θεμέλια, με τον δικό σου ρυθμό',
+  lead:'Ξεκινάμε από τη ρίζα, και η ρίζα είναι τα Ελληνικά σου. Μαθαίνεις πώς κουμπώνει η γλώσσα, με γέφυρες από τα Ελληνικά, και όχι με στείρους κανόνες.',
+  price:'BASIS: 489€ εφάπαξ ή 3 × 170€',priceNote:'Ξεκινάς όποια μέρα θέλεις, πρόσβαση για πάντα',
+  stats:[['1.000+','λεπτά βιντεομαθημάτων'],['∞','πρόσβαση στο υλικό για πάντα']],
+  steps:[
+   ['you','play','Βλέπεις το μάθημα','Πάνω από 1.000 λεπτά βίντεο, όλα ανοιχτά από την πρώτη μέρα.'],
+   ['you','book','Διαβάζεις το Handout','Γραπτές σημειώσεις δίπλα σε κάθε μάθημα, με έξτρα ασκήσεις μέσα.'],
+   ['you','list','Λύνεις το Arbeitsheft','Ένα Arbeitsheft για κάθε κεφάλαιο, για να γίνει δικό σου αυτό που είδες.'],
+   ['you','cards','Κάρτες μάθησης','Εξάσκηση ακόμα κι αν έχεις μόνο πέντε λεπτά.'],
+   ['you','text','Συνόψεις μαθημάτων','Κάθε μάθημα συμπυκνωμένο σε λίγες σελίδες. Βοηθούν πολύ, αν σου είναι δύσκολο να συγκεντρωθείς ή να κρατήσεις πολλή ύλη.'],
+   ['you','check','Check-In','Ερωτηματολόγια για να βλέπουμε τι κάθισε και τι όχι.'],
+   ['me','pen','Συνεχής επαφή, διόρθωση και Feedback','Ό,τι μου στέλνεις το διορθώνω προσωπικά, στον φάκελό σου στο Google Drive. Βλέπω πού κολλάς και σου λέω τι να ξαναδείς.']
+  ]},
+ lt:{name:'Lückentexte & Fehlerkorrekturen',icon:'text',c:'var(--terra)',img:'b2-paket.jpg',
+  meta:'Πραγματικά κείμενα B2, στις ώρες σου',
+  lead:'Πρακτική εξάσκηση πάνω σε δύο κομμάτια των εξετάσεων B2: το Lückentext, για λεξιλόγιο, Γραμματική και Σύνταξη σε επίπεδο B2, και τη Fehlerkorrektur, που σε ετοιμάζει για το επίσημο γράμμα στο Schreiben του Goethe-Zertifikat B2. Χωρίς τμήμα, χωρίς σταθερή ώρα.',
+  price:'Paket 1 (κείμενα 1-5): 155€',priceNote:'Για όσους έχουν το No-Brainer · ως 31.12., από 1.1. 185€',
+  stats:[['10','Begleithefte, ένα για κάθε κείμενο'],['20+','προσωπικές διορθώσεις'],['1','τεστ στο τέλος']],
+  week:true,
+  steps:[
+   ['you','text','Λύνεις το Lückentext','Ένα κείμενο με κενά. Δεν το λύνεις με το «μου ακούγεται σωστό», μαθαίνεις τι να ψάξεις.'],
+   ['me','pen','Σου το διορθώνω','Την ίδια μέρα ή την επόμενη, και σου λέω γιατί, όχι μόνο τι.'],
+   ['you','book','Το Begleitheft','Εμβάθυνση με ασκήσεις λεξιλογίου, Γραμματικής και Σύνταξης πάνω στο ίδιο κείμενο. Εδραιώνονται οι δομές που στήσαμε στο B1.'],
+   ['you','mic','Μου λες την περίληψη','Μια σύντομη περίληψη στα Γερμανικά. Μια ηχογράφηση από το κινητό αρκεί.'],
+   ['me','check','Την ακούω και τη διορθώνω','Ακούω τι είπες και σου γράφω τι να κρατήσεις.'],
+   ['you','list','Λύνεις τη Fehlerkorrektur','Βρίσκεις τα λάθη σε ένα επίσημο γράμμα.'],
+   ['me','pen','Σου τη διορθώνω','Βλέπω ποια λάθη σού ξέφυγαν και γιατί.'],
+   ['you','bulb','Τη μαθαίνεις σχεδόν απέξω','Αριστερά τι λες στα Ελληνικά, δεξιά πώς το λένε τα Γερμανικά, και από κάτω η ίδια φράση κατά λέξη.'],
+   ['you','mail','Γράφεις το δικό σου E-Mail','Πάνω σε παρόμοιο θέμα, για να βγαίνουν οι φράσεις χωρίς σκέψη στην εξέταση.'],
+   ['me','check','Σου το διορθώνω','Το δικό σου κείμενο, γραμμή γραμμή.']
+  ],
+  after:'Στην 6η εβδομάδα: ένα βοήθημα επανάληψης και ένα τεστ Wortschatz και Grammatik. Και αν κάτι από τη Γραμματική δεν το θυμάσαι, σε στέλνω στο σημείο του No-Brainer όπου το έχουμε ήδη δει.'},
+ pb:{name:'Projekt B2',icon:'book',c:'var(--blue)',
+  meta:'Modelltests, σε ιδιαίτερο μάθημα ή σε τμήμα|Modelltests, 1:1 ή τμήμα',
+  lead:'Ολόκληρα Modelltests του Goethe B2. Lesen και Hören στο σπίτι με Begleithefte, και ο κοινός χρόνος πηγαίνει εκεί που δεν γίνεται χωρίς συνομιλητή: στο Sprechen και στο Schreiben.',
+  price:'Σε ιδιαίτερο μάθημα ή σε τμήμα',priceNote:'όπως σου ταιριάζει καλύτερα',
+  stats:[['5','Modelltests'],['2','εβδομάδες για κάθε Modelltest']],
+  steps:[
+   ['you','book','Lesen με Begleitheft','Λύνεις στο σπίτι, με χρόνο, και βλέπεις τις λύσεις και τις εξηγήσεις.'],
+   ['you','ear','Hören με Begleitheft','Ακούς στο σπίτι, όσες φορές χρειάζεσαι για να καταλάβεις τι έχασες.'],
+   ['me','bulb','Οι παγίδες, μαζί','Στο μάθημα κοιτάμε μόνο τα σημεία όπου σκόνταψες.'],
+   ['you','mail','Γράφεις το Schreiben','Στο σπίτι, με χρόνο εξέτασης.'],
+   ['me','pen','Κοινή διόρθωση','Πάνω στα κείμενά σου: τι ανεβάζει τον βαθμό, τι τον ρίχνει.'],
+   ['you','talk','Sprechen όπως στην εξέταση','Μαζί μου στο ιδιαίτερο, ή σε ζευγάρι στο τμήμα.'],
+   ['me','check','Feedback την ώρα που μιλάς','Ακούω και σου λέω τι να αλλάξεις στην επόμενη προσπάθεια.']
+  ]},
+ b1:{name:'80 ώρες',icon:'check',mile:true,meta:'Έχεις δει όλη τη Γραμματική του B1',ready:'Έχεις όλα τα εφόδια για την προετοιμασία των εξετάσεων B2'},
+ nbdone:{name:'No-Brainer',icon:'check',mile:true,meta:''},
+ goal:{name:'Εξετάσεις B2',icon:'flag',goal:true,meta:'Goethe-Zertifikat B2'}
+};
+
+const PK={
+ p1:{name:'Ώρες 1-20',lead:'Τα θεμέλια: πώς ακούγεται η γλώσσα, πώς στήνεται μια απλή πρόταση και πώς δουλεύουν τα άρθρα.',
+  t:[['Αλφάβητο, αριθμοί, προφορά και τονισμός','das Alphabet · die Aussprache'],['Ενεστώτας, άρθρα και άρνηση','ich wohne · nicht, kein, doch'],['Τα ανώμαλα ρήματα στον ενεστώτα','du fährst · er liest'],['Αιτιατική και δοτική','den Mann · dem Mann'],['Οι προσωπικές αντωνυμίες','ich, mich, mir · er, ihn, ihm'],['Πού βρίσκεται; Πού πάει;','im Zimmer · ins Zimmer']]},
+ p2:{name:'Ώρες 21-40',hl:true,lead:'Η πρόταση παίρνει σχήμα: πού μπαίνει το ρήμα, πώς ρωτάς, πώς λες «πότε» και «σε ποιον».',
+  t:[['Πού μπαίνει το ρήμα στην πρόταση','Heute gehe ich ins Kino.'],['Η προστακτική','Komm! · Kommen Sie!'],['Κτητικές και τακτικά αριθμητικά','mein, dein · der erste'],['Πότε; Μέρες, ώρες, εποχές','am Montag · um acht Uhr'],['Προθέσεις με αιτιατική και με δοτική','für dich · mit dir'],['Γένος και πληθυντικός των ουσιαστικών','die Züge · die Bücher'],['Οι ερωτήσεις','Mit wem? · Womit?'],['Η γενική και το «μου αρέσει»','des Vaters · gefallen, mögen']]},
+ p3:{name:'Ώρες 41-60',cont:true,lead:'Το B1 αρχίζει να φαίνεται: επίθετα, ρήματα σε δύο κομμάτια, και οι χρόνοι για να λες ιστορίες.',
+  t:[['Οι καταλήξεις των επιθέτων, χωρίς πίνακες για αποστήθιση','ein netter Mann'],['Πρώτη γνωριμία με τα Modalverben','ich kann · ich muss'],['welcher και was für ein','Welches Kleid?'],['Τα χωριζόμενα ρήματα','Ich rufe dich an.'],['Τα αυτοπαθή ρήματα','ich wasche mich'],['Το «από» στα Γερμανικά','aus · von · seit · ab'],['Τα παραθετικά','größer als · am größten'],['Οι χρόνοι: Perfekt και Präteritum','ich bin gefahren · ich fuhr']]},
+ p4:{name:'Ώρες 61-80',cont:true,lead:'Οι μεγάλες δομές του B1 και τα πρώτα πραγματικά κείμενα. Στο τέλος έχεις δει όλη τη Γραμματική του B1.',
+  t:[['Αντωνυμίες στη θέση του ουσιαστικού','Ich habe einen. · Das bin ich.'],['Η Παθητική Φωνή','Das Auto wird repariert.'],['Όλα τα Modalverben','Du solltest … · Er soll …'],['Οι δευτερεύουσες προτάσεις','…, dass … · …, weil … · …, ob …'],['Οι αναφορικές προτάσεις','der Mann, den ich kenne'],['Κείμενα B1: λεξιλόγιο, περίληψη, κουβέντα','Lesen · Sprechen']]}
+};
+const FORK='Το No-Brainer ξεκλειδώνει: εμβάθυνση σε γερμανικά κείμενα και προετοιμασία για τις εξετάσεις B2';
+const R={
+ arxarios:{fork:'Μετά τις 80 ώρες: εμβάθυνση σε γερμανικά κείμενα και προετοιμασία για τις εξετάσεις B2',btn:'Ξεκινάω από το μηδέν',sub:'ή σχεδόν από το μηδέν',here:'ξεκινάς από το μηδέν ή σχεδόν από το μηδέν|από το μηδέν ή σχεδόν από το μηδέν',
+  title:'Από το μηδέν ως το B2',
+  text:'Πρώτα τα μαθήματα. Σε 80 ώρες 1:1 έχεις δει όλη τη Γραμματική του B1, και την επόμενη κιόλας ώρα μπαίνεις στην προετοιμασία για τις εξετάσεις B2.',
+  path:[['one','πακέτο 1 · Live 1:1','Ώρες 1-20','p1'],['one','πακέτο 2 · εδώ αρχίζεις να μιλάς','Ώρες 21-40','p2'],['one','πακέτο 3 · Live 1:1','Ώρες 41-60','p3'],['one','πακέτο 4 · Live 1:1','Ώρες 61-80','p4'],['b1'],'fork',['lt','μέσα στα 1:1 μαθήματα'],['pb'],['goal']],
+  over:{lt:{price:'Μέσα στα 1:1 μαθήματά σου',priceNote:'Όχι ξεχωριστή αγορά'}}},
+ palia:{bnote:'Ξεχωριστά μαθήματα, δεν είναι μέρος του <span style="white-space:nowrap">No-Brainer</span>',btn:'Έχω κάνει Γερμανικά',sub:'καλό B1, ή ένα παλιότερο B2',
+  title:'Από ό,τι έμαθες κάποτε ως το B2',
+  text:'Καταλαβαίνεις αρκετά, αλλά όταν πας να μιλήσεις μεταφράζεις από τα Ελληνικά και κολλάς. Πρώτα στήνουμε το σύστημα, μετά πάμε στα κείμενα των εξετάσεων.',
+  path:[['nb','ή 1:1 μαθήματα, με το No-Brainer μέσα'],'fork',['lt','ανοίγει μόλις έχεις το No-Brainer'],['pb'],['goal']],
+  over:{lt:{price:'Ανοίγει μετά το No-Brainer',priceNote:'Πρώτα το σύστημα, μετά τα κείμενα'}}},
+ nb:{bnote:'Ξεχωριστά μαθήματα, δεν είναι μέρος του <span style="white-space:nowrap">No-Brainer</span>',btn:'Είμαι ήδη No-Brainerού / No-Brainerάς',sub:'',
+  title:'Από το No-Brainer στις εξετάσεις',
+  fork:'Εμβάθυνση σε γερμανικά κείμενα και προετοιμασία για τις εξετάσεις B2',text:'Δύο σταθμοί, με τη σειρά: πρώτα τα κείμενα, μετά τα Modelltests.',
+  path:['fork',['lt','μέσα σε 1:1 μαθήματα ή με πρόσβαση στο Kurs|σε 1:1 μαθήματα ή μέσω του Kurs'],['pb','σε ιδιαίτερο μάθημα ή σε τμήμα|ιδιαίτερο μάθημα ή τμήμα'],['goal']],
+  over:{}}
+};
+
+const $=(id)=>document.getElementById(id);
+const NBW=(t)=>t.replace(/No-Brainer(?![^<]*<\/span>)/g,'<span style="white-space:nowrap">No-Brainer</span>');
+const LS=(t)=>{if(!t||!t.includes('|'))return t||'';const [a,b]=t.split('|');return `<span class="lg">${a}</span><span class="sh">${b}</span>`};
+const NBMODE=location.hash==='#nb'||location.hash==='#no-brainer';
+let cur=NBMODE?'nb':'arxarios',open='',openId='',openPk='';
+
+function drawWho(){
+ if(NBMODE){$('who').innerHTML='';return}
+ $('who').innerHTML=Object.entries(R).filter(([k])=>k!=='nb').map(([k,r])=>`<button type="button" id="who-${k}" data-k="${k}" aria-pressed="${k===cur}"><b>${r.btn}</b>${r.sub?`<small>${r.sub}</small>`:''}</button>`).join('');
+}
+function stop([id,note,name,pk],k){
+ const s=ST[id];
+ if(s.goal||s.mile)return `<div class="stop ${s.goal?'goal':'mile'}"><span class="dot">${svg(s.icon)}</span><span class="txt">${s.ready?'<span class="tag">Ο πρώτος μεγάλος σταθμός</span>':''}<b>${s.name}</b>${s.meta?`<span class="meta">${s.meta}</span>`:''}${s.ready?`<span class="ready">${svg('check')}${s.ready}</span>`:''}</span></div>`;
+ const on=open===k;
+ const isKey=id==='nb';
+ return `<button type="button" class="stop${isKey?' keystop':''}" id="stop-${k}" data-k="${k}" data-id="${id}" data-pk="${pk||''}" aria-expanded="${on}" style="--c:${s.c}"><span class="dot">${svg(s.icon)}</span><span class="txt">${isKey?'<span class="ktag">ΤΟ ΠΡΩΤΟ ΒΗΜΑ · ΤΟ ΚΛΕΙΔΙ</span>':''}${isKey?`<img class="klogo" src="logo-nb.png" alt="No-Brainer">`:id==='lt'?`<img class="lthumb" src="b2-paket.jpg" alt=""><b>${name||s.name}</b>`:`<b>${name||s.name}</b>`}<span class="meta">${LS(note||s.meta)}</span><span class="open">${on?'Κλείσε':'Δες τι κρύβει'}${svg('chev')}</span></span></button>`;
+}
+function seg(items,pre){const m=items.some(([it])=>ST[it[0]].mile);return `<div class="road${m?' hasmile':''}" style="--n:${items.length+(pre?1:0)+(m?1:0)}">${pre||''}${items.map(([it,k])=>stop(it,k)).join('')}</div>`}
+function drawRoad(){
+ const r=R[cur];
+ $('rtitle').innerHTML=NBW(r.title);$('rtext').textContent=r.text;
+ const f=r.path.indexOf('fork');
+ const items=r.path.map((it,i)=>[it,'s'+i]).filter(([it])=>it!=='fork');
+ const main=items.slice(0,f),br=items.slice(f);
+ const start='';//`<div class="stop start"><span class="dot">${svg('pin')}</span><span class="txt"><b>Εσύ, σήμερα</b>${(r.here||r.sub)?`<span class="meta">${LS(r.here||r.sub)}</span>`:''}</span></div>`;
+ const nm=main.length+(main.some(([it])=>ST[it[0]].mile)?1:0),mm=main.some(([it])=>ST[it[0]].mile);
+ const cx=mm?`calc(100% - (100% - ${nm-1}*14px)/${nm} - 7px)`:`calc(100% - (100% - ${nm-1}*14px)/${nm}/2)`;
+ const inBr=br.some(([,k])=>k===open),D='<div id="detail"></div>';
+ $('road').innerHTML=(main.length?seg(main):'')+(inBr?'':D)+`<div class="branch${main.length?'':' nolead'}" style="--cx:${cx}"><div class="bhead"><span class="bic">${svg('split')}</span><h3 class="disp">${NBW(r.fork||FORK)}</h3></div>${r.bnote?`<p class="bnote">${r.bnote}</p>`:''}${seg(br)}${inBr?D:''}</div>`;
+}
+function drawPk(){
+ const s=ST.one,P=PK[openPk];
+ $('detail').innerHTML=`<article class="detail" style="--c:${s.c}">
+  <div class="dhead"><div><h3 class="disp">${P.name}</h3><p>${P.lead}</p><div class="price">${s.price}<small>${s.priceNote}</small></div></div>
+  <div class="stats"><div class="stat"><strong>20</strong><span>ώρες Live, μόνο εσύ κι εγώ</span></div><div class="stat"><strong>${P.t.length}</strong><span>μεγάλα θέματα Γραμματικής</span></div></div></div>
+  <div class="dbody"><p class="tlead">Τι μαθαίνεις σε αυτές τις 20 ώρες</p>
+  <ul class="topics">${P.t.map(([g,d],i)=>`<li style="--i:${i}"><span class="ic">${svg('book')}</span><div><b>${g}</b><i>${d}</i></div></li>`).join('')}</ul>
+  ${P.hl?`<div class="speak"><span class="mic">${svg('mic')}</span><div><b>Από το κεφάλαιο 10 μιλάς</b><p>Διαβάζεις ένα κείμενο και μου λες την περίληψή του στα Γερμανικά. Μπαίνεις σε προφορική εξάσκηση από πολύ νωρίς, και γι’ αυτό καταλαβαίνεις από νωρίς και δύσκολες δομές.</p></div></div>`:''}
+  ${P.cont?`<div class="speak small"><span class="mic">${svg('mic')}</span><div><b>Συνεχίζεις να μιλάς</b><p>Σε κάθε κείμενο μου λες την περίληψή του στα Γερμανικά, όπως από το κεφάλαιο 10.</p></div></div>`:''}
+  <div class="note"><b>Σε κάθε θέμα:</b> λεξιλόγιο με παραδείγματα, που το λες και προφορικά, ένα κείμενο για ανάγνωση, και ασκήσεις που τις βλέπω και τις διορθώνω. Το No-Brainer είναι μέσα στο πακέτο, για να έχεις το σύστημα και ανάμεσα στα μαθήματα.</div>
+  <p class="est">Εκτίμηση από την πορεία μαθητών που ξεκίνησαν από το μηδέν. Ο ρυθμός είναι πάντα ο δικός σου.</p></div></article>`;
+}
+function drawDetail(){
+ if(!open){$('detail').innerHTML='';return}
+ if(openPk)return drawPk();
+ const s={...ST[openId],...(R[cur].over[openId]||{})};
+ let i=0;
+ const step=([who,ic,t,d])=>`<li class="step ${who}" style="--i:${i++}"><div class="box"><b>${t}</b><p>${d}</p></div><div class="ic">${svg(ic)}</div></li>`;
+ const steps=s.week
+  ? `<li class="week" style="--i:${i++}"><span>Κάθε εβδομάδα, για 5 εβδομάδες</span></li>`+s.steps.map(step).join('')
+  : s.steps.map(step).join('');
+ $('detail').innerHTML=`<article class="detail" style="--c:${s.c}">${s.img?`<div class="dbanner"><img src="${s.img}" alt="${s.name}"></div>`:''}
+  <div class="dhead"><div><h3 class="disp">${s.name}</h3><p>${s.lead}</p><div class="price">${s.price}<small>${s.priceNote}</small></div></div>
+  <div class="stats">${s.stats.map(([n,t])=>`<div class="stat"><strong>${n}</strong><span>${t}</span></div>`).join('')}</div></div>
+  <div class="dbody"><div class="lanes"><span>Τι κάνεις εσύ</span><span>Τι κάνω εγώ</span></div>
+  <ol class="steps">${steps}</ol>${s.after?`<div class="note"><b>Και στο τέλος:</b> ${s.after}</div>`:''}</div></article>`;
+}
+function all(){drawWho();drawRoad();drawDetail()}
+function fromHash(){const h=location.hash.slice(1);if(R[h]&&(h==='nb')===NBMODE){cur=h;open='';openId='';openPk=''}all()}
+
+$('who').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;open='';openId='';openPk='';history.replaceState(null,'','#'+cur);all()});
+$('road').addEventListener('click',e=>{const b=e.target.closest('button.stop');if(!b)return;if(open===b.dataset.k){open='';openId='';openPk=''}else{open=b.dataset.k;openId=b.dataset.id;openPk=b.dataset.pk}drawRoad();drawDetail();if(open)$('detail').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'})});
+addEventListener('hashchange',()=>{if((location.hash==='#nb')!==NBMODE)location.reload();else fromHash()});
+if(NBMODE){document.querySelector('header h1').innerHTML='Ο δρόμος σου μετά το <span style="white-space:nowrap">No-Brainer</span>';const L=document.querySelector('header .lead');L.innerHTML='Έχεις το κλειδί. Από εδώ και πέρα το βάζεις να δουλέψει πάνω σε πραγματικά κείμενα B2 και σε ολόκληρα Modelltests, με τα μάτια μου πάνω σε ό,τι γράφεις.<small>Πάτα πάνω σε κάθε σταθμό για να δεις τι κρύβει.</small>';document.title='Ο δρόμος σου μετά το No-Brainer'}
+fromHash();
+function caps(){document.querySelectorAll('.disp').forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode()){const v=t.nodeValue.normalize('NFD').replace(/\u0301/g,'').normalize('NFC').toLocaleUpperCase('el');if(v!==t.nodeValue)t.nodeValue=v}})}
+caps();new MutationObserver(caps).observe(document.body,{childList:true,subtree:true});
+}
+</script>
+</body>
+</html>
