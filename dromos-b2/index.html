@@ -109,6 +109,9 @@ header h1{font-size:clamp(36px,6vw,64px);color:var(--terra)}
 .stop.keystop .klogo{display:block;width:clamp(230px,30vw,380px);height:auto;border-radius:8px;box-shadow:0 0 0 2px var(--sageD)}
 .stop .lthumb{display:block;width:150px;height:auto;border-radius:8px;box-shadow:0 0 0 2px var(--terra);margin-bottom:4px}
 .branch.nolead{margin-top:0}.branch.nolead::before{display:none}
+#road{position:relative}
+.linkroad{position:absolute;left:0;top:0;pointer-events:none;z-index:2;overflow:visible}
+@media(min-width:761px){.branch.linked{background:color-mix(in srgb,var(--cream) 35%,transparent)}.branch.linked::before{display:none}}
 /* detail */
 .detail{--cT:color-mix(in srgb,var(--c) 10%,#fff);--cT2:color-mix(in srgb,var(--c) 20%,#fff);--cD:color-mix(in srgb,var(--c) 70%,#000);background:color-mix(in srgb,var(--c) 4%,#fff);border:2px solid var(--c);border-radius:18px;margin-top:30px;overflow:hidden}
 .dhead{padding:clamp(18px,3vw,30px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end;border-bottom:2px dotted var(--c)}
@@ -444,11 +447,30 @@ function drawDetail(){
   <div class="dbody"><div class="lanes"><span>Τι κάνεις εσύ</span><span>Τι κάνω εγώ</span></div>
   <ol class="steps">${steps}</ol>${s.after?`<div class="note"><b>Και στο τέλος:</b> ${s.after}</div>`:''}</div></article>`;
 }
-function all(){drawWho();drawRoad();drawDetail()}
+function linkRoad(){
+ const road=$('road');road.querySelectorAll('.linkroad').forEach(e=>e.remove());
+ const br=road.querySelector('.branch');if(!br)return;const bh=br.querySelector('.bhead');
+ const off=()=>{br.classList.remove('linked');bh.style.paddingLeft=''};
+ if(innerWidth<=760||br.classList.contains('nolead'))return off();
+ const mr=road.querySelector(':scope > .road');const det=road.querySelector(':scope > #detail');
+ if(!mr||(det&&det.innerHTML.trim()))return off();
+ const stops=mr.querySelectorAll(':scope > .stop'),last=stops[stops.length-1],first=br.querySelector('.road > .stop');
+ if(!last||!first)return off();
+ bh.style.paddingLeft=Math.max(0,first.querySelector('.dot').getBoundingClientRect().right-br.getBoundingClientRect().left-10)+'px';
+ const R0=road.getBoundingClientRect(),ld=last.querySelector('.dot').getBoundingClientRect(),lr=last.getBoundingClientRect(),fd=first.querySelector('.dot').getBoundingClientRect(),bb=br.getBoundingClientRect();
+ const x1=ld.left+ld.width/2-R0.left,y1=lr.bottom-R0.top+4,x2=fd.left+fd.width/2-R0.left,y2=fd.top-R0.top+6,ym=bb.top-R0.top-22,r=26;
+ const d=`M${x1} ${y1} V${ym-r} Q${x1} ${ym} ${x1-r} ${ym} H${x2+r} Q${x2} ${ym} ${x2} ${ym+r} V${y2}`;
+ const ns='http://www.w3.org/2000/svg',svgEl=document.createElementNS(ns,'svg');svgEl.setAttribute('class','linkroad');svgEl.setAttribute('width',road.offsetWidth);svgEl.setAttribute('height',road.offsetHeight);svgEl.setAttribute('aria-hidden','true');
+ svgEl.innerHTML=`<path d="${d}" fill="none" stroke="#a9bfba" stroke-width="34"/><path d="${d}" fill="none" stroke="#F7F1E5" stroke-width="30"/><path d="${d}" fill="none" stroke="#9A5B34" stroke-width="3" stroke-dasharray="12 10"/>`;
+ road.prepend(svgEl);br.classList.add('linked');
+}
+new ResizeObserver(()=>requestAnimationFrame(linkRoad)).observe(document.getElementById('road'));
+addEventListener('resize',()=>requestAnimationFrame(linkRoad));
+function all(){drawWho();drawRoad();drawDetail();requestAnimationFrame(linkRoad)}
 function fromHash(){const h=location.hash.slice(1);if(R[h]&&(h==='nb')===NBMODE){cur=h;open='';openId='';openPk=''}all()}
 
 $('who').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;open='';openId='';openPk='';history.replaceState(null,'','#'+cur);all()});
-$('road').addEventListener('click',e=>{const b=e.target.closest('button.stop');if(!b)return;if(open===b.dataset.k){open='';openId='';openPk=''}else{open=b.dataset.k;openId=b.dataset.id;openPk=b.dataset.pk}drawRoad();drawDetail();if(open)$('detail').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'})});
+$('road').addEventListener('click',e=>{const b=e.target.closest('button.stop');if(!b)return;if(open===b.dataset.k){open='';openId='';openPk=''}else{open=b.dataset.k;openId=b.dataset.id;openPk=b.dataset.pk}drawRoad();drawDetail();requestAnimationFrame(linkRoad);if(open)$('detail').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'})});
 addEventListener('hashchange',()=>{if((location.hash==='#nb')!==NBMODE)location.reload();else fromHash()});
 if(NBMODE){document.querySelector('header h1').innerHTML='Ο δρόμος σου μετά το <span style="white-space:nowrap">No-Brainer</span>';const L=document.querySelector('header .lead');L.innerHTML='Έχεις το κλειδί. Από εδώ και πέρα το βάζεις να δουλέψει πάνω σε πραγματικά κείμενα B2 και σε ολόκληρα Modelltests, με τα μάτια μου πάνω σε ό,τι γράφεις.<small>Πάτα πάνω σε κάθε σταθμό για να δεις τι κρύβει.</small>';document.title='Ο δρόμος σου μετά το No-Brainer'}
 fromHash();
