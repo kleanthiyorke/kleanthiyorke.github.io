@@ -15629,7 +15629,7 @@ const EXTRA = [
   ]
  },
  {
-  "id": "12.3",
+  "id": "12.5",
   "title": "weil, da, denn",
   "week": "Woche 12",
   "cards": [
@@ -18331,7 +18331,7 @@ const NEW_PER_DAY = 15;
 const LS_KEY = "nb-karten-woche01";
 const today = () => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); };
 
-const freshState = () => ({ v: 2, cards: {}, active: ["1.1"], newToday: { day: 0, n: 0 }, updated: 0 });
+const freshState = () => ({ v: 3, cards: {}, active: ["1.1"], newToday: { day: 0, n: 0 }, updated: 0 });
 let state = freshState();
 let dbRef = null;
 
@@ -18342,6 +18342,11 @@ function migrate(s) {
     const t = today();
     Object.values(s.cards).forEach(c => { if (c.box === 2) { c.box = 1; c.due = Math.min(c.due, t + 1); } });
     s.v = 2;
+  }
+  // v3 (26.12.2026): το «weil, da, denn» έγινε από 12.3 → 12.5. Όποιος το είχε τσεκάρει, το κρατάει τσεκαρισμένο.
+  if (s.v < 3) {
+    s.active = s.active.map(x => x === "12.3" ? "12.5" : x);
+    s.v = 3;
   }
   return s;
 }
