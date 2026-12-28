@@ -236,10 +236,10 @@ const CARDS = [
 
   // Πώς το διαβάζεις
   { id: "read-1982", tag: "Πώς το διαβάζεις;", type: "type", prompt: "Χρονολογία. Γράψε πώς τη διαβάζεις.", front: "1982", answers: ["neunzehnhundertzweiundachtzig"], explain: "Έως το 1999 σπας τον αριθμό στη μέση και βάζεις hundert ανάμεσα: neunzehn-hundert-zweiundachtzig." },
-  { id: "read-2004", tag: "Πώς το διαβάζεις;", type: "type", prompt: "Χρονολογία. Γράψε πώς τη διαβάζεις.", front: "2004", answers: ["zweitausendvier"], explain: "Από το 2000 και μετά τη διαβάζεις κανονικά, σαν ποσό." },
-  { id: "read-3945", tag: "Πώς το διαβάζεις;", type: "type", prompt: "Τιμή. Γράψε πώς τη διαβάζεις.", front: "39,45 €", answers: ["neununddreißig euro fünfundvierzig"], explain: "neununddreißig Euro fünfundvierzig. Το «Cent» δεν χρειάζεται, εννοείται." },
+  { id: "read-2004", tag: "Πώς το διαβάζεις;", type: "type", prompt: "Χρονολογία. Γράψε πώς τη διαβάζεις.", front: "2004", answers: ["zweitausendvier"], alsoOk: ["zweitausendundvier"], alsoNote: "Σωστό, αλλά πιο σπάνιο. Συνήθως: <b>zweitausendvier</b>.", explain: "Από το 2000 και μετά τη διαβάζεις κανονικά, σαν ποσό." },
+  { id: "read-3945", tag: "Πώς το διαβάζεις;", type: "type", prompt: "Τιμή. Γράψε πώς τη διαβάζεις.", front: "39,45 €", answers: ["neununddreißig euro fünfundvierzig"], alsoOk: ["neununddreißig euro fünfundvierzig cent", "neununddreißig euro und fünfundvierzig cent"], alsoNote: "Σωστό. Στην κουβέντα το Cent συνήθως φεύγει: <b>neununddreißig Euro fünfundvierzig</b>.", explain: "neununddreißig Euro fünfundvierzig. Το «Cent» δεν χρειάζεται, εννοείται." },
   { id: "read-125", tag: "Πώς το διαβάζεις;", type: "type", prompt: "Ποσοστό. Γράψε πώς το διαβάζεις.", front: "12,5 %", answers: ["zwölf komma fünf prozent"], explain: "zwölf Komma fünf Prozent. Και das Komma με δύο m: με ένα m είναι το κώμα." },
-  { id: "read-1500", tag: "Πώς το διαβάζεις;", type: "type", prompt: "Τιμή, με τον προφορικό τρόπο.", front: "1.500 €", answers: ["fünfzehnhundert euro"], alsoOk: ["eintausendfünfhundert euro"], alsoNote: "Στον προφορικό λόγο όμως οι Γερμανοί λένε πολύ συχνά <b>fünfzehnhundert Euro</b>.", explain: "Έτσι το λένε πολύ συχνά στον προφορικό λόγο, π.χ. για ένα μεταχειρισμένο αυτοκίνητο." },
+  { id: "read-1500", tag: "Πώς το διαβάζεις;", type: "type", prompt: "Τιμή, με τον προφορικό τρόπο.", front: "1.500 €", answers: ["fünfzehnhundert euro"], alsoOk: ["eintausendfünfhundert euro", "tausendfünfhundert euro"], alsoNote: "Στον προφορικό λόγο όμως οι Γερμανοί λένε πολύ συχνά <b>fünfzehnhundert Euro</b>.", explain: "Έτσι το λένε πολύ συχνά στον προφορικό λόγο, π.χ. για ένα μεταχειρισμένο αυτοκίνητο." },
   { id: "read-mrd", tag: "Πώς το διαβάζεις;", type: "type", prompt: "Γράψε πώς το διαβάζεις.", front: "3.000.000.000", answers: ["drei milliarden"], explain: "drei Milliarden. Προσοχή: το γερμανικό Billion είναι τρισεκατομμύριο. Το αγγλικό billion στα Γερμανικά είναι Milliarde." },
 
   // Γιατί;
@@ -290,7 +290,7 @@ const W2 = [
   { id: "gap-entdeckt", tag: "Ποιο πρόθεμα λείπει;", type: "type", prompt: "Γράψε το πρόθεμα που λείπει.", front: "Kolumbus hat Amerika ___deckt.", answers: ["ent"], explain: "entdeckt: ο Κολόμβος τράβηξε την κουβέρτα (die Decke) από πάνω της." },
   { id: "gap-verlaufen", tag: "Ποιο πρόθεμα λείπει;", type: "type", prompt: "Γράψε το πρόθεμα που λείπει.", front: "Die Touristen haben sich in der großen Stadt ___laufen.", answers: ["ver"], explain: "sich verlaufen = χάνομαι περπατώντας. Η φόρμουλα: sich ver- + ρήμα = κάνω λάθος σε αυτό που λέει το ρήμα." },
   { id: "gap-zerbissen", tag: "Ποιο πρόθεμα λείπει;", type: "type", prompt: "Γράψε το πρόθεμα που λείπει.", front: "Der Hund hat meine Schuhe ___bissen.", answers: ["zer"], explain: "zerbissen: καταστρέφω δαγκώνοντας." },
-  { id: "gap-befragt", tag: "Ποιο πρόθεμα λείπει;", type: "type", prompt: "Γράψε το πρόθεμα που λείπει.", front: "Die Polizei hat die Zeugin ___fragt.", answers: ["be"], explain: "befragt: ρωτάω επίσημα, ανακρίνω." },
+  { id: "gap-befragt", tag: "Ποιο πρόθεμα λείπει;", type: "type", prompt: "Γράψε το πρόθεμα που λείπει.", front: "Die Polizei hat die Zeugin ___fragt. (την ανέκρινε)", answers: ["be"], explain: "befragt: ρωτάω επίσημα, ανακρίνω." },
   { id: "gap-erlebt", tag: "Ποιο πρόθεμα λείπει;", type: "type", prompt: "Γράψε το πρόθεμα που λείπει.", front: "Auf der Reise haben wir viele Abenteuer ___lebt.", answers: ["er"], explain: "erleben: ζω κάτι μέχρι το τέλος, βιώνω." },
   { id: "gap-missverstanden", tag: "Ποιο πρόθεμα λείπει;", type: "type", prompt: "Γράψε το πρόθεμα που λείπει.", front: "Entschuldigung, ich habe dich ___verstanden.", answers: ["miss"], explain: "missverstanden: κάτι πήγε στραβά, κατάλαβα λάθος." },
   { id: "gap-empfaengt", tag: "Ποιο πρόθεμα λείπει;", type: "type", prompt: "Γράψε το πρόθεμα που λείπει.", front: "Der Präsident ___fängt seine Gäste im Palast.", answers: ["emp"], explain: "empfangen = υποδέχομαι. Το emp- δεν έχει δική του σημασία, μάθε τη λέξη σαν λέξη." },
@@ -1238,7 +1238,8 @@ const EXTRA = [
     "answers": [
      "Ihnen"
     ],
-    "explain": "Sie, Sie, Ihnen. Με κεφαλαίο, γιατί είναι ευγένεια."
+    "explain": "Sie, Sie, Ihnen. Με κεφαλαίο, γιατί είναι ευγένεια.",
+    "caps": true
    },
    {
     "id": "h31-b9",
@@ -1346,7 +1347,7 @@ const EXTRA = [
     "id": "h31-d1",
     "tag": "Η σειρά",
     "type": "choice",
-    "front": "Ποια σειρά είναι σωστή;",
+    "front": "Ποια είναι η κανονική σειρά;",
     "options": [
      "Der Lehrer gibt dem Schüler das Heft.",
      "Der Lehrer gibt das Heft dem Schüler."
@@ -1358,7 +1359,7 @@ const EXTRA = [
     "id": "h31-d2",
     "tag": "Η σειρά",
     "type": "choice",
-    "front": "Ποια σειρά είναι σωστή;",
+    "front": "Ποια είναι η κανονική σειρά;",
     "options": [
      "Ich zeige das Foto dem Mann.",
      "Ich zeige dem Mann das Foto."
@@ -1665,7 +1666,8 @@ const EXTRA = [
     "answers": [
      "Ihnen"
     ],
-    "explain": "Πίνακας 1: glauben + δοτική. Ihnen με κεφαλαίο."
+    "explain": "Πίνακας 1: glauben + δοτική. Ihnen με κεφαλαίο.",
+    "caps": true
    },
    {
     "id": "h32-a6",
@@ -1854,9 +1856,14 @@ const EXTRA = [
     "prompt": "Πες το στα Γερμανικά.",
     "front": "Σε φοβάμαι.",
     "answers": [
-     "Ich habe Angst vor dir."
+     "Ich habe Angst vor dir.",
+     "Ich habe vor dir Angst."
     ],
-    "explain": "Ο Γερμανός δεν σε φοβάται, έχει φόβο, μπροστά σου: vor + δοτική."
+    "explain": "Ο Γερμανός δεν σε φοβάται, έχει φόβο, μπροστά σου: vor + δοτική.",
+    "alsoOk": [
+     "Ich fürchte mich vor dir."
+    ],
+    "alsoNote": "Πιο συνηθισμένο όμως: <b>Ich habe Angst vor dir.<\/b>"
    },
    {
     "id": "h32-d4",
@@ -2557,7 +2564,12 @@ const EXTRA = [
     "answers": [
      "auf dem"
     ],
-    "explain": "Το κομμάτι με τα πλακάκια, με τραπέζι για Kaffee und Kuchen στον ήλιο: επιφάνεια."
+    "explain": "Το κομμάτι με τα πλακάκια, με τραπέζι για Kaffee und Kuchen στον ήλιο: επιφάνεια.",
+    "alsoOk": [
+     "im",
+     "in dem"
+    ],
+    "alsoNote": "Στέκει κι αυτό: <b>im Hof<\/b>, όταν σκέφτεσαι τον χώρο. Εδώ σκεφτόμαστε την επιφάνεια: <b>auf dem Hof<\/b>."
    },
    {
     "id": "h41-b-chania",
@@ -2944,7 +2956,11 @@ const EXTRA = [
     "answers": [
      "stehen"
     ],
-    "explain": "Τα παπούτσια stehen, ακόμα και οι μπαλαρίνες που είναι ίσιες."
+    "explain": "Τα παπούτσια stehen, ακόμα και οι μπαλαρίνες που είναι ίσιες.",
+    "alsoOk": [
+     "liegen"
+    ],
+    "alsoNote": "Στέκει, αν είναι πεταμένα εκεί. Κανονικά τα παπούτσια <b>stehen<\/b>."
    },
    {
     "id": "h42-a-schluessel",
@@ -2955,7 +2971,11 @@ const EXTRA = [
     "answers": [
      "steckt"
     ],
-    "explain": "Το κλειδί στην τσέπη δεν έχει πολύ χώρο: stecken, το κλειστοφοβικό."
+    "explain": "Το κλειδί στην τσέπη δεν έχει πολύ χώρο: stecken, το κλειστοφοβικό.",
+    "alsoOk": [
+     "liegt"
+    ],
+    "alsoNote": "Στέκει, αν εννοείς την τσάντα. Στην τσέπη όμως, που δεν έχει χώρο: <b>steckt<\/b>."
    },
    {
     "id": "h42-a-bett",
@@ -2977,7 +2997,11 @@ const EXTRA = [
     "answers": [
      "sitzen"
     ],
-    "explain": "Καθόμαστε στον καναπέ: sitzen."
+    "explain": "Καθόμαστε στον καναπέ: sitzen.",
+    "alsoOk": [
+     "liegen"
+    ],
+    "alsoNote": "Στέκει κι αυτό, αν είμαστε ξαπλωμένοι. Αν καθόμαστε: <b>sitzen<\/b>."
    },
    {
     "id": "h42-a-bild",
@@ -3586,7 +3610,7 @@ const EXTRA = [
     "front": "Der Junge springt auf den Tisch.",
     "options": [
      "Το αγόρι πηγαίνει πάνω στο τραπέζι (πηδώντας).",
-     "Το αγόρι πηδάει πάνω στο τραπέζι (και μένει εκεί).",
+     "Το αγόρι χοροπηδάει πάνω στο τραπέζι (είναι ήδη εκεί).",
      "Το αγόρι βάζει κάτι πάνω στο τραπέζι."
     ],
     "answer": "Το αγόρι πηγαίνει πάνω στο τραπέζι (πηδώντας).",
@@ -3600,7 +3624,7 @@ const EXTRA = [
     "front": "Ich werfe den Ball auf das Bett.",
     "options": [
      "Βάζω την μπάλα πάνω στο κρεβάτι (με ρίψη).",
-     "Ρίχνω την μπάλα στο κρεβάτι όπου κοιμάμαι.",
+     "Ρίχνω την μπάλα, ενώ είμαι πάνω στο κρεβάτι.",
      "Πηγαίνω στο κρεβάτι με την μπάλα."
     ],
     "answer": "Βάζω την μπάλα πάνω στο κρεβάτι (με ρίψη).",
@@ -3997,7 +4021,11 @@ const EXTRA = [
     "answers": [
      "seinen"
     ],
-    "explain": "der Schoß, αρσενικό, αιτιατική: auf seinen Schoß. Καθίζει το παιδί στα πόδια του (στην ποδιά του)."
+    "explain": "der Schoß, αρσενικό, αιτιατική: auf seinen Schoß. Καθίζει το παιδί στα πόδια του (στην ποδιά του).",
+    "alsoOk": [
+     "den"
+    ],
+    "alsoNote": "Στέκει κι αυτό. Με το <b>seinen<\/b> λες καθαρά ότι είναι τα δικά του πόδια."
    },
    {
     "id": "h44-fernseher",
@@ -5504,7 +5532,13 @@ const EXTRA = [
     "answers": [
      "Ich gehe hinauf"
     ],
-    "explain": "Φεύγω από εδώ και πάω πάνω: απομακρύνομαι, άρα hin."
+    "explain": "Φεύγω από εδώ και πάω πάνω: απομακρύνομαι, άρα hin.",
+    "alsoOk": [
+     "Ich gehe rauf",
+     "Ich gehe hoch",
+     "Ich gehe nach oben"
+    ],
+    "alsoNote": "Λέγεται πολύ στην καθημερινότητα. Εδώ μάθε πρώτα το <b>Ich gehe hinauf.<\/b>"
    },
    {
     "id": "h47-st-2",
@@ -5517,9 +5551,11 @@ const EXTRA = [
     ],
     "explain": "Εγώ είμαι πάνω, η κίνηση έρχεται προς εμένα: her.",
     "alsoOk": [
-     "Komm rauf"
+     "Komm rauf",
+     "Komm hoch",
+     "Komm nach oben"
     ],
-    "alsoNote": "Σωστό στην καθομιλουμένη. Εδώ μάθε πρώτα το <b>Komm herauf!<\/b>"
+    "alsoNote": "Λέγεται πολύ στην καθημερινότητα. Εδώ μάθε πρώτα το <b>Komm herauf!<\/b>"
    },
    {
     "id": "h47-st-3",
@@ -5530,7 +5566,12 @@ const EXTRA = [
     "answers": [
      "Peter geht hinaus"
     ],
-    "explain": "Εγώ είμαι μέσα και ο Πέτρος απομακρύνεται από μένα: hinaus."
+    "explain": "Εγώ είμαι μέσα και ο Πέτρος απομακρύνεται από μένα: hinaus.",
+    "alsoOk": [
+     "Peter geht raus",
+     "Peter geht nach draußen"
+    ],
+    "alsoNote": "Λέγεται πολύ στην καθημερινότητα. Εδώ μάθε πρώτα το <b>Peter geht hinaus.<\/b>"
    },
    {
     "id": "h47-st-4",
@@ -5817,9 +5858,17 @@ const EXTRA = [
     "prompt": "Γράψε στα Γερμανικά.",
     "front": "τρεις φορές τη μέρα",
     "answers": [
-     "dreimal am Tag"
+     "dreimal am Tag",
+     "drei Mal am Tag",
+     "3-mal am Tag",
+     "3 Mal am Tag"
     ],
-    "explain": "Ich esse dreimal am Tag warm. Η μέρα: am Tag."
+    "explain": "Ich esse dreimal am Tag warm. Η μέρα: am Tag.",
+    "alsoOk": [
+     "dreimal pro Tag",
+     "dreimal täglich"
+    ],
+    "alsoNote": "Στέκει κι αυτό. Εδώ εξασκούμε το <b>am Tag<\/b>."
    },
    {
     "id": "h51-einmal-im-monat",
@@ -5828,9 +5877,15 @@ const EXTRA = [
     "prompt": "Γράψε στα Γερμανικά.",
     "front": "μία φορά τον μήνα",
     "answers": [
-     "einmal im Monat"
+     "einmal im Monat",
+     "ein Mal im Monat"
     ],
-    "explain": "Ich mache einmal im Monat einen Ausflug. Ο μήνας: im Monat."
+    "explain": "Ich mache einmal im Monat einen Ausflug. Ο μήνας: im Monat.",
+    "alsoOk": [
+     "einmal pro Monat",
+     "einmal monatlich"
+    ],
+    "alsoNote": "Στέκει κι αυτό. Εδώ εξασκούμε το <b>im Monat<\/b>."
    },
    {
     "id": "h51-abend",
@@ -5926,7 +5981,11 @@ const EXTRA = [
     "answers": [
      "zweitausendfünf"
     ],
-    "explain": "Από το 2000 και μετά το λες κανονικά: zweitausendfünf."
+    "explain": "Από το 2000 και μετά το λες κανονικά: zweitausendfünf.",
+    "alsoOk": [
+     "zweitausendundfünf"
+    ],
+    "alsoNote": "Λέγεται, αλλά πιο σπάνια. Συνήθως: <b>zweitausendfünf<\/b>."
    },
    {
     "id": "h51-jahre-e",
@@ -5944,7 +6003,8 @@ const EXTRA = [
     "answers": [
      "um sieben Uhr",
      "um sieben",
-     "um 7 Uhr"
+     "um 7 Uhr",
+     "um 7"
     ],
     "explain": "Η ακριβής ώρα: um."
    },
@@ -5968,7 +6028,8 @@ const EXTRA = [
     "answers": [
      "am Sonntagmorgen"
     ],
-    "explain": "Μέρα και σημείο της μέρας κολλάνε σε μία λέξη: am Sonntagmorgen."
+    "explain": "Μέρα και σημείο της μέρας κολλάνε σε μία λέξη: am Sonntagmorgen.",
+    "caps": true
    },
    {
     "id": "h51-nacht-auf",
@@ -5991,7 +6052,8 @@ const EXTRA = [
     "answers": [
      "am Freitagabend"
     ],
-    "explain": "am Freitagabend, σε μία λέξη."
+    "explain": "am Freitagabend, σε μία λέξη.",
+    "caps": true
    },
    {
     "id": "h51-synitheia-kanonas",
@@ -6009,7 +6071,8 @@ const EXTRA = [
     "answers": [
      "sonntags"
     ],
-    "explain": "Μικρό γράμμα και -s: sonntags, τις Κυριακές."
+    "explain": "Μικρό γράμμα και -s: sonntags, τις Κυριακές.",
+    "caps": true
    },
    {
     "id": "h51-morgens",
@@ -6020,7 +6083,8 @@ const EXTRA = [
     "answers": [
      "morgens"
     ],
-    "explain": "morgens: τα πρωινά, πρωινιάτικα."
+    "explain": "morgens: τα πρωινά, πρωινιάτικα.",
+    "caps": true
    },
    {
     "id": "h51-nachts",
@@ -6031,7 +6095,8 @@ const EXTRA = [
     "answers": [
      "nachts"
     ],
-    "explain": "nachts: τις νύχτες."
+    "explain": "nachts: τις νύχτες.",
+    "caps": true
    },
    {
     "id": "h51-nachmittags",
@@ -6042,7 +6107,8 @@ const EXTRA = [
     "answers": [
      "nachmittags"
     ],
-    "explain": "nachmittags: τα απογεύματα."
+    "explain": "nachmittags: τα απογεύματα.",
+    "caps": true
    },
    {
     "id": "h51-sonntagmorgens",
@@ -6053,7 +6119,8 @@ const EXTRA = [
     "answers": [
      "sonntagmorgens"
     ],
-    "explain": "Και η ένωση γίνεται συνήθεια: sonntagmorgens, τις Κυριακές το πρωί."
+    "explain": "Και η ένωση γίνεται συνήθεια: sonntagmorgens, τις Κυριακές το πρωί.",
+    "caps": true
    },
    {
     "id": "h51-tagsueber",
@@ -6093,7 +6160,13 @@ const EXTRA = [
     "front": "στις επτά το πρωί",
     "answers": [
      "um sieben Uhr morgens",
-     "um 7 Uhr morgens"
+     "um 7 Uhr morgens",
+     "um sieben morgens",
+     "um 7 morgens",
+     "morgens um sieben",
+     "morgens um sieben Uhr",
+     "morgens um 7",
+     "morgens um 7 Uhr"
     ],
     "explain": "Μετά την ακριβή ώρα βάζεις τον τύπο της συνήθειας: um sieben Uhr morgens."
    },
@@ -6106,7 +6179,8 @@ const EXTRA = [
     "answers": [
      "gestern Abend"
     ],
-    "explain": "Χωρίς άρθρο: gestern Abend. Το «το» σβήσ' το από το μυαλό σου."
+    "explain": "Χωρίς άρθρο: gestern Abend. Το «το» σβήσ' το από το μυαλό σου.",
+    "caps": true
    },
    {
     "id": "h51-heute-morgen",
@@ -6117,7 +6191,12 @@ const EXTRA = [
     "answers": [
      "heute Morgen"
     ],
-    "explain": "heute Morgen, χωρίς άρθρο."
+    "explain": "heute Morgen, χωρίς άρθρο.",
+    "alsoOk": [
+     "heute früh"
+    ],
+    "alsoNote": "Λέγεται κι έτσι. Εδώ μάθε και το <b>heute Morgen<\/b>.",
+    "caps": true
    },
    {
     "id": "h51-uebermorgen-nachmittag",
@@ -6128,7 +6207,8 @@ const EXTRA = [
     "answers": [
      "übermorgen Nachmittag"
     ],
-    "explain": "übermorgen Nachmittag, χωρίς άρθρο."
+    "explain": "übermorgen Nachmittag, χωρίς άρθρο.",
+    "caps": true
    },
    {
     "id": "h51-vorgestern-nacht",
@@ -6139,7 +6219,8 @@ const EXTRA = [
     "answers": [
      "vorgestern Nacht"
     ],
-    "explain": "vorgestern Nacht, χωρίς άρθρο."
+    "explain": "vorgestern Nacht, χωρίς άρθρο.",
+    "caps": true
    },
    {
     "id": "h51-morgen-frueh",
@@ -6187,7 +6268,13 @@ const EXTRA = [
     "answers": [
      "letztes Jahr"
     ],
-    "explain": "das Jahr, αιτιατική χωρίς πρόθεση: letztes Jahr."
+    "explain": "das Jahr, αιτιατική χωρίς πρόθεση: letztes Jahr.",
+    "alsoOk": [
+     "voriges Jahr",
+     "vergangenes Jahr",
+     "im letzten Jahr"
+    ],
+    "alsoNote": "Πιο συχνά όμως: <b>letztes Jahr<\/b>."
    },
    {
     "id": "h51-naechsten-monat",
@@ -6198,7 +6285,11 @@ const EXTRA = [
     "answers": [
      "nächsten Monat"
     ],
-    "explain": "der Monat, αιτιατική χωρίς πρόθεση: nächsten Monat."
+    "explain": "der Monat, αιτιατική χωρίς πρόθεση: nächsten Monat.",
+    "alsoOk": [
+     "kommenden Monat"
+    ],
+    "alsoNote": "Πιο συχνά όμως: <b>nächsten Monat<\/b>."
    },
    {
     "id": "h51-letzten-sommer",
@@ -6209,7 +6300,13 @@ const EXTRA = [
     "answers": [
      "letzten Sommer"
     ],
-    "explain": "Letzten Sommer war ich mit Freunden auf Kreta. der Sommer → letzten Sommer."
+    "explain": "Letzten Sommer war ich mit Freunden auf Kreta. der Sommer → letzten Sommer.",
+    "alsoOk": [
+     "vorigen Sommer",
+     "vergangenen Sommer",
+     "im letzten Sommer"
+    ],
+    "alsoNote": "Πιο συχνά όμως: <b>letzten Sommer<\/b>."
    },
    {
     "id": "h51-pinakas2",
@@ -6291,7 +6388,8 @@ const EXTRA = [
     "prompt": "Γράψε στα Γερμανικά.",
     "front": "πριν από τρεις μέρες",
     "answers": [
-     "vor drei Tagen"
+     "vor drei Tagen",
+     "vor 3 Tagen"
     ],
     "explain": "Το χρονικό vor πάει με δοτική. Στη δοτική πληθυντικού το ουσιαστικό παίρνει -n: Tagen."
    },
@@ -6302,7 +6400,8 @@ const EXTRA = [
     "prompt": "Γράψε στα Γερμανικά.",
     "front": "σε δύο εβδομάδες",
     "answers": [
-     "in zwei Wochen"
+     "in zwei Wochen",
+     "in 2 Wochen"
     ],
     "explain": "Το χρονικό in πάει με δοτική: in zwei Wochen."
    },
@@ -6322,7 +6421,8 @@ const EXTRA = [
     "answers": [
      "etwas Seltsames"
     ],
-    "explain": "etwas + επίθετο: κεφαλαίο και -es. etwas Seltsames, etwas Schönes."
+    "explain": "etwas + επίθετο: κεφαλαίο και -es. etwas Seltsames, etwas Schönes.",
+    "caps": true
    },
    {
     "id": "h51-eines-morgens",
@@ -6488,7 +6588,8 @@ const EXTRA = [
     "prompt": "Γράψε στα Γερμανικά.",
     "front": "Πάω στο σπίτι μου.",
     "answers": [
-     "Ich gehe nach Hause"
+     "Ich gehe nach Hause",
+     "Ich fahre nach Hause"
     ],
     "explain": "Στο σπίτι μου με κίνηση: nach Hause."
    },
@@ -6510,7 +6611,7 @@ const EXTRA = [
     "front": "Κατά τη γνώμη μου …",
     "options": [
      "Meiner Meinung nach …",
-     "Nach meiner Meinung …"
+     "Für meine Meinung …"
     ],
     "answer": "Meiner Meinung nach …",
     "explain": "Στο «κατά τη γνώμη μου» το nach μπαίνει συνήθως μετά το ουσιαστικό: meiner Meinung nach, meiner Erfahrung nach."
@@ -6621,7 +6722,7 @@ const EXTRA = [
     "tag": "bei, zu ή mit;",
     "type": "type",
     "prompt": "bei, zu ή mit;",
-    "front": "Ich gehe ___ meiner Oma.",
+    "front": "Ich gehe ___ meiner Oma. (στο σπίτι της)",
     "answers": [
      "zu"
     ],
@@ -6632,7 +6733,7 @@ const EXTRA = [
     "tag": "bei, zu ή mit;",
     "type": "type",
     "prompt": "bei, zu ή mit;",
-    "front": "Ich wohne ___ meiner Oma.",
+    "front": "Ich wohne ___ meiner Oma. (στο σπίτι της)",
     "answers": [
      "bei"
     ],
@@ -6808,7 +6909,8 @@ const EXTRA = [
     "prompt": "Γράψε στα Γερμανικά (Präsens).",
     "front": "Είμαστε άρρωστοι εδώ και μία εβδομάδα.",
     "answers": [
-     "Wir sind seit einer Woche krank"
+     "Wir sind seit einer Woche krank",
+     "Seit einer Woche sind wir krank"
     ],
     "explain": "seit + δοτική: seit einer Woche. Το ρήμα σε Präsens, γιατί συνεχίζεται."
    },
@@ -6834,7 +6936,12 @@ const EXTRA = [
      "Er sitzt mir gegenüber",
      "Sie sitzt mir gegenüber"
     ],
-    "explain": "Με αντωνυμία το gegenüber μπαίνει πάντα μετά: mir gegenüber."
+    "explain": "Με αντωνυμία το gegenüber μπαίνει πάντα μετά: mir gegenüber.",
+    "alsoOk": [
+     "Er sitzt gegenüber von mir",
+     "Sie sitzt gegenüber von mir"
+    ],
+    "alsoNote": "Στέκει κι αυτό, με το von. Εδώ μάθε πρώτα το <b>mir gegenüber<\/b>."
    },
    {
     "id": "h61-gegenueber-bahnhof",
@@ -7120,7 +7227,13 @@ const EXTRA = [
      "gegen 18 Uhr",
      "gegen achtzehn Uhr"
     ],
-    "explain": "Καλύτερα 18 Uhr παρά «sechs Uhr», για να καταλάβουν όλοι ότι εννοείς το απόγευμα."
+    "explain": "Καλύτερα 18 Uhr παρά «sechs Uhr», για να καταλάβουν όλοι ότι εννοείς το απόγευμα.",
+    "alsoOk": [
+     "gegen sechs Uhr abends",
+     "gegen 6 Uhr abends",
+     "gegen sechs abends"
+    ],
+    "alsoNote": "Με το <b>18 Uhr<\/b> δεν χρειάζεται να προσθέσεις το abends."
    },
    {
     "id": "h62-gegen-vorschlag",
@@ -10073,7 +10186,7 @@ const EXTRA = [
     "tag": "Πόσο πολύ;",
     "type": "choice",
     "prompt": "sehr, viel ή lange;",
-    "front": "Ich schlafe ___. (πολλές ώρες)",
+    "front": "Ich schlafe ___. (ως αργά)",
     "options": [
      "sehr",
      "viel",
@@ -10359,7 +10472,9 @@ const EXTRA = [
     "front": "102 → der ___",
     "answers": [
      "hundertzweite",
-     "der hundertzweite"
+     "der hundertzweite",
+     "einhundertzweite",
+     "der einhundertzweite"
     ],
     "explain": "Πάνω από το 100 κοιτάς το τέλος του αριθμού: zwei, άρα der hundertzweite."
    },
@@ -10466,7 +10581,8 @@ const EXTRA = [
      "am ersten",
      "ersten"
     ],
-    "explain": "am + -en: am ersten Mai. Ο μήνας με κεφαλαίο."
+    "explain": "am + -en: am ersten Mai. Ο μήνας με κεφαλαίο.",
+    "caps": true
    },
    {
     "id": "h93-d-april7",
@@ -10480,7 +10596,8 @@ const EXTRA = [
      "am siebten",
      "siebten"
     ],
-    "explain": "siebt- + -en. Ο μήνας με κεφαλαίο."
+    "explain": "siebt- + -en. Ο μήνας με κεφαλαίο.",
+    "caps": true
    },
    {
     "id": "h93-d-okt3",
@@ -10494,7 +10611,8 @@ const EXTRA = [
      "am dritten",
      "dritten"
     ],
-    "explain": "dritt- + -en. Ο μήνας με κεφαλαίο."
+    "explain": "dritt- + -en. Ο μήνας με κεφαλαίο.",
+    "caps": true
    },
    {
     "id": "h93-d-maerz8",
@@ -10508,7 +10626,8 @@ const EXTRA = [
      "am achten",
      "achten"
     ],
-    "explain": "acht- + -en, με ένα t. Ο μήνας με κεφαλαίο."
+    "explain": "acht- + -en, με ένα t. Ο μήνας με κεφαλαίο.",
+    "caps": true
    },
    {
     "id": "h93-d-juni16",
@@ -10522,7 +10641,8 @@ const EXTRA = [
      "am sechzehnten",
      "sechzehnten"
     ],
-    "explain": "sechzehnt- + -en. Ο μήνας με κεφαλαίο."
+    "explain": "sechzehnt- + -en. Ο μήνας με κεφαλαίο.",
+    "caps": true
    },
    {
     "id": "h93-d-dez20",
@@ -10536,7 +10656,8 @@ const EXTRA = [
      "am zwanzigsten",
      "zwanzigsten"
     ],
-    "explain": "zwanzigst- + -en. Ο μήνας με κεφαλαίο."
+    "explain": "zwanzigst- + -en. Ο μήνας με κεφαλαίο.",
+    "caps": true
    },
    {
     "id": "h93-geburtstag",
@@ -10546,7 +10667,8 @@ const EXTRA = [
     "front": "Έχω γενέθλια στις 8 Μαΐου.",
     "answers": [
      "Ich habe am achten Mai Geburtstag.",
-     "Am achten Mai habe ich Geburtstag."
+     "Am achten Mai habe ich Geburtstag.",
+     "Mein Geburtstag ist am achten Mai."
     ],
     "explain": "Ich habe am achten Mai Geburtstag. am = an dem, άρα -en."
    },
@@ -10686,7 +10808,8 @@ const EXTRA = [
      "Zweiter",
      "Er wurde Zweiter im Rennen."
     ],
-    "explain": "Με κεφαλαίο, γιατί λειτουργεί σαν ουσιαστικό: ο Δεύτερος."
+    "explain": "Με κεφαλαίο, γιατί λειτουργεί σαν ουσιαστικό: ο Δεύτερος.",
+    "caps": true
    },
    {
     "id": "h93-e-en",
@@ -11268,7 +11391,12 @@ const EXTRA = [
      "bald",
      "Ich gehe bald nach Hause."
     ],
-    "explain": "bald = σε λίγο, σύντομα. Μια λέξη με μελλοντική έννοια φτάνει."
+    "explain": "bald = σε λίγο, σύντομα. Μια λέξη με μελλοντική έννοια φτάνει.",
+    "alsoOk": [
+     "gleich",
+     "Ich gehe gleich nach Hause."
+    ],
+    "alsoNote": "Το <b>gleich<\/b> είναι σε λίγα λεπτά, το <b>bald<\/b> σύντομα."
    },
    {
     "id": "h101-dromos",
@@ -11277,9 +11405,15 @@ const EXTRA = [
     "prompt": "Γράψε τη φρασούλα για «τώρα, αυτή τη στιγμή».",
     "front": "Είμαι στον δρόμο για το σπίτι.",
     "answers": [
-     "Ich bin auf dem Weg nach Hause."
+     "Ich bin auf dem Weg nach Hause.",
+     "Ich bin gerade auf dem Weg nach Hause."
     ],
-    "explain": "Ich bin auf dem Weg nach Hause. Χρόνος για τη διάρκεια δεν υπάρχει, άρα φρασούλα."
+    "explain": "Ich bin auf dem Weg nach Hause. Χρόνος για τη διάρκεια δεν υπάρχει, άρα φρασούλα.",
+    "alsoOk": [
+     "Ich bin auf dem Heimweg.",
+     "Ich bin gerade auf dem Heimweg."
+    ],
+    "alsoNote": "Εδώ μάθε και τη φρασούλα <b>auf dem Weg nach Hause<\/b>."
    },
    {
     "id": "h101-gerade",
@@ -11291,7 +11425,12 @@ const EXTRA = [
      "gerade",
      "Ich esse gerade. Ich rufe dich später an."
     ],
-    "explain": "gerade = τώρα, αυτή τη στιγμή."
+    "explain": "gerade = τώρα, αυτή τη στιγμή.",
+    "alsoOk": [
+     "jetzt",
+     "Ich esse jetzt. Ich rufe dich später an."
+    ],
+    "alsoNote": "Το <b>gerade<\/b> δείχνει ακόμα πιο καθαρά «αυτή τη στιγμή που μιλάμε»."
    },
    {
     "id": "h101-schon",
@@ -11714,7 +11853,9 @@ const EXTRA = [
     "front": "Θα ήθελα έναν καπουτσίνο, παρακαλώ.",
     "answers": [
      "Ich möchte einen Cappuccino, bitte.",
-     "Ich möchte bitte einen Cappuccino."
+     "Ich möchte bitte einen Cappuccino.",
+     "Ich möchte gerne einen Cappuccino, bitte.",
+     "Ich möchte gern einen Cappuccino, bitte."
     ],
     "explain": "Ich möchte einen Cappuccino, bitte."
    },
@@ -13486,7 +13627,7 @@ const EXTRA = [
     "tag": "an + αιτιατική: στέλνω",
     "type": "type",
     "prompt": "Ποια πρόθεση λείπει;",
-    "front": "Ich schreibe einen Brief ___ meinen Bruder.",
+    "front": "Ich schreibe einen Brief ___ meinen Bruder. (στον αδερφό μου)",
     "answers": [
      "an",
      "Ich schreibe einen Brief an meinen Bruder."
@@ -13931,14 +14072,14 @@ const EXTRA = [
     "id": "h111-s-studenten",
     "tag": "Ποια από τις δύο;",
     "type": "choice",
-    "prompt": "Διάλεξε τη σωστή πρόταση.",
+    "prompt": "Πώς το γράφει συνήθως μια αγγελία;",
     "front": "Αγγελία για δουλειά: ψάχνουμε φοιτητές.",
     "options": [
      "Wir suchen Studenten.",
      "Wir suchen nach Studenten."
     ],
     "answer": "Wir suchen Studenten.",
-    "explain": "Όταν ψάχνεις ανθρώπους για δουλειά, το suchen μπαίνει χωρίς πρόθεση."
+    "explain": "Όταν ψάχνεις ανθρώπους για δουλειά, το suchen μπαίνει συνήθως χωρίς πρόθεση. Θα δεις όμως και το suchen nach."
    },
    {
     "id": "h111-entscheiden",
@@ -14780,7 +14921,8 @@ const EXTRA = [
     "prompt": "Κάν’ το χρονική πρόταση. Γράψε όλη την πρόταση.",
     "front": "Vor dem Essen wasche ich mir die Hände.",
     "answers": [
-     "Bevor ich esse, wasche ich mir die Hände."
+     "Bevor ich esse, wasche ich mir die Hände.",
+     "Ich wasche mir die Hände, bevor ich esse."
     ],
     "explain": "vor γίνεται bevor, το Essen γίνεται ρήμα.",
     "alsoOk": [
@@ -14813,7 +14955,9 @@ const EXTRA = [
     "front": "Όταν τελειώσω με τη δουλειά, πάω σπίτι. (mit der Arbeit fertig sein)",
     "answers": [
      "Wenn ich mit der Arbeit fertig bin, gehe ich nach Hause.",
-     "Ich gehe nach Hause, wenn ich mit der Arbeit fertig bin."
+     "Ich gehe nach Hause, wenn ich mit der Arbeit fertig bin.",
+     "Wenn ich mit der Arbeit fertig bin, fahre ich nach Hause.",
+     "Ich fahre nach Hause, wenn ich mit der Arbeit fertig bin."
     ],
     "explain": "Συνήθεια ή μέλλον: wenn.",
     "alsoOk": [
@@ -14845,7 +14989,7 @@ const EXTRA = [
    },
    {
     "id": "h121-l-wenn",
-    "tag": "Πες το στα Γερμανικά",
+    "tag": "Βρες το λάθος",
     "type": "type",
     "prompt": "Ένα λάθος έχει. Γράψε σωστά όλη την πρόταση.",
     "front": "Wenn ich klein war, wohnten wir in Athen.",
@@ -14860,7 +15004,7 @@ const EXTRA = [
    },
    {
     "id": "h121-l-ordnung",
-    "tag": "Πες το στα Γερμανικά",
+    "tag": "Βρες το λάθος",
     "type": "type",
     "prompt": "Ένα λάθος έχει. Γράψε σωστά όλη την πρόταση.",
     "front": "Während sie kocht, sie hört Podcasts.",
@@ -14875,7 +15019,7 @@ const EXTRA = [
    },
    {
     "id": "h121-l-ende",
-    "tag": "Πες το στα Γερμανικά",
+    "tag": "Βρες το λάθος",
     "type": "type",
     "prompt": "Ένα λάθος έχει. Γράψε σωστά όλη την πρόταση.",
     "front": "Ich trinke einen Kaffee, bevor ich gehe zur Arbeit.",
@@ -14890,7 +15034,7 @@ const EXTRA = [
    },
    {
     "id": "h121-l-nachdem",
-    "tag": "Πες το στα Γερμανικά",
+    "tag": "Βρες το λάθος",
     "type": "type",
     "prompt": "Ένα λάθος έχει. Γράψε σωστά όλη την πρόταση.",
     "front": "Nachdem wir aßen, gingen wir spazieren.",
@@ -15048,7 +15192,9 @@ const EXTRA = [
     "front": "Είναι ωραίο που είστε εδώ. (schön, ihr)",
     "answers": [
      "Es ist schön, dass ihr hier seid.",
-     "Dass ihr hier seid, ist schön."
+     "Dass ihr hier seid, ist schön.",
+     "Es ist schön, dass ihr da seid.",
+     "Dass ihr da seid, ist schön."
     ],
     "explain": "Εδώ το «που» γίνεται dass, γιατί δεν εξηγεί κάποια λέξη.",
     "alsoOk": [
@@ -15483,7 +15629,9 @@ const EXTRA = [
     "front": "Αν έρθει, θα χαρώ. (er, sich freuen)",
     "answers": [
      "Wenn er kommt, freue ich mich.",
-     "Ich freue mich, wenn er kommt."
+     "Ich freue mich, wenn er kommt.",
+     "Wenn er kommt, werde ich mich freuen.",
+     "Ich werde mich freuen, wenn er kommt."
     ],
     "explain": "Υπόθεση: wenn. Και μετά, ρήμα, κόμμα, ρήμα.",
     "alsoOk": [
@@ -16035,7 +16183,8 @@ const EXTRA = [
     "prompt": "Γράψε στα Γερμανικά.",
     "front": "Προσπαθώ να μιλάω Γερμανικά κάθε μέρα. (versuchen, sprechen)",
     "answers": [
-     "Ich versuche, jeden Tag Deutsch zu sprechen."
+     "Ich versuche, jeden Tag Deutsch zu sprechen.",
+     "Ich versuche jeden Tag, Deutsch zu sprechen."
     ],
     "explain": "Το versuchen παίρνει μόνο zu.",
     "alsoOk": [
@@ -16051,7 +16200,9 @@ const EXTRA = [
     "front": "Χαίρομαι που είσαι εδώ. (sich freuen)",
     "answers": [
      "Ich freue mich, dass du hier bist.",
-     "Ich freue mich, dass du da bist."
+     "Ich freue mich, dass du da bist.",
+     "Ich freue mich darüber, dass du hier bist.",
+     "Ich freue mich darüber, dass du da bist."
     ],
     "explain": "Εγώ χαίρομαι, εσύ είσαι εδώ: dass.",
     "alsoOk": [
@@ -16269,9 +16420,9 @@ const EXTRA = [
     ],
     "explain": "Τα παίρνεις εσύ, και το dir σε έχει ήδη πει: zu.",
     "alsoOk": [
-     "Der Arzt hat dir empfohlen die Medikamente regelmäßig zu nehmen."
+     "Der Arzt hat dir empfohlen, dass du die Medikamente regelmäßig nimmst."
     ],
-    "alsoNote": "Πρόσεξε μόνο το κόμμα: μπαίνει εκεί που ξεκινάει το κομμάτι με το zu."
+    "alsoNote": "Στέκει και με <b>dass<\/b>. Πιο συνηθισμένο με zu: Der Arzt hat dir empfohlen, die Medikamente regelmäßig zu nehmen."
    },
    {
     "id": "h12z-wer-versprechen",
@@ -16351,7 +16502,8 @@ const EXTRA = [
     "prompt": "Γράψε στα Γερμανικά.",
     "front": "Φοβάμαι να οδηγώ τη νύχτα. (Angst haben, nachts Auto fahren)",
     "answers": [
-     "Ich habe Angst, nachts Auto zu fahren."
+     "Ich habe Angst, nachts Auto zu fahren.",
+     "Ich habe Angst davor, nachts Auto zu fahren."
     ],
     "explain": "Εγώ φοβάμαι, εγώ οδηγώ: zu.",
     "alsoOk": [
@@ -16367,7 +16519,8 @@ const EXTRA = [
     "front": "Φοβάμαι ότι θα χάσει το τρένο. (Angst haben, er, den Zug verpassen)",
     "answers": [
      "Ich habe Angst, dass er den Zug verpasst.",
-     "Ich habe Angst, dass er den Zug verpassen wird."
+     "Ich habe Angst, dass er den Zug verpassen wird.",
+     "Ich habe Angst davor, dass er den Zug verpasst."
     ],
     "explain": "Εγώ φοβάμαι, αυτός θα χάσει το τρένο: dass.",
     "alsoOk": [
@@ -16384,7 +16537,9 @@ const EXTRA = [
     "front": "Χαίρομαι που βρήκα δουλειά. (sich freuen, eine Arbeit finden)",
     "answers": [
      "Ich freue mich, eine Arbeit gefunden zu haben.",
-     "Ich freue mich, dass ich eine Arbeit gefunden habe."
+     "Ich freue mich, dass ich eine Arbeit gefunden habe.",
+     "Ich freue mich darüber, dass ich eine Arbeit gefunden habe.",
+     "Ich freue mich darüber, eine Arbeit gefunden zu haben."
     ],
     "explain": "Μιλάω για εμένα, και έχει ήδη γίνει: gefunden zu haben. Σωστό και με dass.",
     "alsoOk": [
@@ -16400,7 +16555,8 @@ const EXTRA = [
     "prompt": "Γράψε στα Γερμανικά.",
     "front": "Χαίρομαι που βρήκες δουλειά. (sich freuen, eine Arbeit finden)",
     "answers": [
-     "Ich freue mich, dass du eine Arbeit gefunden hast."
+     "Ich freue mich, dass du eine Arbeit gefunden hast.",
+     "Ich freue mich darüber, dass du eine Arbeit gefunden hast."
     ],
     "explain": "Εγώ χαίρομαι, εσύ βρήκες: dass.",
     "alsoOk": [
@@ -16685,7 +16841,9 @@ const EXTRA = [
     "front": "Er spricht langsam. Alle sollen ihn verstehen.",
     "answers": [
      "Er spricht langsam, damit alle ihn verstehen.",
-     "Er spricht langsam, damit ihn alle verstehen."
+     "Er spricht langsam, damit ihn alle verstehen.",
+     "Er spricht langsam, damit alle ihn verstehen können.",
+     "Er spricht langsam, damit ihn alle verstehen können."
     ],
     "explain": "Το sollen φεύγει, το alle μένει.",
     "alsoOk": [
@@ -16716,7 +16874,8 @@ const EXTRA = [
     "prompt": "Ένωσε με damit.",
     "front": "Ich lege den Schlüssel unter die Matte. Mein Bruder soll ins Haus kommen.",
     "answers": [
-     "Ich lege den Schlüssel unter die Matte, damit mein Bruder ins Haus kommt."
+     "Ich lege den Schlüssel unter die Matte, damit mein Bruder ins Haus kommt.",
+     "Ich lege den Schlüssel unter die Matte, damit mein Bruder ins Haus kommen kann."
     ],
     "explain": "Το soll φεύγει, και το kommen κλίνεται: kommt.",
     "alsoOk": [
@@ -16778,9 +16937,9 @@ const EXTRA = [
     ],
     "explain": "Ίδιο πρόσωπο. Το will φεύγει.",
     "alsoOk": [
-     "Ich mache das Radio leiser um zu telefonieren."
+     "Ich mache das Radio leiser, damit ich telefonieren kann."
     ],
-    "alsoNote": "Πρόσεξε μόνο το κόμμα: το κομμάτι με το um … zu χωρίζεται πάντα με κόμμα."
+    "alsoNote": "Στέκει κι αυτό. Όταν το πρόσωπο είναι το ίδιο, πιο συνηθισμένο το um … zu: <b>Ich mache das Radio leiser, um zu telefonieren.<\/b>"
    },
    {
     "id": "h124-taxi1",
@@ -16793,9 +16952,9 @@ const EXTRA = [
     ],
     "explain": "Δύο zu: το πρώτο σημαίνει «πάρα πολύ», το δεύτερο ανήκει στο kommen.",
     "alsoOk": [
-     "Er nimmt ein Taxi um nicht zu spät zu kommen."
+     "Er nimmt ein Taxi, damit er nicht zu spät kommt."
     ],
-    "alsoNote": "Πρόσεξε μόνο το κόμμα: το κομμάτι με το um … zu χωρίζεται πάντα με κόμμα."
+    "alsoNote": "Στέκει κι αυτό. Όταν το πρόσωπο είναι το ίδιο, πιο συνηθισμένο το um … zu: <b>Er nimmt ein Taxi, um nicht zu spät zu kommen.<\/b>"
    },
    {
     "id": "h124-taxi2",
@@ -16952,7 +17111,8 @@ const EXTRA = [
     "front": "Πάω στον φούρνο να πάρω ψωμί. (die Bäckerei, kaufen)",
     "answers": [
      "Ich gehe in die Bäckerei, um Brot zu kaufen.",
-     "Ich gehe zur Bäckerei, um Brot zu kaufen."
+     "Ich gehe zur Bäckerei, um Brot zu kaufen.",
+     "Ich gehe zum Bäcker, um Brot zu kaufen."
     ],
     "explain": "Εγώ πάω, εγώ αγοράζω: um … zu.",
     "alsoOk": [
@@ -16968,7 +17128,8 @@ const EXTRA = [
     "prompt": "Γράψε στα Γερμανικά.",
     "front": "Μιλάω αργά για να με καταλαβαίνεις. (langsam sprechen)",
     "answers": [
-     "Ich spreche langsam, damit du mich verstehst."
+     "Ich spreche langsam, damit du mich verstehst.",
+     "Ich spreche langsam, damit du mich verstehen kannst."
     ],
     "explain": "Εγώ μιλάω, εσύ καταλαβαίνεις: damit.",
     "alsoOk": [
@@ -17049,9 +17210,9 @@ const EXTRA = [
     ],
     "explain": "Ίδιο πρόσωπο. Το will φεύγει, το nicht μένει.",
     "alsoOk": [
-     "Ich stelle den Wecker auf sechs um nicht zu verschlafen."
+     "Ich stelle den Wecker auf sechs, damit ich nicht verschlafe."
     ],
-    "alsoNote": "Πρόσεξε μόνο το κόμμα: το κομμάτι με το um … zu χωρίζεται πάντα με κόμμα."
+    "alsoNote": "Στέκει κι αυτό. Όταν το πρόσωπο είναι το ίδιο, πιο συνηθισμένο το um … zu: <b>Ich stelle den Wecker auf sechs, um nicht zu verschlafen.<\/b>"
    },
    {
     "id": "h124-x-wecker2",
@@ -17079,9 +17240,9 @@ const EXTRA = [
     ],
     "explain": "Ίδιο πρόσωπο. Το will φεύγει.",
     "alsoOk": [
-     "Sie zieht nach Wien um dort zu studieren."
+     "Sie zieht nach Wien, damit sie dort studieren kann."
     ],
-    "alsoNote": "Πρόσεξε μόνο το κόμμα: το κομμάτι με το um … zu χωρίζεται πάντα με κόμμα."
+    "alsoNote": "Στέκει κι αυτό. Όταν το πρόσωπο είναι το ίδιο, πιο συνηθισμένο το um … zu: <b>Sie zieht nach Wien, um dort zu studieren.<\/b>"
    },
    {
     "id": "h124-x-wien2",
@@ -17226,10 +17387,9 @@ const EXTRA = [
     ],
     "explain": "Εσύ θα μάθεις, εσύ μιλάς: um … zu. Μετά το κόμμα έρχεται το musst.",
     "alsoOk": [
-     "Um gut Deutsch zu lernen musst du jeden Tag sprechen.",
-     "Um Deutsch gut zu lernen musst du jeden Tag sprechen."
+     "Damit du gut Deutsch lernst, musst du jeden Tag sprechen."
     ],
-    "alsoNote": "Πρόσεξε μόνο το κόμμα: το κομμάτι με το um … zu χωρίζεται πάντα με κόμμα."
+    "alsoNote": "Στέκει κι αυτό. Όταν το πρόσωπο είναι το ίδιο, πιο συνηθισμένο το um … zu: <b>Um gut Deutsch zu lernen, musst du jeden Tag sprechen.<\/b>"
    },
    {
     "id": "h124-v-baby",
@@ -17268,9 +17428,9 @@ const EXTRA = [
     ],
     "explain": "Το «να» εδώ σημαίνει «για να», και το πρόσωπο είναι το ίδιο: um … zu.",
     "alsoOk": [
-     "Ich gehe in die Küche um Wasser zu trinken."
+     "Ich gehe in die Küche Wasser trinken."
     ],
-    "alsoNote": "Πρόσεξε μόνο το κόμμα: το κομμάτι με το um … zu χωρίζεται πάντα με κόμμα."
+    "alsoNote": "Λέγεται έτσι στον προφορικό λόγο. Στον γραπτό: <b>Ich gehe in die Küche, um Wasser zu trinken.<\/b>"
    },
    {
     "id": "h124-y-kueche2",
@@ -17298,9 +17458,9 @@ const EXTRA = [
     ],
     "explain": "Εγώ χρειάζομαι, εγώ θα μάθω: um … zu.",
     "alsoOk": [
-     "Ich brauche Zeit um die Wörter zu lernen."
+     "Ich brauche Zeit, die Wörter zu lernen."
     ],
-    "alsoNote": "Πρόσεξε μόνο το κόμμα: το κομμάτι με το um … zu χωρίζεται πάντα με κόμμα."
+    "alsoNote": "Στέκει και με σκέτο zu. Με το <b>um … zu<\/b> φαίνεται πιο καθαρά το «για να»."
    },
    {
     "id": "h124-y-geld",
@@ -17338,7 +17498,8 @@ const EXTRA = [
     "prompt": "Γράψε στα Γερμανικά.",
     "front": "Χαίρομαι που ήρθες για να με βοηθήσεις. (sich freuen, kommen, helfen)",
     "answers": [
-     "Ich freue mich, dass du gekommen bist, um mir zu helfen."
+     "Ich freue mich, dass du gekommen bist, um mir zu helfen.",
+     "Ich freue mich darüber, dass du gekommen bist, um mir zu helfen."
     ],
     "explain": "Δύο αποφάσεις: εγώ χαίρομαι, εσύ ήρθες, άρα dass. Εσύ ήρθες, εσύ βοηθάς, άρα um … zu.",
     "alsoOk": [
@@ -17913,7 +18074,9 @@ const EXTRA = [
     "prompt": "Γράψε στα Γερμανικά, με da.",
     "front": "Αφού δεν έχω αυτοκίνητο, παίρνω το λεωφορείο. (das Auto, der Bus)",
     "answers": [
-     "Da ich kein Auto habe, nehme ich den Bus."
+     "Da ich kein Auto habe, nehme ich den Bus.",
+     "Ich nehme den Bus, da ich kein Auto habe.",
+     "Da ich kein Auto habe, fahre ich mit dem Bus."
     ],
     "explain": "Ρήμα, κόμμα, ρήμα.",
     "alsoOk": [
@@ -18622,7 +18785,8 @@ const EXTRA = [
     "front": "Obwohl er krank ist, aber er arbeitet.",
     "answers": [
      "Obwohl er krank ist, arbeitet er.",
-     "Er ist krank, aber er arbeitet."
+     "Er ist krank, aber er arbeitet.",
+     "Er arbeitet, obwohl er krank ist."
     ],
     "explain": "Με το obwohl, το aber φεύγει: ένα από τα δύο αρκεί.",
     "alsoOk": [
@@ -20643,7 +20807,7 @@ const EXTRA = [
    },
    {
     "id": "h131-f1",
-    "tag": "Πες το στα Γερμανικά",
+    "tag": "Βρες το λάθος",
     "type": "type",
     "prompt": "Ένα λάθος έχει. Γράψε σωστά όλη την πρόταση.",
     "front": "Wenn ich mehr Zeit hatte, würde ich mehr lesen.",
@@ -20658,7 +20822,7 @@ const EXTRA = [
    },
    {
     "id": "h131-f2",
-    "tag": "Πες το στα Γερμανικά",
+    "tag": "Βρες το λάθος",
     "type": "type",
     "prompt": "Ένα λάθος έχει. Γράψε σωστά όλη την πρόταση.",
     "front": "Ich würde gerne wissen, was würdest du machen.",
@@ -20673,7 +20837,7 @@ const EXTRA = [
    },
    {
     "id": "h131-f3",
-    "tag": "Πες το στα Γερμανικά",
+    "tag": "Βρες το λάθος",
     "type": "type",
     "prompt": "Ένα λάθος έχει. Γράψε σωστά όλη την πρόταση.",
     "front": "Ich würde gerne wissen, was du gestern machen würdest.",
@@ -20688,7 +20852,7 @@ const EXTRA = [
    },
    {
     "id": "h131-f4",
-    "tag": "Πες το στα Γερμανικά",
+    "tag": "Βρες το λάθος",
     "type": "type",
     "prompt": "Ένα λάθος έχει. Γράψε σωστά όλη την πρόταση.",
     "front": "Ich hätte nach Hause gegangen.",
@@ -20876,7 +21040,9 @@ function feedback(el, ok, html) {
 
 function renderChoice(el, card) {
   const wrap = document.createElement("div"); wrap.className = "opts";
-  card.options.forEach(o => {
+  // Οι επιλογές ανακατεύονται κάθε φορά (28.12.2026). Μένουν στη σειρά τους μόνο τα der/die/das και οι αριθμημένες.
+  const fixed = card.options.every(o => /^(der|die|das|\d.*)$/.test(o));
+  (fixed ? card.options : shuffle([...card.options])).forEach(o => {
     const b = document.createElement("button"); b.textContent = o;
     b.onclick = () => {
       const ok = o === card.answer;
@@ -20890,8 +21056,13 @@ function renderChoice(el, card) {
   el.appendChild(wrap);
 }
 
-const norm = s => s.toLowerCase().replace(/\s+/g, " ").trim().replace(/[.,!?;:\-]+$/g, "").replace(/^(ich habe|hat|habe|ist) /, "").trim();
+const norm = s => s.toLowerCase().replace(/\s*·\s*/g, ", ").replace(/\s+/g, " ").trim().replace(/[.,!?;:\-]+$/g, "").replace(/^(ich habe|hat|habe|ist) /, "").trim();
 const plain = s => norm(s).replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue");
+// Χωρίς κόμματα και τελείες στη μέση: η πρόταση μετράει σωστή, με σημείωση για το κόμμα.
+const bare = s => plain(s).replace(/[.,;]/g, " ").replace(/\s+/g, " ").trim();
+const noComma = s => norm(s).replace(/[.,;]/g, " ").replace(/\s+/g, " ").trim();
+// Για κάρτες με caps: true, όπου το κεφαλαίο ή το μικρό είναι το μάθημα. Η αρχή μιας φράσης δεν μετράει.
+const letters = s => { const x = s.replace(/\s+/g, " ").trim().replace(/[.,!?;:]+$/, ""); return x.includes(" ") ? x[0].toLowerCase() + x.slice(1) : x; };
 
 function renderType(el, card) {
   const form = document.createElement("form");
@@ -20910,9 +21081,18 @@ function renderType(el, card) {
     form.querySelectorAll("button, input").forEach(x => x.disabled = true);
     const g = norm(given), main = card.answers[0];
     let ok = false, note = "";
-    if (card.answers.some(a => norm(a) === g)) ok = true;
-    else if (card.alsoOk && card.alsoOk.some(a => norm(a) === g)) { ok = true; note = card.alsoNote; }
-    else if (g && card.answers.some(a => plain(a) === plain(g))) { ok = true; note = `Σωστά, μόνο η ορθογραφία: γράφεται <b>${main}</b>.`; }
+    const extra = card.alsoOk || [];
+    let hit = "";
+    if (!g) ok = false;
+    else if (card.answers.some(a => norm(a) === g)) {
+      ok = true;
+      const same = card.answers.filter(a => norm(a) === g);
+      if (card.caps && !same.some(a => letters(a) === letters(given))) note = `Πρόσεξε μόνο τα κεφαλαία και τα μικρά: γράφεται <b>${same[0]}</b>.`;
+    }
+    else if (extra.some(a => norm(a) === g)) { ok = true; note = card.alsoNote; }
+    else if (hit = card.answers.find(a => plain(a) === plain(given))) { ok = true; note = `Πρόσεξε μόνο την ορθογραφία: γράφεται <b>${hit}</b>.`; }
+    else if (hit = card.answers.find(a => bare(a) === bare(given))) { ok = true; note = `Πρόσεξε μόνο ${noComma(hit) === noComma(given) ? "το κόμμα" : "το κόμμα και την ορθογραφία"}: <b>${hit}</b>`; }
+    else if (hit = extra.find(a => bare(a) === bare(given))) { ok = true; note = card.alsoNote; }
     grade(card, ok);
     let html = "";
     if (!ok) html += (given ? `<p>Έγραψες: ${escapeHtml(given)}</p>` : "") + `<span class="answer">${main}</span>`;
