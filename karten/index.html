@@ -420,7 +420,7 @@ const EXTRA = [
      "bin"
     ],
     "answer": "werde",
-    "explain": "Ο Γερμανός δεν έχει λέξη για το «γερνάω», τη φτιάχνει: γίνομαι γέρος, Ich werde alt.",
+    "explain": "Υπάρχει και το altern, στην καθημερινότητα όμως ο Γερμανός το φτιάχνει: γίνομαι γέρος, Ich werde alt.",
     "prompt": "Το ρήμα στον Präsens."
    },
    {
@@ -634,6 +634,17 @@ const EXTRA = [
      "sitzt"
     ],
     "explain": "Το z διώχνει το s, όπως στο sechzehn: du sitzt."
+   },
+   {
+    "id": "h22-a-gehen-er",
+    "tag": "Κλίση",
+    "type": "type",
+    "prompt": "Κλίνε στο πρόσωπο που ζητείται (Präsens).",
+    "front": "er ___ (gehen)",
+    "answers": [
+     "geht"
+    ],
+    "explain": "Τα gehen και stehen είναι εξαίρεση, δεν αλλάζουν καθόλου: er geht, er steht."
    },
    {
     "id": "h22-a-sehen-er",
@@ -1403,7 +1414,7 @@ const EXTRA = [
     "tag": "Γιατί;",
     "type": "flip",
     "front": "«Έλα σε μένα το βράδυ»: το «σε μένα» γίνεται mir;",
-    "back": "Όχι: εδώ το «σε μένα» σημαίνει τόπο, στο σπίτι μου, και έχει κίνηση: Komm heute Abend zu mir. Με στάση: Wir treffen uns bei mir."
+    "back": "Όχι σκέτο mir: εδώ το «σε μένα» σημαίνει τόπο, στο σπίτι μου, και έχει κίνηση, άρα θέλει πρόθεση: Komm heute Abend zu mir. Με στάση: Wir treffen uns bei mir."
    },
    {
     "id": "h31-e3",
@@ -3211,7 +3222,7 @@ const EXTRA = [
     "options": [
      "είμαι ανυπόμονος",
      "είμαι υπό πίεση",
-     "έχω στερέψει από ιδέες"
+     "έχω ξεμείνει από ιδέες"
     ],
     "answer": "είμαι ανυπόμονος",
     "explain": "Κάθομαι σε αναμμένα κάρβουνα."
@@ -3223,11 +3234,11 @@ const EXTRA = [
     "prompt": "Τι σημαίνει;",
     "front": "auf dem Trockenen sitzen",
     "options": [
-     "έχω στερέψει (π.χ. από έμπνευση, από ιδέες)",
+     "έχω ξεμείνει (από λεφτά, από ποτό, από ιδέες)",
      "είμαι στην ίδια δύσκολη κατάσταση",
      "είμαι ανυπόμονος"
     ],
-    "answer": "έχω στερέψει (π.χ. από έμπνευση, από ιδέες)",
+    "answer": "έχω ξεμείνει (από λεφτά, από ποτό, από ιδέες)",
     "explain": "Κάθομαι στο στεγνό."
    },
    {
@@ -3352,7 +3363,7 @@ const EXTRA = [
     "options": [
      "είμαι τέρμα απασχολημένος",
      "είμαι σε δύσκολη θέση",
-     "έχω στερέψει από ιδέες"
+     "έχω ξεμείνει από ιδέες"
     ],
     "answer": "είμαι τέρμα απασχολημένος",
     "explain": "Χωμένος στη μέση, σαν μολύβι στη μολυβοθήκη."
@@ -3642,7 +3653,7 @@ const EXTRA = [
      "πάντα «πηγαίνω»"
     ],
     "answer": "ο κανονικός τρόπος να κινείται ένα τετράποδο",
-    "explain": "Το laufen είναι το ρήμα των τετράποδων, όπως κινείται μια γάτα. Δεν σημαίνει απαραίτητα «τρέχω»."
+    "explain": "Το laufen είναι το ρήμα των τετράποδων, όπως κινείται μια γάτα. Δεν σημαίνει απαραίτητα «τρέχω». Πολλά ρήματα των ζώων τα έχουμε υιοθετήσει και οι άνθρωποι."
    },
    {
     "id": "h43-gehen",
@@ -4531,7 +4542,7 @@ const EXTRA = [
      "auf"
     ],
     "answer": "in",
-    "explain": "etwas in den falschen Hals bekommen: παρεξηγώ, το παίρνω στραβά. Σαν τη μπουκιά που πήγε στραβά."
+    "explain": "etwas in den falschen Hals bekommen: παρεξηγώ, το παίρνω στραβά. Σαν την μπουκιά που πήγε στραβά."
    },
    {
     "id": "h45-prep1",
@@ -4643,7 +4654,7 @@ const EXTRA = [
      "etwas in den Raum stellen"
     ],
     "answer": "etwas in den falschen Hals bekommen",
-    "explain": "der Hals = ο λαιμός: σαν τη μπουκιά που πήγε στραβά."
+    "explain": "der Hals = ο λαιμός: σαν την μπουκιά που πήγε στραβά."
    },
    {
     "id": "h45-voc6",
@@ -4754,7 +4765,7 @@ const EXTRA = [
      "setzt"
     ],
     "answer": "steht",
-    "explain": "Στάση, auf dem (δοτική): η καριέρα του κινδυνεύει."
+    "explain": "Στάση, auf dem (δοτική): η καριέρα του κινδυνεύει. Το setzen έχει κανονικά ζευγάρι το sitzen, εδώ όμως λέμε stehen."
    },
    {
     "id": "h45-g2-2",
@@ -6017,7 +6028,7 @@ const EXTRA = [
     "answers": [
      "um die"
     ],
-    "explain": "Ώρα, άρα um: um die Mittagszeit, την ώρα του μεσημεριανού."
+    "explain": "um die Mittagszeit: εδώ το um σημαίνει γύρω, γύρω στο μεσημέρι."
    },
    {
     "id": "h51-sonntagmorgen",
@@ -6361,7 +6372,7 @@ const EXTRA = [
      "Letzten Monat"
     ],
     "answer": "Im vorigen Monat",
-    "explain": "Το letzten Monat ο Γερμανός θα το καταλάβει από σήμερα. Από το τότε (Μάιος 2020): im vorigen Monat."
+    "explain": "Το letzten Monat ο Γερμανός θα το καταλάβει από σήμερα. Από το τότε (Μάιος 2020): im vorigen Monat. 🌱 Θα το ακούσεις και από το σήμερα. Για να είναι σίγουρα από το τότε: im Monat davor."
    },
    {
     "id": "h51-letzten-tag",
@@ -7041,13 +7052,13 @@ const EXTRA = [
     "id": "h62-durch-videos",
     "tag": "durch",
     "type": "choice",
-    "front": "Sie lernt Deutsch ___ YouTube-Videos. Ποιο είναι πιο σωστό;",
+    "front": "Sie lernt Deutsch ___ YouTube-Videos. (δείχνεις τον τρόπο, όχι το εργαλείο)",
     "options": [
      "durch",
      "mit"
     ],
     "answer": "durch",
-    "explain": "Μέσω, δηλαδή ο τρόπος: durch. Με το mit δεν θα σε παρεξηγήσει κανείς, αλλά πιο σωστό είναι το durch."
+    "explain": "Στέκουν και τα δύο: με το mit βλέπω το εργαλείο, με το durch τον τρόπο."
    },
    {
     "id": "h62-durch-seil",
@@ -7141,7 +7152,7 @@ const EXTRA = [
     "tag": "für ή lang;",
     "type": "flip",
     "front": "für zehn Tage ή zehn Tage lang; Πότε μπαίνει το καθένα;",
-    "back": "Το ξέρεις από πριν πόσο θα κρατήσει: και τα δύο. Δεν το ήξερες από πριν: μόνο lang, μετά τον χρόνο."
+    "back": "Το ξέρεις από πριν πόσο θα κρατήσει: και τα δύο. Δεν το ήξερες από πριν: όχι für. Λες zwei Stunden lang ή σκέτο zwei Stunden."
    },
    {
     "id": "h62-lang-getanzt",
@@ -7153,7 +7164,7 @@ const EXTRA = [
      "Wir haben für zwei Stunden getanzt."
     ],
     "answer": "Wir haben zwei Stunden lang getanzt.",
-    "explain": "Δεν το ήξερες από πριν: μόνο lang, και μπαίνει μετά τον χρόνο."
+    "explain": "Δεν το ήξερες από πριν, άρα όχι für. Το lang μπαίνει μετά τον χρόνο, και μπορεί και να λείπει: Wir haben zwei Stunden getanzt."
    },
    {
     "id": "h62-lang-weg",
@@ -7877,7 +7888,21 @@ const EXTRA = [
     "tag": "Ελενάρα",
     "type": "flip",
     "front": "Ποια είναι η Ελενάρα και τι παίρνει στον πληθυντικό;",
-    "back": "Τα πολυσύλλαβα αρσενικά σε -el, -en, -er. Δεν παίρνουν -e, μόνο Umlaut: der Garten, die Gärten."
+    "back": "Τα πολυσύλλαβα αρσενικά σε -el, -en, -er. Δεν παίρνουν -e, μόνο Umlaut: der Garten, die Gärten. Όσα σε -er δείχνουν αυτόν που κάνει κάτι μένουν ίδια: der Fahrer, die Fahrer."
+   },
+   {
+    "id": "h71-p-fahrer",
+    "tag": "Ελενάρα",
+    "type": "choice",
+    "prompt": "Διάλεξε τον πληθυντικό.",
+    "front": "der Fahrer (ο οδηγός) → die ___",
+    "options": [
+     "Fahrer",
+     "Fährer",
+     "Fahrern"
+    ],
+    "answer": "Fahrer",
+    "explain": "Σε -er, αυτός που κάνει κάτι: μένει ίδιο, ακόμα κι αν έχει Βλάχο."
    },
    {
     "id": "h71-p-mantel",
@@ -9623,7 +9648,20 @@ const EXTRA = [
     "answers": [
      "Mein Bruder ist älter als ich."
     ],
-    "explain": "älter als ich. Μετά το als ονομαστική, όπως το υποκείμενο."
+    "explain": "älter als ich. Μετά το als ονομαστική, όπως το υποκείμενο (mein Bruder)."
+   },
+   {
+    "id": "h92-als-dich",
+    "tag": "wie ή als;",
+    "type": "choice",
+    "prompt": "Διάλεξε.",
+    "front": "Ich kenne ihn besser als ___. (Τον ξέρω καλύτερα από ό,τι εσένα.)",
+    "options": [
+     "dich",
+     "du"
+    ],
+    "answer": "dich",
+    "explain": "Εδώ συγκρίνεις με το αντικείμενο (ihn), άρα μπαίνει η δική του πτώση: als dich. Το «als du» θα σήμαινε: από ό,τι τον ξέρεις εσύ."
    },
    {
     "id": "h92-l-wie",
@@ -10225,7 +10263,7 @@ const EXTRA = [
     "tag": "Πόσο πολύ;",
     "type": "flip",
     "front": "Πώς λες «πάρα πολύ», χωρίς να συγκρίνεις;",
-    "back": "Μια λέξη μπροστά (ein wahnsinnig teurer Mantel), ένα πρόθεμα κολλητά (eine superkluge Antwort) ή aller- + υπερθετικός (am allerbesten)."
+    "back": "Μια λέξη μπροστά (ein wahnsinnig teurer Mantel), ή ένα πρόθεμα κολλητά (eine superkluge Antwort). Το aller- (am allerbesten) είναι κάτι άλλο: ακόμα πιο δυνατός υπερθετικός."
    },
    {
     "id": "h92-lexi",
@@ -11515,7 +11553,7 @@ const EXTRA = [
     "tag": "haben ή sein;",
     "type": "flip",
     "front": "Ποια τέσσερα ρήματα κάνουν Παρακείμενο με sein και τα μαθαίνεις απ’ έξω;",
-    "back": "bleiben, begegnen, folgen και sein: Ich bin zu Hause geblieben."
+    "back": "bleiben, begegnen, folgen και sein: Ich bin zu Hause geblieben. Ich bin ihm begegnet. Ich bin ihm gefolgt. Ich bin müde gewesen."
    },
    {
     "id": "h101-h-schlafen",
@@ -15352,7 +15390,7 @@ const EXTRA = [
      "darüber",
      "Ich freue mich darüber, dass du die Prüfung bestanden hast."
     ],
-    "explain": "Το ρήμα θέλει πρόθεση, άρα η κύρια προετοιμάζει αυτό που έρχεται: da(r) + über.",
+    "explain": "Το ρήμα θέλει πρόθεση, άρα η κύρια προετοιμάζει αυτό που έρχεται: da(r) + über. Με το sich freuen το darüber μπορεί και να λείπει.",
     "alsoOk": [
      "Ich freue mich darüber dass du die Prüfung bestanden hast."
     ],
@@ -15986,7 +16024,7 @@ const EXTRA = [
      "Ξέχασα ότι σε πήρα τηλέφωνο."
     ],
     "answer": "Ξέχασα να σε πάρω τηλέφωνο.",
-    "explain": "vergessen + zu: δεν το έκανα."
+    "explain": "vergessen + zu: δεν το έκανα. Ξέχασα να = zu."
    },
    {
     "id": "h12z-vg-dass",
@@ -15999,7 +16037,7 @@ const EXTRA = [
      "Ξέχασα να έρθω σήμερα."
     ],
     "answer": "Ξέχασα ότι έρχεσαι σήμερα.",
-    "explain": "vergessen + dass: μου διέφυγε."
+    "explain": "vergessen + dass: μου διέφυγε. Ξέχασα ότι = dass."
    },
    {
     "id": "h12z-bitte",
